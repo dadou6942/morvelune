@@ -72,7 +72,7 @@ function buildMoon(radius) {
 export class MoonScene {
   constructor(canvas) {
     this.canvas = canvas;
-    this.state = { decay: 0.4, pallor: 0, figure: null };
+    this.state = { decay: 0.4, pallor: 0, figure: null, quiet: 0 };
     this.still = matchMedia('(prefers-reduced-motion: reduce)');
     this.observer = new ResizeObserver(() => this.resize());
     this.observer.observe(canvas);
@@ -88,7 +88,8 @@ export class MoonScene {
     requestAnimationFrame(loop);
   }
 
-  // decay: 0 (whole) to 1 (gone); pallor: 0 to 100; figure: a sprite name or null
+  // decay: 0 (whole) to 1 (gone); pallor: 0 to 100; figure: a sprite name or null;
+  // quiet: how much of the width stays free of falling dust, at the top left
   show(state) {
     this.state = { ...this.state, ...state };
     this.backdrop = null;
@@ -110,6 +111,7 @@ export class MoonScene {
     this.specks = Array.from({ length: Math.round((w * hgt) / 190) }, () => ({
       x: random() * w, y: random() * hgt, fall: 1.2 + random() * 2.6, sway: random() * 6.28, bright: random() > 0.6,
     }));
+    this.paint(performance.now()); // resizing empties a canvas
   }
 
   sprite(ctx, name, x, bottom) {
@@ -215,6 +217,7 @@ export class MoonScene {
     for (const speck of this.specks) {
       const y = (speck.y + seconds * speck.fall) % height;
       const x = (speck.x + Math.sin(seconds * 0.4 + speck.sway) * 2 + w) % w;
+      if (x < w * this.state.quiet && y < 21) continue; // a name is written there
       ctx.fillStyle = COLORS.moon[speck.bright ? 2 : 1];
       ctx.fillRect(Math.floor(x), Math.floor(y), 1, 1);
     }

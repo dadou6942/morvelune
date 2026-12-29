@@ -1,4 +1,5 @@
 import { typeset } from '../engine/text.js';
+import { icon } from './icons.js';
 
 // Builds an element. Text always goes through text nodes, never through HTML,
 // so names and imported saves cannot inject markup.
@@ -22,22 +23,24 @@ export function signed(value) {
   return value > 0 ? `+${value}` : value < 0 ? `−${-value}` : '0';
 }
 
-// "Or −6", coloured by whether it is good news.
+// "Or −6", with its icon, coloured by whether it is good news.
 // `notes` are what happens to relatives, already in words.
 export function changeList(content, changes, { empty = 'aucun effet', notes = [] } = {}) {
   if (!changes.length && !notes.length) return h('span', { class: 'changes' }, h('span', { class: 'change' }, empty));
   return h('span', { class: 'changes' }, changes.map(({ stat, delta }) => {
     const info = content.stats.find((item) => item.id === stat);
     const good = (delta > 0) === (info.good === 'up');
-    return h('span', { class: `change ${good ? 'is-good' : 'is-bad'}` }, `${info.name} ${signed(delta)} `);
+    return h('span', { class: `change ${good ? 'is-good' : 'is-bad'}`, title: info.name },
+      icon(info.icon), h('span', { class: 'change-name' }, info.short ?? info.name), ' ', h('b', {}, signed(delta)), ' ');
   }), notes.map(({ text, delta, good }) =>
-    h('span', { class: `change is-note ${good ? 'is-good' : 'is-bad'}` }, `${text}${delta === null ? '' : ` ${signed(delta)}`} `)));
+    h('span', { class: `change is-note ${good ? 'is-good' : 'is-bad'}` }, text, delta !== null && ['\u00a0', h('b', {}, signed(delta))], ' ')));
 }
 
-export function gauge(value, max = 100, className = '') {
+// A row of small blocks, filled up to `value`.
+export function blocks(value, max = 100, className = '') {
   const share = Math.max(0, Math.min(100, (100 * value) / max));
-  return h('span', { class: `gauge ${className}`, 'aria-hidden': 'true' },
-    h('span', { class: 'gauge-fill', style: { '--share': `${share}%` } }));
+  return h('span', { class: `blocks ${className}`, 'aria-hidden': 'true' },
+    h('span', { class: 'blocks-fill', style: { '--share': `${share}%` } }));
 }
 
 export function confirmDialog({ title, text, confirm, cancel = 'Annuler' }) {

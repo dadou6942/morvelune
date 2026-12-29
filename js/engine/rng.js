@@ -9,6 +9,13 @@ export function nextRandom(life) {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
 
+// Draws against a chance in percent. The number drawn is kept for the screen to show.
+export function tryLuck(life, chance) {
+  const drawn = nextRandom(life) * 100;
+  life.roll = { chance, drawn };
+  return drawn < chance;
+}
+
 export function randomInt(life, min, max) {
   return min + Math.floor(nextRandom(life) * (max - min + 1));
 }

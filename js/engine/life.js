@@ -6,7 +6,7 @@
 // A choice may lead to a fight, which stands between the event and its outcome.
 // A dead life with descendants goes on through `succeed`, which starts the heir's.
 
-import { nextRandom, randomInt, pick } from './rng.js';
+import { nextRandom, randomInt, pick, tryLuck } from './rng.js';
 import { fillText } from './text.js';
 import {
   agingScale,
@@ -88,6 +88,7 @@ export function startingStats(content, character) {
 export function createLife(content, character, seed) {
   const life = {
     rng: seed >>> 0,
+    roll: null, // the last draw against a chance: { chance, drawn }
     phase: 'birth',
     age: 0,
     born: content.balance.firstYear,
@@ -240,14 +241,14 @@ export function chooseAction(previous, content, actionId) {
   const drawn = action.opens ? drawOf(life, content, action.opens) : drawEvent(life, content, 'adult');
   if (drawn) {
     life.quietStreak = 0;
-    openEvent(life, content, drawn, { text: actionText, changes, notes, notices });
+    openEvent(life, content, drawn, { action: action.id, text: actionText, changes, notes, notices });
     return life;
   }
 
   life.quietStreak += 1;
   const quiet = pickQuietLine(life, content);
   record(life, quiet);
-  life.result = { ...plainResult([actionText, quiet]), changes, notes, notices };
+  life.result = { ...plainResult([actionText, quiet]), action: action.id, changes, notes, notices };
   turnYear(life, content);
   return life;
 }
@@ -351,7 +352,7 @@ export function chooseOption(previous, content, index) {
   const choice = event.choices[index];
   const stageBefore = pallorStage(life, content);
   let kind = 'certain';
-  if (option.check) kind = nextRandom(life) * 100 < option.check.chance ? 'success' : 'failure';
+  if (option.check) kind = tryLuck(life, option.check.chance) ? 'success' : 'failure';
   const outcome = kind === 'certain' ? choice.outcome : choice[kind];
 
   const { changes, notes } = applyOutcome(life, content, outcome);
@@ -365,7 +366,7 @@ export function chooseOption(previous, content, index) {
   finish(life, content, {
     choice: option.text,
     kind,
-    check: option.check,
+    check: option.check && { ...option.check, drawn: life.roll.drawn },
     lines: [tell(life, content, killed ? outcome.death.text : wording(outcome, variant))],
     changes,
     notes,

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { adult, content, inEvent, withFamily } from './helpers.js';
-import { nextRandom } from '../js/engine/rng.js';
+import { nextRandom, tryLuck } from '../js/engine/rng.js';
 import { fillText, typeset } from '../js/engine/text.js';
 import { applyEffects, chanceOf, effectiveStat, healthCap } from '../js/engine/stats.js';
 import {
@@ -220,4 +220,27 @@ test('playing never changes the life it was given', () => {
   const before = JSON.stringify(life);
   chooseAction(life, content, 'work');
   assert.equal(JSON.stringify(life), before);
+});
+
+test('a draw keeps the number drawn, and wins below the chance only', () => {
+  const life = { rng: 7 };
+  for (let i = 0; i < 500; i += 1) {
+    const won = tryLuck(life, 40);
+    assert.equal(life.roll.chance, 40);
+    assert.ok(life.roll.drawn >= 0 && life.roll.drawn < 100);
+    assert.equal(won, life.roll.drawn < 40);
+  }
+});
+
+test('the cursor always stops on the side of what really happened', () => {
+  for (let seed = 1; seed <= 60; seed += 1) {
+    const life = inEvent(adult({}, seed), 'hanged_wood');
+    for (const { index, check, enabled } of listChoices(life, content, currentEvent(life, content))) {
+      if (!check || !enabled) continue;
+      const next = chooseOption(life, content, index);
+      assert.equal(next.roll.chance, check.chance);
+      if (next.result?.check) assert.equal(next.result.check.drawn, next.roll.drawn);
+      if (next.result?.kind) assert.equal(next.result.kind === 'success', next.roll.drawn < check.chance);
+    }
+  }
 });

@@ -1,6 +1,7 @@
 [
   {
     "id": "train",
+    "icon": "sword",
     "name": "S'entraîner",
     "effects": { "strength": 4, "health": -1 },
     "trained": ["strength"],
@@ -14,6 +15,7 @@
   },
   {
     "id": "work",
+    "icon": "hammer",
     "name": "Travailler",
     "effects": { "gold": 8, "sanity": -1, "health": -1 },
     "texts": [
@@ -26,6 +28,7 @@
   },
   {
     "id": "study",
+    "icon": "book",
     "name": "Étudier",
     "effects": { "cunning": 4, "gold": -2 },
     "trained": ["cunning"],
@@ -39,6 +42,7 @@
   },
   {
     "id": "pray",
+    "icon": "flame",
     "name": "Prier",
     "effects": { "will": 4, "sanity": 3 },
     "trained": ["will"],
@@ -52,6 +56,7 @@
   },
   {
     "id": "tavern",
+    "icon": "mug",
     "name": "Traîner à la taverne",
     "effects": { "sanity": 12, "gold": -3, "reputation": 1, "health": -1 },
     "texts": [
@@ -64,6 +69,7 @@
   },
   {
     "id": "rest",
+    "icon": "bed",
     "name": "Se reposer",
     "effects": { "health": 8, "sanity": 4 },
     "texts": [
@@ -76,6 +82,7 @@
   },
   {
     "id": "match",
+    "icon": "rings",
     "name": "Chercher un parti",
     "requires": { "age": [18, 70], "family": { "married": false } },
     "effects": { "gold": -1 },
@@ -91,6 +98,7 @@
   },
   {
     "id": "kin",
+    "icon": "people",
     "name": "T'occuper des tiens",
     "requires": { "family": { "household": true } },
     "effects": { "sanity": 6 },
@@ -105,6 +113,7 @@
   },
   {
     "id": "hunt",
+    "icon": "skull",
     "name": "Chasser les morts",
     "requires": { "age": [16, 120] },
     "effects": { "strength": 2 },
