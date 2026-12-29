@@ -1,0 +1,5 @@
+{
+  "male": ["Aldric", "Bertrand", "Corvin", "Drogon", "Évrard", "Foulques", "Gauvain", "Hugon", "Isembart", "Josse", "Lothaire", "Mainfroy", "Norbert", "Odon", "Perrin", "Renaud", "Séverin", "Thibald", "Ulric", "Ysengrin"],
+  "female": ["Aliénor", "Brunehilde", "Clothilde", "Douce", "Ermengarde", "Frédégonde", "Guenièvre", "Hersende", "Isabeau", "Jehanne", "Lioba", "Mathilde", "Nicolette", "Ombeline", "Pétronille", "Radegonde", "Sibylle", "Tiphaine", "Ursule", "Yolande"],
+  "surnames": ["Morne", "Cendrelac", "Vieilleterre", "Brisefosse", "Malefroid", "Sansombre", "Creuselune", "Tardif", "Pelletombe", "Ombrecourt", "Lanterne", "Navet", "Hautecendre", "Tristemont", "Boisveuf", "Grisepluie"]
+}

@@ -1,0 +1,22 @@
+[
+  { "text": "Sa tombe est fermée à clé. C'est une précaution." },
+  { "text": "Le fossoyeur a creusé un peu plus profond que d'habitude. Il n'a pas dit pourquoi." },
+  { "text": "On a planté un arbre. Il pousse vers le bas." },
+  { "text": "Le voisin a récupéré les outils avant la fin de la cérémonie." },
+  { "text": "La poussière est tombée sur la pierre toute la nuit. On ne lit déjà plus la date." },
+  { "requires": { "stats": { "gold": { "min": 40 } } }, "text": "Laisse de l'or et des regrets. L'or a trouvé preneur." },
+  { "requires": { "stats": { "gold": { "max": 2 } } }, "text": "Laisse une cuillère. Il a fallu la partager en trois." },
+  { "requires": { "stats": { "reputation": { "min": 30 } } }, "text": "Tout le village est venu. Le village d'à côté aussi, pour vérifier." },
+  { "requires": { "stats": { "reputation": { "max": -30 } } }, "text": "Tout le village est venu. On a dansé jusqu'à l'aube." },
+  { "requires": { "stats": { "corruption": { "min": 50 } } }, "text": "La nuit, la terre éclaire un peu à cet endroit." },
+  { "requires": { "stats": { "sanity": { "max": 15 } } }, "text": "Ses dernières paroles s'adressaient à la chaise. La chaise n'a pas souhaité commenter." },
+  { "requires": { "stats": { "cunning": { "min": 65 } } }, "text": "Trois créanciers surveillent la tombe. On ne sait jamais." },
+  { "requires": { "stats": { "strength": { "min": 65 } } }, "text": "Il a fallu huit porteurs. Six auraient suffi, mais on se méfiait." },
+  { "requires": { "stats": { "will": { "min": 65 } } }, "text": "Même le prêtre a attendu un moment, au cas où." },
+  { "requires": { "age": [14, 24] }, "text": "C'était tôt. On l'a dit deux fois, puis on est passé à table." },
+  { "requires": { "age": [58, 120] }, "text": "Un âge pareil, dans ce pays, passe pour de l'obstination." },
+  { "requires": { "flags": { "all": ["legally_dead"] } }, "text": "L'administration refuse d'enregistrer ce décès : il l'est déjà." },
+  { "requires": { "race": ["elf"] }, "text": "Les Elfes ont observé trois jours de silence, puis trois jours de reproches." },
+  { "requires": { "race": ["orc"] }, "text": "Dossier clos. Il manque une signature." },
+  { "requires": { "race": ["dwarf"] }, "text": "Repose dans une concession de luxe, payée jusqu'à la Saint-Orvin." }
+]

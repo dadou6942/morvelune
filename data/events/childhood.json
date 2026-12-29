@@ -1,0 +1,110 @@
+[
+  {
+    "id": "first_winter",
+    "title": "La première neige",
+    "requires": { "age": [4, 8] },
+    "text": "La poussière tombe pour la troisième nuit. Les adultes ferment les volets. Par la fente, tu vois la cour devenir blanche et parfaitement silencieuse. Tu as {age} ans. Tu n'as jamais rien vu d'aussi beau.",
+    "epitaph": "{Mort|Morte} en bas âge, un soir de poussière.",
+    "choices": [
+      { "text": "Sortir jouer dedans", "outcome": { "effects": { "corruption": 8, "sanity": 10 }, "text": "Tu fais un bonhomme. Au matin, il a changé de place. Personne ne t'en parle, et on brûle tes gants." } },
+      { "text": "Goûter ce qui passe par la fente", "outcome": { "effects": { "corruption": 5, "will": 6 }, "text": "Ça a le goût du fer, et d'un souvenir qui n'est pas à toi. Une femme, un escalier. Tu n'as jamais vu d'escalier." } },
+      { "text": "Retourner au lit", "outcome": { "effects": { "health": 6 }, "text": "Tu dors. C'est la dernière décision raisonnable qu'on te connaîtra." } }
+    ]
+  },
+  {
+    "id": "elder_returns",
+    "title": "Elle est rentrée",
+    "requires": { "age": [4, 10] },
+    "text": "On a enterré {elder} mardi. Jeudi, elle est à table et réclame du sel. Les adultes se regardent. Personne ne veut être celui qui lui annonce.",
+    "choices": [
+      { "text": "Lui passer le sel", "outcome": { "effects": { "will": 6, "sanity": -4 }, "text": "Elle te remercie. Sa main est froide et très polie. Elle repart le dimanche, toute seule, en fermant bien derrière elle." } },
+      { "text": "Lui dire qu'elle est morte", "check": { "stat": "will", "difficulty": 30 },
+        "success": { "effects": { "reputation": 8, "will": 4 }, "text": "« Ah », dit-elle. Elle plie sa serviette et retourne se coucher où il faut. Au village, on te regarde autrement." },
+        "failure": { "effects": { "sanity": -10 }, "text": "Elle éclate de rire. Puis elle te demande qui est mort. Elle te le demande encore pendant neuf jours." } },
+      { "text": "Te cacher sous la table", "outcome": { "effects": { "cunning": 6, "sanity": -5 }, "text": "De là, tu vois qu'elle est pieds nus. Normal : on avait gardé ses chaussures. C'est toi qui les portes." } },
+      { "text": "Aller chercher la bonne pelle", "requires": { "origin": ["gravedigger"] }, "outcome": { "effects": { "will": 5, "strength": 4 }, "text": "« Brave petit{|e} », dit ta grand-mère. Elle choisit elle-même l'emplacement, un peu plus au soleil. Dans la famille, on sait se tenir." } }
+    ]
+  },
+  {
+    "id": "white_dog",
+    "title": "Le chien blanc",
+    "requires": { "age": [4, 11] },
+    "text": "Un chien blanc te suit depuis trois jours. Il ne mange pas, il ne dort pas et il n'a pas d'ombre. À part ça, c'est un bon chien.",
+    "choices": [
+      { "text": "Le garder", "outcome": { "effects": { "sanity": 12, "corruption": 5 }, "text": "Tu l'appelles Os. Il rajeunit un peu chaque mois. Un matin de printemps, il ne reste dans le panier qu'une trace, encore tiède." } },
+      { "text": "Le chasser", "outcome": { "effects": { "will": 6, "sanity": -5 }, "text": "Il s'assoit au bout du chemin et te regarde. Il y est encore l'année suivante. Il a l'air de comprendre." } },
+      { "text": "Le vendre au percepteur", "outcome": { "effects": { "gold": 6, "cunning": 3 }, "text": "L'Orque pèse le chien, fronce les sourcils devant la balance et l'inscrit dans la colonne « divers »." } }
+    ]
+  },
+  {
+    "id": "market_forgotten",
+    "title": "{Oublié|Oubliée} au marché",
+    "requires": { "age": [7, 11] },
+    "text": "{Guardian} t'emmène au marché pour la première fois. Il rentre avec une chèvre. Il met trois heures à remarquer que la chèvre ne répond pas à ton nom.",
+    "epitaph": "{Mort|Morte} au marché, entre les choux et les couteaux.",
+    "choices": [
+      { "text": "Attendre là où il t'a {laissé|laissée}", "outcome": { "effects": { "will": 6, "sanity": -4 }, "text": "La nuit tombe, puis la poussière. Tu ne bouges pas. On te retrouve au matin sous une couche blanche, les yeux ouverts, avec une grande dignité." } },
+      { "text": "Suivre le marchand de couteaux", "check": { "stat": "cunning", "difficulty": 30 },
+        "success": { "effects": { "cunning": 7, "gold": 4 }, "text": "Il t'apprend à parler aux clients et à compter la monnaie deux fois, dont une en ta faveur." },
+        "failure": { "effects": { "cunning": 3, "health": -8 }, "text": "Il t'apprend comment on tient un couteau. Tu commences par l'autre bout." } },
+      { "text": "Te vendre toi-même, et plus cher que la chèvre", "outcome": { "effects": { "gold": 8, "reputation": -4 }, "schedule": { "event": "buyer_returns", "years": [10, 16] }, "text": "Huit pièces, payées d'avance, livraison à l'âge adulte. Tu signes d'un soleil. L'acheteur plie le contrat avec un soin qui aurait dû t'inquiéter." } }
+    ]
+  },
+  {
+    "id": "well_voice",
+    "title": "La voix du puits",
+    "requires": { "age": [7, 13] },
+    "text": "Le puits du village t'appelle par ton prénom. Il le prononce mal, mais il y met du cœur.",
+    "epitaph": "{Tombé|Tombée} dans un puits qui appelait poliment.",
+    "choices": [
+      { "text": "Lui répondre", "outcome": { "effects": { "corruption": 5, "will": 5 }, "schedule": { "event": "well_calls", "years": [12, 22] }, "text": "Vous parlez jusqu'au soir. Il veut savoir de quelle couleur est le ciel. Tu lui mens un peu, par gentillesse. Il dit qu'il s'en souviendra." } },
+      { "text": "Jeter une grosse pierre", "check": { "stat": "strength", "difficulty": 32 },
+        "success": { "effects": { "strength": 5, "sanity": 4 }, "text": "Un long silence. Puis : « Aïe. » Le puits ne t'adressera plus jamais la parole." },
+        "failure": { "effects": { "health": -8, "strength": 2 }, "text": "Un long silence. Puis la pierre remonte. Elle remonte vite." } },
+      { "text": "Faire payer les autres enfants pour écouter", "outcome": { "effects": { "gold": 6, "cunning": 4, "reputation": -4 }, "text": "Une pièce l'écoute, deux pour poser une question. Le puits réclame sa part. Tu fais {celui|celle} qui n'a pas entendu." } }
+    ]
+  },
+  {
+    "id": "arithmetic",
+    "title": "La leçon de calcul",
+    "requires": { "age": [7, 13] },
+    "text": "Un moine de passage enseigne les chiffres aux enfants. Il compte les morts du dernier hiver, parce que c'est ce qu'il a sous la main. Il s'arrête devant toi : « Quarante et un, plus six ? »",
+    "choices": [
+      { "text": "Compter honnêtement", "check": { "stat": "cunning", "difficulty": 28 },
+        "success": { "effects": { "cunning": 7 }, "text": "« Quarante-sept. » Le moine hoche la tête. Dehors, quelqu'un tousse, puis s'arrête. Il attend un peu. « Quarante-huit. »" },
+        "failure": { "effects": { "cunning": 3, "reputation": -4 }, "text": "Tu dis quarante-cinq. Deux familles reprennent espoir. On te demande de ne plus répondre." } },
+      { "text": "Demander leurs noms", "outcome": { "effects": { "will": 5, "reputation": 4, "sanity": -4 }, "text": "Il les sait tous. Cela prend l'après-midi. Personne n'ose sortir jouer." } },
+      { "text": "Voler sa craie", "outcome": { "effects": { "cunning": 4, "gold": 2, "corruption": 4 }, "text": "Ce n'est pas de la craie. C'est un morceau de lune, taillé en pointe. Tu t'en doutais au goût." } },
+      { "text": "Réciter la suite du registre", "requires": { "origin": ["orphan"] }, "outcome": { "effects": { "will": 4, "cunning": 5, "reputation": 3 }, "text": "Tu l'as recopié trois fois, au temple, les soirs de punition. Le moine te demande de ralentir. Il prend des notes." } }
+    ]
+  },
+  {
+    "id": "millers_son",
+    "title": "Le fils du meunier",
+    "requires": { "age": [9, 13] },
+    "text": "Le fils du meunier a deux ans, vingt livres et trois amis de plus que toi. Il veut tes chaussures.",
+    "epitaph": "{Mort|Morte} pour une paire de chaussures. Elles n'étaient pas à sa taille.",
+    "choices": [
+      { "text": "Te battre", "check": { "stat": "strength", "difficulty": 34 },
+        "success": { "effects": { "strength": 7, "reputation": 5 }, "text": "Tu gagnes. Tu continues même à gagner un moment après la fin." },
+        "failure": { "effects": { "strength": 4, "health": -10 }, "text": "Tu perds les chaussures, une dent et l'idée que le monde est juste. La dent repousse." } },
+      { "text": "Lui vendre les chaussures", "check": { "stat": "cunning", "difficulty": 34 },
+        "success": { "effects": { "gold": 6, "cunning": 5 }, "text": "Il te paie ce qu'il pouvait prendre. Il passera sa vie à sentir que quelque chose lui a échappé." },
+        "failure": { "effects": { "health": -6, "cunning": 2 }, "text": "Il écoute ton offre jusqu'au bout, avec attention. C'est tout ce qu'on peut dire en sa faveur." } },
+      { "text": "Les lui donner", "outcome": { "effects": { "cunning": 4, "sanity": -4 }, "text": "Elles ont la gale. Tu ne précises rien. Tu le regardes partir en marchant de plus en plus vite." } }
+    ]
+  },
+  {
+    "id": "lantern_child",
+    "title": "La lanterne des morts",
+    "requires": { "age": [9, 13] },
+    "text": "Chaque année, le village choisit l'enfant qui portera la lanterne devant les enterrements. C'est un honneur. Le précédent l'a portée jusqu'au bout, et même un peu plus loin.",
+    "choices": [
+      { "text": "Te présenter", "check": { "stat": "will", "difficulty": 32 },
+        "success": { "effects": { "reputation": 9, "will": 5 }, "text": "Onze enterrements dans l'année. Tu n'as pas ri une seule fois, même à celui du boulanger." },
+        "failure": { "effects": { "reputation": -5, "sanity": 6 }, "text": "Tu ris au deuxième. Le mort aussi, ce qui n'arrange rien." } },
+      { "text": "Proposer un rival", "outcome": { "effects": { "cunning": 6, "reputation": -3 }, "text": "Tu vantes son courage, sa taille, son sens de l'orientation. On ne l'a pas revu, mais certaines nuits la lanterne passe encore." } },
+      { "text": "Souffler la lanterne en pleine marche", "outcome": { "effects": { "will": 5, "corruption": 4, "sanity": -4 }, "text": "Dans le noir, le cortège continue sans personne pour le mener. Il arrive quand même. Il arrive toujours." } }
+    ]
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "gravedigger",
+    "name": "Famille de fossoyeurs",
+    "tag": "Fossoyeurs",
+    "text": "Un métier d'avenir. Il faut parfois le refaire deux fois.",
+    "guardian": "ton père",
+    "elder": "ta grand-mère",
+    "start": { "will": 8, "corruption": 4, "reputation": -4 },
+    "birth": "Tu nais une nuit de grande poussière, dans la maison qui jouxte le cimetière. Ton père arrive en retard. Un client n'était pas d'accord."
+  },
+  {
+    "id": "bastard",
+    "name": "Bâtardise noble",
+    "tag": "Bâtardise",
+    "text": "Un sang ancien, une pension discrète et l'interdiction d'approcher du château.",
+    "guardian": "le régisseur",
+    "elder": "la vieille intendante",
+    "start": { "gold": 14, "cunning": 4, "strength": -4, "sanity": -4 },
+    "birth": "Tu nais dans les cuisines d'un château, entre deux plats. Le seigneur fait porter une bourse, un hochet et une lettre qui nie tout."
+  },
+  {
+    "id": "orphan",
+    "name": "Orphelinat du temple",
+    "tag": "Temple",
+    "text": "Du gruau, des psaumes et un dortoir où personne ne prend le lit du fond.",
+    "guardian": "le frère économe",
+    "elder": "la sœur cuisinière",
+    "start": { "will": 10, "cunning": 2, "gold": -5 },
+    "birth": "On te trouve un matin sur les marches du temple, sous une fine couche de poussière. Les moines votent. Tu l'emportes d'une voix."
+  },
+  {
+    "id": "smuggler",
+    "name": "Clan de contrebandiers",
+    "tag": "Contrebande",
+    "text": "La famille d'abord. Ensuite la marchandise. Souvent l'inverse.",
+    "guardian": "ton oncle",
+    "elder": "ta grand-mère",
+    "start": { "cunning": 10, "reputation": -8, "gold": 4 },
+    "birth": "Tu nais au fond d'une barque, au milieu du fleuve, pendant un contrôle. Tu as la présence d'esprit de ne pas crier. On en parle encore."
+  },
+  {
+    "id": "peasant",
+    "name": "Paysans des champs blancs",
+    "tag": "Paysans",
+    "text": "On sème dans la poussière. Ce qui pousse ne ressemble pas toujours à ce qu'on a semé.",
+    "guardian": "ton père",
+    "elder": "ta grand-mère",
+    "start": { "strength": 8, "health": 6, "gold": -4 },
+    "birth": "Tu nais en pleine moisson. On te pose dans un panier de navets. Au soir, il faut un moment pour te retrouver."
+  }
+]

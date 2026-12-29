@@ -1,0 +1,10 @@
+[
+  { "id": "health", "name": "Santé", "min": 0, "max": 100, "good": "up", "help": "À 0, tu meurs. À partir de 40 ans, la vieillesse la ronge un peu plus chaque année." },
+  { "id": "sanity", "name": "Santé mentale", "short": "Mental", "min": 0, "max": 100, "good": "up", "help": "À 0, il arrive que ta main choisisse à ta place." },
+  { "id": "corruption", "name": "Pâleur", "min": 0, "max": 100, "good": "down", "help": "Ce que la poussière de lune fait de toi. Elle donne et elle prend à 25, 50 et 75. À 100, ce n'est plus toi." },
+  { "id": "reputation", "name": "Réputation", "min": -100, "max": 100, "good": "up", "help": "Ce qu'on dit de toi. Très haute, on t'invite. Très basse, on vient te chercher." },
+  { "id": "gold", "name": "Or", "min": 0, "max": 9999, "good": "up", "help": "Vivre coûte environ 3 pièces par an. Sans elles, tu as faim et ta santé baisse." },
+  { "id": "strength", "name": "Force", "min": 0, "max": 100, "good": "up", "help": "Pour frapper, porter, creuser et survivre aux soins." },
+  { "id": "cunning", "name": "Ruse", "min": 0, "max": 100, "good": "up", "help": "Pour mentir, compter et marchander." },
+  { "id": "will", "name": "Volonté", "min": 0, "max": 100, "good": "up", "help": "Pour tenir bon devant les morts, les juges et la lune." }
+]

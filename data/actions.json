@@ -1,0 +1,62 @@
+[
+  {
+    "id": "train", "name": "S'entraîner", "effects": { "strength": 4, "health": -1 }, "trained": ["strength"],
+    "texts": [
+      "Tu frappes un poteau toute l'année. Le poteau progresse aussi.",
+      "Tu portes des pierres d'un tas à un autre. En automne, tu les rapportes.",
+      "Un vieux soldat t'apprend trois bottes. Il est mort avant la quatrième, d'une botte.",
+      "Tu cours chaque matin. Personne ne te poursuit. C'est nouveau, et assez triste.",
+      "Tu t'entraînes à l'épée contre un épouvantail. Le score reste serré."
+    ]
+  },
+  {
+    "id": "work", "name": "Travailler", "effects": { "gold": 8, "sanity": -1, "health": -1 },
+    "texts": [
+      "Tu balaies la poussière des toits. Elle retombe. C'est un emploi stable.",
+      "Tu charries du bois, des sacs et un cousin du bailli. On te paie au poids.",
+      "Tu passes l'année à la tannerie. Les gens te laissent de la place au marché.",
+      "Tu plumes des oies pour des oreillers de nobles. Les oies te reconnaissent dans la rue.",
+      "Tu recopies des actes de décès. Tu en corriges l'orthographe, faute de mieux."
+    ]
+  },
+  {
+    "id": "study", "name": "Étudier", "effects": { "cunning": 4, "gold": -2 }, "trained": ["cunning"],
+    "texts": [
+      "Tu lis un traité de logique. Le dernier chapitre réfute les autres.",
+      "Tu apprends à compter sur les doigts, puis sur ceux des autres.",
+      "Un joueur professionnel te donne des leçons. Tu paies la dernière sans t'en apercevoir.",
+      "Tu étudies les lois du royaume. Il y en a deux, et elles se contredisent.",
+      "Tu loues un livre au temple. Quelqu'un a souligné les passages sur toi."
+    ]
+  },
+  {
+    "id": "pray", "name": "Prier", "effects": { "will": 4, "sanity": 3 }, "trained": ["will"],
+    "texts": [
+      "Tu pries une lune morte. Elle ne répond pas. Tu préfères ça.",
+      "Tu jeûnes quarante jours. Au trentième, une voix te recommande la soupe.",
+      "Tu veilles les reliques, la nuit. Une seule a bougé, et poliment.",
+      "Tu apprends les cent douze psaumes. Le cent treizième t'apprend, lui.",
+      "Tu te confesses. Le prêtre prend des notes, puis te demande si tu fais ça souvent."
+    ]
+  },
+  {
+    "id": "tavern", "name": "Traîner à la taverne", "effects": { "sanity": 12, "gold": -3, "reputation": 1, "health": -1 },
+    "texts": [
+      "Tu chantes faux avec des gens qui chantent pire. C'est ta meilleure année depuis longtemps.",
+      "Le tavernier te garde une chaise. Il en retire une dent de temps en temps.",
+      "Tu gagnes un concours de boisson. On te remet le perdant.",
+      "Tu racontes ta vie à une inconnue. Elle est partie avant la fin, mais tu avais commencé tôt.",
+      "On joue aux cartes avec un jeu de cinquante-trois. Personne ne parle de la dernière carte."
+    ]
+  },
+  {
+    "id": "rest", "name": "Se reposer", "effects": { "health": 8, "sanity": 4 },
+    "texts": [
+      "Tu dors. Tu te lèves. Tu regrettes. Tu te recouches.",
+      "Tu passes l'année au coin du feu. Le feu fait l'essentiel de la conversation.",
+      "Un rebouteux te prescrit du bouillon et du silence. Le bouillon est la partie difficile.",
+      "Tu soignes tes blessures, sauf celles qui se voient.",
+      "Tu ne fais rien, méthodiquement, et tu y prends goût."
+    ]
+  }
+]
