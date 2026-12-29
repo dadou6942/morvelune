@@ -4,9 +4,11 @@
 import { findEvent } from './events.js';
 import { findPerson, newFamily, NO_SCHOOL, TALENTS } from './family.js';
 import { newLineage } from './lineage.js';
+import { newGear } from './gear.js';
+import { currentFoe, fightSpec } from './combat.js';
 
-export const SAVE_VERSION = 2;
-const PHASES = ['birth', 'actions', 'event', 'outcome', 'dead'];
+export const SAVE_VERSION = 3;
+const PHASES = ['birth', 'actions', 'event', 'fight', 'outcome', 'dead'];
 
 // One function per version jump, for example `1: (life) => upgradedLife`.
 const MIGRATIONS = {
@@ -31,6 +33,8 @@ const MIGRATIONS = {
       inherited: false,
     },
   }),
+  // Version 3 brought fights: everyone starts with bare hands.
+  2: (life) => ({ ...life, gear: newGear(), battles: { fought: 0, won: 0 }, fight: null }),
 };
 
 export function serializeLife(life) {
@@ -151,6 +155,31 @@ function isCurrent(life, content) {
       && isNoteList(prelude.notes) && isNoticeList(prelude.notices));
 }
 
+const isCount = (value) => Number.isInteger(value) && value >= 0;
+
+function isGear(value, content) {
+  if (!isObject(value)) return false;
+  const { weapon, armour } = value;
+  return (weapon === null || (isObject(weapon) && content.weapons.some((item) => item.id === weapon.id && !item.bare)
+      && isCount(weapon.kills) && isTextList(weapon.bearers) && weapon.bearers.length > 0))
+    && (armour === null || (isObject(armour) && hasId(content.armours, armour.id)));
+}
+
+function isFight(life, content) {
+  const { fight } = life;
+  if (!isObject(fight) || !isCurrent(life, content)) return false;
+  const event = findEvent(content, life.current.eventId);
+  if (!fightSpec(event, fight)) return false;
+  const { moves, mercy } = currentFoe(life, content, event);
+  const asking = fight.stage === 'mercy';
+  return (asking ? Boolean(mercy) : fight.stage === 'round')
+    && Array.isArray(fight.moves) && fight.moves.length === 2 && fight.moves.every((index) => isObject(moves[index]))
+    && isCount(fight.vigor) && isCount(fight.max) && fight.vigor <= fight.max && asking === (fight.vigor === 0)
+    && isCount(fight.round) && Number.isFinite(fight.momentum)
+    && isTextList(fight.lines)
+    && isChangeList(fight.changes, content) && isNoteList(fight.notes) && isChangeList(fight.spent, content);
+}
+
 function isLife(life, content) {
   return isObject(life)
     && PHASES.includes(life.phase)
@@ -165,6 +194,8 @@ function isLife(life, content) {
     && isFamily(life.family, content)
     && isLineage(life.lineage, content)
     && isHome(life.home)
+    && isGear(life.gear, content)
+    && isObject(life.battles) && isCount(life.battles.fought) && isCount(life.battles.won)
     && Array.isArray(life.news)
     && life.news.every((item) => isObject(item) && isText(item.text) && isChangeList(item.changes, content))
     && isObject(life.flags)
@@ -177,6 +208,7 @@ function isLife(life, content) {
     && life.log.every((entry) =>
       isObject(entry) && Number.isInteger(entry.age) && isText(entry.text) && (entry.title === null || isText(entry.title)))
     && (life.phase !== 'event' || isCurrent(life, content))
+    && (life.phase === 'fight' ? isFight(life, content) : life.fight === null)
     && (!['birth', 'outcome'].includes(life.phase) || isResult(life.result, content))
     && (life.phase !== 'actions' || life.result === null || isResult(life.result, content))
     && (life.phase !== 'dead' || (isObject(life.death) && isText(life.death.epitaph) && isTextList(life.death.remarks)));

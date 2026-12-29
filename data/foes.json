@@ -1,0 +1,664 @@
+[
+  {
+    "id": "stray_dog",
+    "name": "Le chien errant",
+    "noun": "le chien",
+    "gender": "male",
+    "kind": "beast",
+    "vigor": 22,
+    "skill": 36,
+    "flee": 40,
+    "refusal": "Une bête ne fait pas de prisonniers.",
+    "moves": [
+      {
+        "text": "Le chien se ramasse sur ses pattes arrière. Il va te sauter à la gorge.",
+        "harm": 21,
+        "strike": -5,
+        "parry": 5,
+        "feint": 12
+      },
+      { "text": "Le chien tourne autour de toi et vise tes mollets.", "harm": 11, "strike": 8, "parry": -8 },
+      {
+        "text": "Le chien s'arrête pour lécher une vieille plaie à sa patte.",
+        "harm": 0,
+        "weight": 5,
+        "strike": 15,
+        "flee": 20
+      }
+    ],
+    "hits": ["Ses dents se referment sur ton bras.", "Il te mord la jambe et secoue la tête."],
+    "fall": "Le chien se couche sur le côté, respire encore un peu et meurt.",
+    "death": {
+      "text": "Le chien te prend à la gorge et ne lâche plus. Le berger te trouve au matin.",
+      "epitaph": "{Tué|Tuée} par un chien errant."
+    }
+  },
+  {
+    "id": "sow",
+    "name": "La truie du meunier",
+    "noun": "la truie",
+    "gender": "female",
+    "kind": "beast",
+    "vigor": 38,
+    "skill": 38,
+    "flee": 55,
+    "refusal": "Une bête ne fait pas de prisonniers.",
+    "moves": [
+      { "text": "La truie baisse la tête et charge.", "harm": 22, "strike": -8, "parry": -5, "feint": 15 },
+      { "text": "La truie essaie de te coincer contre le mur.", "harm": 14, "strike": 6, "flee": -20 },
+      {
+        "text": "La truie a trouvé quelque chose à manger et te tourne le dos.",
+        "harm": 0,
+        "weight": 6,
+        "strike": 18,
+        "flee": 25
+      }
+    ],
+    "hits": ["Elle te renverse et te marche dessus.", "Elle te mord la cuisse et tire."],
+    "fall": "La truie s'écroule d'un coup, et le sol tremble.",
+    "death": {
+      "text": "La truie te renverse et t'écrase la poitrine. Le meunier t'entend crier et n'ose pas sortir.",
+      "epitaph": "{Tué|Tuée} par une truie."
+    }
+  },
+  {
+    "id": "old_baudry",
+    "name": "Le vieux Baudry",
+    "noun": "le vieux Baudry",
+    "gender": "male",
+    "kind": "dead",
+    "vigor": 19,
+    "skill": 30,
+    "flee": 80,
+    "refusal": "Les morts n'écoutent pas.",
+    "moves": [
+      { "text": "Le vieux Baudry attrape son tabouret et le lève au-dessus de toi.", "harm": 14, "feint": 8 },
+      {
+        "text": "Le vieux Baudry te pousse des deux mains, comme on pousse un ivrogne.",
+        "harm": 10,
+        "parry": 8
+      },
+      {
+        "text": "Le vieux Baudry se rassoit et cherche son verre.",
+        "harm": 0,
+        "weight": 8,
+        "strike": 15,
+        "flee": 15
+      }
+    ],
+    "hits": ["Le tabouret se casse sur ton dos.", "Tu tombes contre le bord de la table."],
+    "fall": "Le vieux Baudry pose la tête sur la table, comme quand il avait trop bu.",
+    "death": {
+      "text": "Tu tombes en arrière et ta tête cogne la cheminée. Le vieux Baudry se rassoit à sa place.",
+      "epitaph": "{Tué|Tuée} à la taverne par un vieil homme déjà mort."
+    }
+  },
+  {
+    "id": "dead_shovel",
+    "name": "Le mort à la pelle",
+    "noun": "le mort",
+    "gender": "male",
+    "kind": "dead",
+    "vigor": 31,
+    "skill": 42,
+    "flee": 60,
+    "refusal": "Les morts n'écoutent pas.",
+    "moves": [
+      {
+        "text": "Le mort lève sa pelle à deux mains, très haut au-dessus de ta tête.",
+        "harm": 24,
+        "strike": -4,
+        "parry": -4,
+        "feint": 12
+      },
+      {
+        "text": "Le mort balaie devant lui avec la pelle, à hauteur de tes genoux.",
+        "harm": 14,
+        "parry": 10,
+        "feint": -10
+      },
+      {
+        "text": "Le mort lâche sa pelle et tend les mains pour t'étrangler.",
+        "harm": 18,
+        "strike": 10,
+        "flee": -15
+      },
+      {
+        "text": "Sa pelle est coincée dans la terre gelée. Le mort tire dessus.",
+        "harm": 0,
+        "weight": 5,
+        "strike": 15,
+        "flee": 20
+      }
+    ],
+    "hits": ["La pelle t'ouvre le front.", "Tu prends le plat de la pelle dans les côtes."],
+    "fall": "Le mort tombe en avant. Cette fois, il ne se relève pas.",
+    "death": {
+      "text": "La pelle te fend le crâne. Le mort te regarde un moment, puis commence à creuser.",
+      "epitaph": "{Tué|Tuée} à coups de pelle par un mort."
+    }
+  },
+  {
+    "id": "dead_bride",
+    "name": "La mariée",
+    "noun": "la mariée",
+    "gender": "female",
+    "kind": "dead",
+    "vigor": 26,
+    "skill": 46,
+    "flee": 45,
+    "refusal": "Les morts n'écoutent pas.",
+    "moves": [
+      {
+        "text": "La mariée ouvre les bras pour te serrer contre elle.",
+        "harm": 21,
+        "strike": 6,
+        "flee": -10,
+        "effects": { "corruption": 2 }
+      },
+      {
+        "text": "La mariée court vers toi, les ongles en avant.",
+        "harm": 16,
+        "strike": -4,
+        "parry": 6,
+        "feint": 8
+      },
+      {
+        "text": "La mariée te prend la main gauche et regarde tes doigts un par un.",
+        "harm": 0,
+        "weight": 5,
+        "strike": 12,
+        "flee": -20
+      }
+    ],
+    "hits": ["Ses ongles te labourent la joue.", "Elle te serre si fort que tu sens une côte casser."],
+    "fall": "La mariée s'assoit par terre, arrange sa robe et ne bouge plus.",
+    "death": {
+      "text": "Elle te serre contre elle jusqu'à ce que tu ne respires plus. On vous trouve au matin, et il faut quatre hommes pour ouvrir ses bras.",
+      "epitaph": "{Étouffé|Étouffée} par une mariée morte."
+    }
+  },
+  {
+    "id": "drowned",
+    "name": "Le noyé",
+    "noun": "le noyé",
+    "gender": "male",
+    "kind": "dead",
+    "vigor": 43,
+    "skill": 38,
+    "flee": 75,
+    "refusal": "Les morts n'écoutent pas.",
+    "moves": [
+      {
+        "text": "Le noyé se laisse tomber sur toi de tout son poids.",
+        "harm": 22,
+        "strike": -6,
+        "parry": -8,
+        "feint": 16
+      },
+      {
+        "text": "Le noyé attrape ta cheville pour te tirer vers l'eau.",
+        "harm": 16,
+        "strike": 8,
+        "flee": -25
+      },
+      {
+        "text": "Le noyé ouvre la bouche et te crache l'eau de la rivière au visage.",
+        "harm": 10,
+        "parry": 5
+      },
+      {
+        "text": "Le noyé s'arrête pour vider l'eau de ses bottes.",
+        "harm": 0,
+        "weight": 5,
+        "strike": 15,
+        "flee": 15
+      }
+    ],
+    "hits": ["Il t'écrase sous lui, et tu avales de l'eau sale.", "Il te traîne sur les pierres de la berge."],
+    "fall": "Le noyé tombe à plat ventre et se vide de son eau.",
+    "death": {
+      "text": "Il te tient la tête sous l'eau jusqu'à ce que tu arrêtes de bouger.",
+      "epitaph": "{Noyé|Noyée} par un noyé."
+    }
+  },
+  {
+    "id": "headsman",
+    "name": "Le bourreau mort",
+    "noun": "le bourreau",
+    "gender": "male",
+    "kind": "dead",
+    "vigor": 41,
+    "skill": 52,
+    "flee": 60,
+    "refusal": "Les morts n'écoutent pas.",
+    "moves": [
+      {
+        "text": "Le bourreau lève sa hache et attend que tu baisses la tête.",
+        "harm": 30,
+        "strike": 2,
+        "parry": -10,
+        "feint": 14
+      },
+      {
+        "text": "Le bourreau fait tourner sa hache à hauteur de ton cou.",
+        "harm": 22,
+        "parry": 8,
+        "feint": -6
+      },
+      {
+        "text": "Le bourreau t'attrape par les cheveux pour te traîner jusqu'au billot.",
+        "harm": 14,
+        "strike": 12,
+        "flee": -30
+      },
+      {
+        "text": "Le bourreau te montre le billot du doigt.",
+        "harm": 0,
+        "weight": 5,
+        "strike": 12,
+        "flee": 20
+      }
+    ],
+    "hits": ["La hache t'entaille l'épaule jusqu'à l'os.", "Il te frappe avec le manche, en pleine figure."],
+    "fall": "Le bourreau tombe à genoux, la tête posée sur son billot.",
+    "death": {
+      "text": "La hache tombe, et ta tête roule dans le panier. Il a toujours bien fait son travail.",
+      "epitaph": "{Décapité|Décapitée} par un bourreau mort."
+    }
+  },
+  {
+    "id": "ice_knight",
+    "name": "Le chevalier gelé",
+    "noun": "le chevalier",
+    "gender": "male",
+    "kind": "dead",
+    "vigor": 60,
+    "skill": 60,
+    "flee": 55,
+    "refusal": "Les morts n'écoutent pas.",
+    "moves": [
+      {
+        "text": "Le chevalier court vers toi, l'épée pointée sur ton ventre.",
+        "harm": 32,
+        "strike": -6,
+        "parry": 6,
+        "feint": 12
+      },
+      {
+        "text": "Le chevalier frappe de haut en bas, trois fois de suite.",
+        "harm": 27,
+        "parry": -10,
+        "feint": 8
+      },
+      {
+        "text": "Le chevalier donne un coup de bouclier pour te faire tomber.",
+        "harm": 18,
+        "strike": 8,
+        "flee": -10
+      },
+      {
+        "text": "Le chevalier baisse son épée et te salue.",
+        "harm": 0,
+        "weight": 5,
+        "strike": 12,
+        "flee": 25
+      }
+    ],
+    "hits": [
+      "L'épée te traverse le bras. Elle est si froide que tu ne saignes pas tout de suite.",
+      "Tu entends tes côtes craquer avant d'avoir mal."
+    ],
+    "fall": "Le chevalier pose un genou à terre et te tend son épée. Son armure est vide.",
+    "death": {
+      "text": "L'épée te traverse la poitrine. Le chevalier te ferme les yeux, essuie sa lame et retourne sur la route.",
+      "epitaph": "{Tué|Tuée} par un chevalier mort depuis des siècles."
+    }
+  },
+  {
+    "id": "chalk_giant",
+    "name": "Le géant de poussière",
+    "noun": "le géant",
+    "gender": "male",
+    "kind": "beast",
+    "vigor": 79,
+    "skill": 40,
+    "flee": 85,
+    "refusal": "Il ne te voit même pas lever les mains.",
+    "moves": [
+      {
+        "text": "Le géant lève le pied au-dessus de toi.",
+        "harm": 29,
+        "strike": -10,
+        "parry": -20,
+        "feint": 18,
+        "effects": { "corruption": 2 }
+      },
+      {
+        "text": "Le géant respire, et un nuage de poussière t'entoure.",
+        "harm": 10,
+        "parry": -5,
+        "strike": 6,
+        "effects": { "corruption": 5 }
+      },
+      { "text": "Le géant arrache un arbre et cherche où le poser.", "harm": 22, "parry": 4, "feint": 4 },
+      {
+        "text": "Le géant perd un bras et met un moment à le recoller.",
+        "harm": 0,
+        "weight": 6,
+        "strike": 15
+      }
+    ],
+    "hits": [
+      "Tu te retrouves sous un tas de poussière et tu dois creuser pour respirer.",
+      "Il te jette contre un mur."
+    ],
+    "fall": "Le géant s'effondre d'un coup. La poussière recouvre trois champs et retombe pendant deux jours.",
+    "death": {
+      "text": "Le pied du géant retombe sur toi. Il ne s'est rendu compte de rien.",
+      "epitaph": "{Écrasé|Écrasée} par un géant de poussière."
+    }
+  },
+  {
+    "id": "bandit",
+    "name": "Le bandit",
+    "noun": "le bandit",
+    "gender": "male",
+    "kind": "human",
+    "vigor": 29,
+    "skill": 44,
+    "flee": 50,
+    "ransom": 10,
+    "purse": 7,
+    "weapon": "cudgel",
+    "mercy": "thief",
+    "moves": [
+      { "text": "Le bandit fait tourner son gourdin et vise ta tête.", "harm": 21, "parry": 6, "feint": 4 },
+      {
+        "text": "Le bandit regarde derrière toi, comme si quelqu'un arrivait.",
+        "harm": 19,
+        "strike": 10,
+        "parry": -4,
+        "feint": -12
+      },
+      {
+        "text": "Le bandit te jette une pierre et la suit en courant.",
+        "harm": 14,
+        "strike": -4,
+        "feint": 10
+      },
+      {
+        "text": "Le bandit s'arrête pour reprendre son souffle, les mains sur les genoux.",
+        "harm": 0,
+        "weight": 5,
+        "strike": 15,
+        "flee": 20
+      }
+    ],
+    "hits": [
+      "Le gourdin t'arrive sur l'oreille, et tu entends sonner une cloche.",
+      "Tu prends le coup dans le ventre."
+    ],
+    "fall": "Le bandit tombe à genoux, les deux mains sur la tête.",
+    "death": {
+      "text": "Il frappe jusqu'à ce que tu ne bouges plus. Il prend ta bourse, tes bottes et ton chapeau.",
+      "epitaph": "{Tué|Tuée} par un bandit dans le bois des pendus."
+    }
+  },
+  {
+    "id": "servant",
+    "name": "Ton adversaire",
+    "noun": "ton adversaire",
+    "gender": "male",
+    "kind": "human",
+    "vigor": 31,
+    "skill": 46,
+    "flee": 60,
+    "ransom": 0,
+    "purse": 6,
+    "weapon": "sword",
+    "mercy": "duel",
+    "moves": [
+      {
+        "text": "Ton adversaire lève son épée au-dessus de son casque.",
+        "harm": 21,
+        "strike": 4,
+        "parry": 4,
+        "feint": 6
+      },
+      {
+        "text": "Ton adversaire tend le bras et vise le trou de ton casque.",
+        "harm": 24,
+        "parry": 10,
+        "feint": -4
+      },
+      { "text": "Ton adversaire fonce sur toi, l'épaule en avant.", "harm": 14, "strike": -4, "feint": 14 },
+      {
+        "text": "Ton adversaire essaie de relever sa visière. Il ne voit plus rien.",
+        "harm": 0,
+        "weight": 5,
+        "strike": 18,
+        "flee": 15
+      }
+    ],
+    "hits": [
+      "La lame passe sous ton armure et t'ouvre le côté.",
+      "Le coup plie ton casque, et le métal te rentre dans le front."
+    ],
+    "fall": "Ton adversaire tombe sur le dos et n'arrive pas à se relever, à cause de l'armure.",
+    "death": {
+      "text": "La lame passe sous l'armure et te perce le ventre. Tu meurs à l'aube, sous le nom d'un autre.",
+      "epitaph": "{Mort|Morte} en duel, dans l'armure d'un autre."
+    }
+  },
+  {
+    "id": "butcher",
+    "name": "Le boucher",
+    "noun": "le boucher",
+    "gender": "male",
+    "kind": "human",
+    "vigor": 36,
+    "skill": 46,
+    "flee": 60,
+    "refusal": "Ils ont voté ta mort. Ils ne veulent rien d'autre.",
+    "moves": [
+      {
+        "text": "Le boucher lève son couperet comme devant une carcasse.",
+        "harm": 24,
+        "strike": 2,
+        "parry": 4,
+        "feint": 8
+      },
+      { "text": "Le boucher te pousse contre la cheminée.", "harm": 14, "strike": 8, "flee": -10 },
+      { "text": "Le boucher attrape une chaise et te la lance.", "harm": 13, "parry": 10, "feint": -5 },
+      {
+        "text": "Le boucher se retourne pour demander aux autres d'entrer. Personne n'entre.",
+        "harm": 0,
+        "weight": 6,
+        "strike": 16,
+        "flee": 15
+      }
+    ],
+    "hits": ["Le couperet t'ouvre l'avant-bras.", "Il te cogne la tête contre le mur."],
+    "fall": "Le boucher tombe dans l'entrée. Les autres reculent.",
+    "death": {
+      "text": "Le couperet te touche au cou. Le prêtre arrive trop tard, et les voisins évitent de se regarder.",
+      "epitaph": "{Tué|Tuée} par ses voisins."
+    }
+  },
+  {
+    "id": "brother",
+    "name": "Le frère aîné",
+    "noun": "le frère aîné",
+    "gender": "male",
+    "kind": "human",
+    "vigor": 24,
+    "skill": 42,
+    "flee": 75,
+    "ransom": 3,
+    "moves": [
+      { "text": "Le frère aîné remonte ses manches et vise ton nez.", "harm": 14, "parry": 6 },
+      {
+        "text": "Le frère aîné te jette une botte de foin et arrive derrière.",
+        "harm": 11,
+        "strike": 4,
+        "feint": 8
+      },
+      { "text": "Le frère aîné t'attrape par le col.", "harm": 13, "strike": 8, "flee": -20 }
+    ],
+    "hits": ["Il te casse le nez.", "Son poing te ferme un œil."],
+    "fall": "Le frère aîné s'assoit dans le foin et te dit que ça suffit.",
+    "death": {
+      "text": "Il te frappe trop fort, et ta tête cogne la charrue. La famille t'enterre derrière la grange et n'en parle à personne.",
+      "epitaph": "{Mort|Morte} dans une grange, pour le mariage des autres."
+    }
+  },
+  {
+    "id": "wrestler",
+    "name": "Le lutteur de foire",
+    "noun": "le lutteur",
+    "gender": "male",
+    "kind": "human",
+    "vigor": 36,
+    "skill": 48,
+    "flee": 90,
+    "ransom": 0,
+    "moves": [
+      {
+        "text": "Le lutteur ouvre les bras et s'approche lentement.",
+        "harm": 14,
+        "strike": 2,
+        "parry": -8,
+        "feint": 12
+      },
+      { "text": "Le lutteur te fait un croche-pied.", "harm": 8, "strike": 6, "parry": 8 },
+      { "text": "Le lutteur te soulève et cherche un endroit dur.", "harm": 19, "strike": 6, "feint": -8 },
+      { "text": "Le lutteur salue la foule.", "harm": 0, "weight": 7, "strike": 15 }
+    ],
+    "hits": [
+      "Tu voles par-dessus la corde et tu atterris sur un marchand de saucisses.",
+      "Il te plie dans un sens où tu ne te pliais pas avant."
+    ],
+    "fall": "Le lutteur tombe de tout son long. La foule met un moment à comprendre.",
+    "yielded": {
+      "text": "Tu tapes trois fois par terre avec la main. Le lutteur te relève et te conseille de manger plus."
+    },
+    "death": {
+      "text": "Tu retombes sur la nuque. Le lutteur pleure à ton enterrement et paie le cercueil.",
+      "epitaph": "{Mort|Morte} à la foire, pour 12 pièces."
+    }
+  },
+  {
+    "id": "duellist",
+    "name": "Le duelliste",
+    "noun": "le duelliste",
+    "gender": "male",
+    "kind": "human",
+    "vigor": 41,
+    "skill": 62,
+    "flee": 45,
+    "ransom": 0,
+    "purse": 25,
+    "weapon": "rapier",
+    "mercy": "duel",
+    "moves": [
+      { "text": "Le duelliste vise ton cœur, sans se presser.", "harm": 29, "parry": 4, "feint": 6 },
+      {
+        "text": "Le duelliste baisse sa garde et te sourit.",
+        "harm": 26,
+        "strike": -14,
+        "parry": 10,
+        "feint": -4
+      },
+      {
+        "text": "Le duelliste te pique la main pour te faire lâcher prise.",
+        "harm": 13,
+        "strike": 8,
+        "parry": -4
+      },
+      {
+        "text": "Le duelliste s'arrête pour noter quelque chose dans son carnet.",
+        "harm": 0,
+        "weight": 5,
+        "strike": 14,
+        "flee": 15
+      }
+    ],
+    "hits": [
+      "La pointe te traverse l'épaule et ressort de l'autre côté.",
+      "Tu ne vois pas le coup. Tu vois seulement ton sang."
+    ],
+    "fall": "Le duelliste lâche sa rapière et regarde ses mains, très étonné.",
+    "yielded": { "text": "Tu jettes ton arme. Il te regarde longtemps, écrit « a refusé » dans son carnet et s'en va." },
+    "death": {
+      "text": "La rapière te traverse le cœur. Il écrit ton nom dans son carnet et te demande comment il s'écrit. Tu n'as pas le temps de répondre.",
+      "epitaph": "{Tué|Tuée} en duel, numéro trente-deux."
+    }
+  },
+  {
+    "id": "avenger",
+    "name": "La fille du mort",
+    "noun": "la jeune femme",
+    "gender": "female",
+    "kind": "human",
+    "vigor": 31,
+    "skill": 48,
+    "flee": 45,
+    "refusal": "Elle n'est pas venue pour de l'argent.",
+    "mercy": "avenger",
+    "moves": [
+      {
+        "text": "Elle lève sa hache des deux mains et crie le nom de son père.",
+        "harm": 26,
+        "strike": 4,
+        "parry": 6,
+        "feint": 8
+      },
+      {
+        "text": "Elle frappe vite et bas, comme on coupe du petit bois.",
+        "harm": 16,
+        "strike": -4,
+        "parry": 6
+      },
+      { "text": "Elle se jette sur toi sans se protéger.", "harm": 21, "strike": 14, "parry": -8 },
+      { "text": "Elle s'arrête. Ses mains tremblent.", "harm": 0, "weight": 5, "strike": 12, "flee": 20 }
+    ],
+    "hits": ["La hache te mord la cuisse.", "Elle te touche au bras, et tu lâches presque prise."],
+    "fall": "La hache lui tombe des mains.",
+    "death": {
+      "text": "La hache te touche à la tête. Elle s'assoit à côté de toi et attend que tu meures, comme elle a attendu avec son père.",
+      "epitaph": "{Tué|Tuée} par vengeance."
+    }
+  },
+  {
+    "id": "sibling",
+    "relative": "sibling",
+    "name": "Ton frère ou ta sœur",
+    "noun": "{sibling}",
+    "gender": "male",
+    "kind": "human",
+    "vigor": 17,
+    "skill": 34,
+    "flee": 80,
+    "ransom": 12,
+    "mercy": "kin",
+    "moves": [
+      { "text": "{sibling} attrape le tisonnier.", "harm": 18, "parry": 6, "feint": 4 },
+      { "text": "{sibling} te saute dessus, comme dans votre enfance.", "harm": 11, "strike": 6, "feint": 8 },
+      { "text": "{sibling} te jette la vaisselle à la tête.", "harm": 10, "strike": 4, "parry": 8 },
+      {
+        "text": "{sibling} s'arrête et te demande si tu as fini.",
+        "harm": 0,
+        "weight": 5,
+        "strike": 14,
+        "flee": 10
+      }
+    ],
+    "hits": ["Tu tombes dans l'escalier et tu comptes les marches avec ton dos.", "Le coup t'ouvre l'arcade."],
+    "fall": "{sibling} glisse contre le mur et reste {sibling:assis|assise} par terre.",
+    "death": {
+      "text": "Tu tombes en arrière dans l'escalier et tu te brises la nuque. {sibling} reste longtemps en haut des marches.",
+      "epitaph": "{Tué|Tuée} par {sibling:son frère|sa sœur}, pour une maison."
+    }
+  }
+]

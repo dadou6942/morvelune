@@ -70,17 +70,18 @@
       },
       {
         "text": "Partir à la recherche {suitor:de la fiancée|du fiancé}",
-        "check": { "stat": "strength", "difficulty": 44 },
-        "success": {
-          "effects": { "gold": 10, "reputation": 5 },
-          "text": "Tu trouves l'autre dans une grange, à deux villages de là, et tu {suitor:la|le} ramènes sur ton épaule. La famille te paie 10 pièces. Le mariage a lieu, sans beaucoup de joie."
-        },
-        "failure": {
-          "effects": { "health": -10, "reputation": 2 },
-          "text": "Tu trouves l'autre dans une grange, avec ses quatre frères. Tu rentres avec un œil fermé.",
-          "death": {
-            "text": "Tu trouves l'autre dans une grange, avec ses quatre frères. Ils te frappent plus fort qu'ils ne le voulaient.",
-            "epitaph": "{Tué|Tuée} dans une grange, pour le mariage de quelqu'un d'autre."
+        "outcome": {
+          "text": "Tu trouves {suitor:la fiancée|le fiancé} dans une grange, à deux villages de là. Son frère aîné garde la porte.",
+          "fight": {
+            "foe": "brother",
+            "win": {
+              "effects": { "gold": 10, "reputation": 5 },
+              "text": "Tu ramènes {suitor:la fiancée|le fiancé} sur ton épaule. La famille te paie 10 pièces. Le mariage a lieu, sans beaucoup de joie."
+            },
+            "fled": {
+              "effects": { "reputation": -2 },
+              "text": "Au temple, tu racontes que tu n'as trouvé personne. On regarde ton nez, et on n'insiste pas."
+            }
           }
         }
       }
@@ -804,19 +805,22 @@
       },
       {
         "text": "{sibling:Le|La} jeter dehors",
-        "check": { "stat": "strength", "difficulty": 42 },
-        "success": {
-          "effects": { "reputation": -3, "strength": 2 },
-          "family": { "bond": { "sibling": -10 } },
-          "text": "Tu portes le lit dehors, avec {sibling} dedans. Tout le village regarde."
-        },
-        "failure": {
-          "effects": { "health": -14 },
-          "family": { "bond": { "sibling": 8 } },
-          "text": "{sibling} se bat mieux que dans ton souvenir. Vous roulez dans l'escalier, et c'est toi qui amortis la chute.",
-          "death": {
-            "text": "Vous roulez tous les deux dans l'escalier, et ta nuque heurte la dernière marche.",
-            "epitaph": "{Mort|Morte} en se battant pour une maison."
+        "outcome": {
+          "text": "Tu attrapes le lit pour le sortir. {sibling} l'attrape de l'autre côté, puis lâche le lit et te frappe au visage.",
+          "fight": {
+            "foe": "sibling",
+            "win": {
+              "effects": { "strength": 2 },
+              "text": "Le soir, tu remets le lit à sa place. La maison est à toi."
+            },
+            "fled": {
+              "effects": { "gold": -12, "reputation": -3 },
+              "text": "Tu dors trois nuits dans la grange. Pour rentrer chez toi, tu dois donner 12 pièces à {sibling}."
+            },
+            "yielded": {
+              "effects": { "gold": -12 },
+              "text": "Tu dis que ça suffit. {sibling} t'aide à te relever et te demande 12 pièces pour sa part de la maison."
+            }
           }
         }
       }

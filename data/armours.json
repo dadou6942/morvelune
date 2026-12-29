@@ -1,0 +1,20 @@
+[
+  { "id": "padded", "name": "Manteau rembourré", "price": 8, "protect": 1 },
+  { "id": "leather", "name": "Cuir bouilli", "price": 16, "protect": 2 },
+  { "id": "mail", "name": "Cotte de mailles", "price": 30, "protect": 4, "bonus": { "flee": -8 } },
+  {
+    "id": "plate",
+    "name": "Armure de plaques",
+    "price": 52,
+    "protect": 6,
+    "bonus": { "flee": -15, "feint": -8 }
+  },
+  {
+    "id": "old_mail",
+    "name": "Vieille cotte de mailles",
+    "price": 22,
+    "found": true,
+    "protect": 3,
+    "bonus": { "flee": -5 }
+  }
+]

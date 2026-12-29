@@ -116,6 +116,10 @@ test('choice previews match the real outcome, for every choice of every event', 
       life.stats.gold = 30;
       for (const option of listChoices(life, content, event)) {
         const after = chooseOption(life, content, option.index);
+        if (after.phase === 'fight') {
+          assert.ok(option.branches.find((item) => item.kind === after.fight.kind).foe, event.id);
+          continue;
+        }
         const branch = option.branches.find((item) => item.kind === after.result.kind);
         assert.deepEqual(after.result.changes, branch.changes, `${event.id} / ${option.text}`);
         assert.deepEqual(after.result.notes, branch.notes, `${event.id} / ${option.text}`);
@@ -128,7 +132,7 @@ test('choice previews match the real outcome, for every choice of every event', 
 });
 
 test('announced chances are the real chances', () => {
-  const event = content.events.find((item) => item.id === 'hired_duel');
+  const event = content.events.find((item) => item.id === 'new_bell');
   let wins = 0;
   const tries = 4000;
   let chance;

@@ -75,7 +75,7 @@ async function step(page) {
 
 async function finishLife(page, { onStep } = {}) {
   for (let steps = 0; !await page.locator('.epitaph').count(); steps += 1) {
-    assert.ok(steps < 300, 'this life never ends');
+    assert.ok(steps < 500, 'this life never ends');
     await step(page);
     await assertFits(page);
     await onStep?.(steps);
@@ -91,6 +91,27 @@ const familyLife = async (options) => {
   life.stats.gold = 60;
   options.change?.(life, content);
   return serializeLife(life);
+};
+
+// The same person, in front of each foe of the game: { foe: save }.
+const fightLives = async (change = () => {}) => {
+  const { adult, content, withFamily } = await import('../tests/helpers.js');
+  const { chooseOption, withEvent } = await import('../js/engine/life.js');
+  const { serializeLife } = await import('../js/engine/save.js');
+  const saves = {};
+  for (const event of content.events) {
+    event.choices.forEach((choice, index) => {
+      const foe = choice.outcome?.fight?.foe;
+      if (!foe || saves[foe]) return;
+      const life = withFamily(adult({ name: 'Wilhelmine Morne', gender: 'female' }), [8]);
+      if (event.cast?.suitor) life.family.spouse = null;
+      life.family.siblings[0].name = 'Wilhelmine';
+      life.gear.weapon = { id: 'axe', kills: 12, bearers: ['Aldric', 'Wilhelmine'] };
+      change(life);
+      saves[foe] = serializeLife(chooseOption(withEvent(life, content, event.id), content, index));
+    });
+  }
+  return saves;
 };
 
 const openWith = (browser, address, options, saved) => openPage(browser, address, {
@@ -176,6 +197,80 @@ const checks = {
     await shot(page, 'small-heir-start');
     for (const tab of TABS) { await openTab(page, tab); await assertFits(page); }
     for (let i = 0; i < 12; i += 1) { await step(page); await assertFits(page); }
+    return page;
+  },
+
+  async 'a fight on a phone, round after round'(browser, address) {
+    const { bandit } = await fightLives((life) => { life.stats.strength = 90; life.stats.health = 100; });
+    const page = await openWith(browser, address, PHONE, bandit);
+    await button(page, /Reprendre cette vie/).click();
+    assert.equal(await page.locator('.fight-grid .choice:not(:disabled)').count(), 5);
+    await page.waitForTimeout(300);
+    await shot(page, 'phone-fight');
+    for (let rounds = 0; !await page.getByText('te supplie').count(); rounds += 1) {
+      assert.ok(rounds < 40, 'this fight never ends');
+      await button(page, /^Frapper/).click();
+      await assertFits(page);
+      const { fight } = await savedLife(page);
+      const told = await storyText(page);
+      await page.reload();
+      await button(page, /Reprendre cette vie/).click();
+      assert.equal(await storyText(page), told, 'reloading changed the round');
+      assert.deepEqual((await savedLife(page)).fight, fight);
+      await page.waitForTimeout(260);
+    }
+    await shot(page, 'phone-mercy');
+    await button(page, /^Le laisser partir/).click();
+    await page.getByText(/^Victoire en \d+\stours?$/).waitFor();
+    await assertFits(page);
+    await page.waitForTimeout(260);
+    await button(page, 'Année suivante').click();
+    await page.waitForTimeout(260);
+    await page.getByRole('heading', { name: 'Chez le forgeron' }).waitFor();
+    return page;
+  },
+
+  async 'every foe on the smallest phone'(browser, address) {
+    const saves = Object.values(await fightLives((life) => { life.character.school = 'arms'; life.stats.health = 20; }));
+    assert.ok(saves.length > 12);
+    const page = await openWith(browser, address, SMALL, saves[0]);
+    for (const save of saves) {
+      await page.evaluate((text) => localStorage.setItem('morvelune.life', text), save);
+      await page.reload();
+      await button(page, /Reprendre cette vie/).click();
+      await assertFits(page);
+      for (let i = 0; i < 3; i += 1) { await step(page); await assertFits(page); }
+    }
+    return page;
+  },
+
+  async 'the smith, on a phone and on a desktop'(browser, address) {
+    const saved = await familyLife({ age: 30, childAges: [], change: (life) => { life.stats.gold = 200; } });
+    const page = await openWith(browser, address, PHONE, saved);
+    await button(page, /Reprendre cette vie/).click();
+    const offers = page.locator('.smith .choice');
+    assert.equal(await offers.count(), 3);
+    await offers.first().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(260);
+    const place = await page.locator('.life-main').evaluate((main) => main.scrollTop);
+    const name = await offers.first().locator('.choice-name').innerText();
+    await offers.first().click();
+    const life = await savedLife(page);
+    assert.equal(life.age, 30);
+    assert.ok(life.gear.weapon && life.stats.gold < 200);
+    assert.ok(await offers.first().isDisabled());
+    assert.ok(Math.abs(await page.locator('.life-main').evaluate((main) => main.scrollTop) - place) < 60, 'the page jumped');
+    await assertFits(page);
+    await shot(page, 'phone-smith');
+    await openTab(page, 'Fiche');
+    await page.locator('.gear').getByText(name).waitFor();
+    const wide = await openWith(browser, address, DESKTOP, saved);
+    await button(wide, /Reprendre cette vie/).click();
+    await wide.waitForTimeout(260);
+    await wide.locator('.smith .choice').nth(2).click();
+    assert.ok((await savedLife(wide)).gear.armour);
+    await assertFits(wide);
+    page.problems.push(...wide.problems);
     return page;
   },
 

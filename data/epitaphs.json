@@ -75,5 +75,11 @@
     "requires": { "heir": true },
     "burial": true,
     "text": "{Enterré|Enterrée} à côté de ses ancêtres, par le même fossoyeur."
-  }
+  },
+  {
+    "requires": { "armed": true },
+    "burial": true,
+    "text": "On lui a retiré son arme avant de fermer le cercueil, au cas où {il|elle} se relèverait."
+  },
+  { "requires": { "won": 4 }, "text": "Au village, plusieurs personnes ont mieux dormi ce soir-là." }
 ]

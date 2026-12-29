@@ -1,5 +1,23 @@
 [
-  { "id": "arms", "name": "École d'armes", "tag": "École d'armes", "stat": "strength" },
-  { "id": "trade", "name": "Commerce", "tag": "Commerce", "stat": "cunning" },
-  { "id": "temple", "name": "École du temple", "tag": "Temple", "stat": "will" }
+  {
+    "id": "arms",
+    "name": "École d'armes",
+    "tag": "École d'armes",
+    "stat": "strength",
+    "perk": "En combat, tu vois le coup suivant à l'avance."
+  },
+  {
+    "id": "trade",
+    "name": "Commerce",
+    "tag": "Commerce",
+    "stat": "cunning",
+    "perk": "En combat, te rendre te coûte moitié moins cher."
+  },
+  {
+    "id": "temple",
+    "name": "École du temple",
+    "tag": "Temple",
+    "stat": "will",
+    "perk": "En combat, tu peux rendormir un mort avec une prière."
+  }
 ]

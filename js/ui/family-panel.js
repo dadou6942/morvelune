@@ -4,6 +4,7 @@ import { birthChance, birthChanceWith, childrenOf, familyGold, TALENTS } from '.
 import { describeHeir, heirsOf, inheritedTroubles, yearOf } from '../engine/lineage.js';
 import { statInfo } from '../engine/stats.js';
 import { gauge, h, signed } from './dom.js';
+import { gearLeft } from './fight-panel.js';
 
 const LOW_BOND = 30;
 
@@ -159,6 +160,7 @@ function heirButton(life, content, heir, onHeir) {
     h('span', { class: 'choice-note is-rule' },
       `Santé ${stats.health}, Pâleur ${stats.corruption}, réputation ${signed(stats.reputation)}, ${stats.gold}\u00a0or.`),
     line(sentence(traits(content, person))),
+    school && line(school.perk),
     person.state === 'away' && h('span', { class: 'choice-note is-bad' }, `${byGender(person, 'Parti fâché', 'Partie fâchée')} : ne reçoit rien de ton or.`),
     person.age < content.balance.adultAge && h('span', { class: 'sequel' }, 'Tu joueras le reste de son enfance.')));
 }
@@ -171,6 +173,7 @@ export function heirChoice(life, content, onHeir) {
     h('p', {}, heirs.length > 1
       ? "Choisis bien : les autres deviendront ses frères et sœurs, et l'aîné supporte mal d'être écarté."
       : "Il n'y a qu'une personne pour reprendre la maison."),
+    gearLeft(life, content),
     troubles > 0 && h('p', { class: 'sequel' }, troubles > 1 ? `Tu laisses aussi ${troubles} ennuis en cours.` : 'Tu laisses aussi un ennui en cours.'),
     h('ul', { class: 'choice-list' }, heirs.map((heir) => heirButton(life, content, heir, onHeir))),
   ];

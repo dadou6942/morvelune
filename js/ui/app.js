@@ -1,8 +1,9 @@
 // Moves between the title, the creation of a character and the life itself,
 // and keeps the saved life up to date.
 
-import { chooseAction, chooseOption, createLife, proceed, setWish, succeed } from '../engine/life.js';
+import { chooseAction, chooseInFight, chooseOption, createLife, proceed, setWish, succeed } from '../engine/life.js';
 import { heirsOf } from '../engine/lineage.js';
+import { buyGear } from '../engine/gear.js';
 import { parseSave, serializeLife } from '../engine/save.js';
 import { readSaved, writeSaved } from '../storage.js';
 import { confirmDialog, h, toast } from './dom.js';
@@ -30,6 +31,8 @@ export function startApp(root, content) {
     handlers: {
       onAction: (id) => commit(chooseAction(life, content, id)),
       onOption: (index) => commit(chooseOption(life, content, index)),
+      onFight: (index) => commit(chooseInFight(life, content, index)),
+      onBuy: (id) => commit(buyGear(life, content, id), { keepPlace: true }),
       onContinue: () => commit(proceed(life, content)),
       onHeir: (id) => commit(succeed(life, content, id)),
       onWish: (wishes) => commit(setWish(life, wishes), { panel: 'family' }),
@@ -50,12 +53,12 @@ export function startApp(root, content) {
     showLife(options);
   }
 
-  function showLife({ panel = 'life' } = {}) {
+  function showLife({ panel = 'life', keepPlace = false } = {}) {
     if (!lifeScreen.element.isConnected) {
       lifeScreen.element.querySelector('.life-main').prepend(canvas);
       root.replaceChildren(lifeScreen.element);
     }
-    lifeScreen.update(life, panel);
+    lifeScreen.update(life, panel, { keepPlace });
   }
 
   function describeLife() {

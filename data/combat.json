@@ -1,0 +1,223 @@
+{
+  "minAge": 16,
+  "strengthPerPoint": 10,
+  "parryBonus": 20,
+  "feintPower": 1.4,
+  "tradeIn": 0.34,
+  "ways": {
+    "strike": { "name": "Frapper", "stat": "strength", "direct": true },
+    "parry": { "name": "Parer", "waiting": "Te préparer", "stat": "will", "shift": -5 },
+    "feint": { "name": "Feinter", "stat": "cunning", "shift": -8, "direct": true },
+    "calm": { "name": "Réciter la prière des morts", "stat": "will", "shift": -20 },
+    "flee": { "name": "Fuir" },
+    "yield": { "name": "Te rendre" }
+  },
+  "fled": {
+    "effects": { "reputation": -4 },
+    "text": "Le village apprend que tu as fui. On en parle pendant des semaines."
+  },
+  "yielded": {
+    "effects": { "reputation": -2 },
+    "beating": 12,
+    "text": "Tu te mets à genoux et tu lèves les mains. {Foe} se sert, puis te laisse partir."
+  },
+  "telling": {
+    "strike": {
+      "lines": {
+        "success": [
+          "Tu avances d'un pas et tu frappes de toutes tes forces avec {weapon}.",
+          "Tu attends {que foe} soit tout près, et tu frappes en plein corps.",
+          "Tu touches. {Foe} recule de deux pas."
+        ],
+        "successIdle": [
+          "Tu en profites pour frapper, et tu touches.",
+          "{Foe} ne se défend pas. Tu frappes avec {weapon}, de toutes tes forces."
+        ],
+        "failure": [
+          "Tu frappes trop tôt et tu manques ton coup.",
+          "{Foe} évite ton coup.",
+          "Tu glisses au moment de frapper."
+        ],
+        "failureIdle": ["Tu te précipites et tu manques ton coup. {Foe} n'en profite pas."]
+      }
+    },
+    "parry": {
+      "lines": {
+        "success": [
+          "Tu arrêtes le coup. {Foe} perd l'équilibre.",
+          "Tu te baisses au bon moment, et le coup passe au-dessus de ta tête.",
+          "Tu fais un pas de côté. {Foe} frappe dans le vide."
+        ],
+        "successIdle": [
+          "Tu reprends ton souffle et tu choisis l'endroit où tu vas frapper.",
+          "Tu essuies tes mains, tu serres les dents et tu attends le bon moment."
+        ],
+        "failure": ["Tu pares trop tard.", "Tu bloques le coup, mais tes bras lâchent sous le choc."]
+      }
+    },
+    "feint": {
+      "lines": {
+        "success": [
+          "Tu fais semblant de partir à gauche. {Foe} y croit, et tu frappes de l'autre côté.",
+          "Tu recules comme si tu avais peur. {Foe} s'approche sans se méfier, et tu touches.",
+          "Tu jettes une poignée de poussière à la figure de ton adversaire, puis tu frappes avec {weapon}."
+        ],
+        "failure": [
+          "Tu fais semblant de partir à gauche. {Foe} n'y croit pas.",
+          "Tu glisses au milieu de ta feinte.",
+          "Ta feinte est trop lente."
+        ],
+        "failureIdle": ["{Foe} ne réagit pas à ta feinte, et tu frappes à côté."]
+      }
+    },
+    "calm": {
+      "lines": {
+        "success": [
+          "Tu récites la prière sans trembler. {Foe} t'écoute jusqu'au bout, s'allonge par terre et ne bouge plus."
+        ],
+        "failure": ["Tu te trompes de verset. {Foe} s'énerve.", "Ta voix tremble, et {foe} n'écoute pas."],
+        "failureIdle": ["Tu cherches le bon verset et tu ne le trouves pas."]
+      }
+    },
+    "flee": {
+      "lines": {
+        "success": [
+          "Tu cours sans te retourner. Derrière toi, {foe} finit par abandonner.",
+          "Tu t'enfuis et tu ne t'arrêtes qu'à la nuit tombée."
+        ],
+        "failure": ["Tu essaies de courir, et {foe} te rattrape.", "Tu cherches une sortie. {Foe} arrive avant toi."],
+        "failureIdle": ["Tu cherches une sortie, et {foe} te barre la route."]
+      }
+    },
+    "graze": [
+      "Tu prends quand même une partie du coup.",
+      "Cela te coûte un mauvais coup à l'épaule.",
+      "Tu y laisses un peu de sang."
+    ]
+  },
+  "mercy": {
+    "thief": {
+      "plea": "{foe:Il|Elle} lâche son arme et te supplie de ne plus frapper.",
+      "choices": [
+        {
+          "text": "{foe:Le|La} laisser partir",
+          "outcome": {
+            "effects": { "reputation": 3, "sanity": 2 },
+            "schedule": { "event": "spared_returns", "years": [5, 12] },
+            "text": "Tu baisses ton arme. {foe:Il|Elle} s'en va en boitant et se retourne deux fois pour voir si tu changes d'avis."
+          }
+        },
+        {
+          "text": "{foe:Le|La} dépouiller",
+          "robs": true,
+          "outcome": {
+            "effects": { "reputation": -2 },
+            "text": "Tu vides ses poches et tu prends ses bottes. {foe:Il|Elle} repart pieds nus."
+          }
+        },
+        {
+          "text": "Prendre son arme",
+          "takes": true,
+          "outcome": { "text": "Tu ramasses son arme et tu {foe:le|la} laisses partir les mains vides." }
+        },
+        {
+          "text": "L'achever",
+          "kills": true,
+          "robs": true,
+          "outcome": {
+            "effects": { "sanity": -8, "reputation": 1 },
+            "schedule": { "event": "avenger", "years": [8, 16] },
+            "text": "Tu frappes une dernière fois. En vidant ses poches, tu trouves de l'argent et une chaussure d'enfant."
+          }
+        }
+      ]
+    },
+    "duel": {
+      "plea": "{foe:Il|Elle} est à genoux, son arme hors de portée. Les témoins attendent ce que tu vas faire.",
+      "choices": [
+        {
+          "text": "L'aider à se relever",
+          "outcome": {
+            "effects": { "reputation": 5, "sanity": 2 },
+            "text": "Tu lui tends la main. Les témoins applaudissent, un peu déçus."
+          }
+        },
+        {
+          "text": "Prendre son arme",
+          "takes": true,
+          "outcome": {
+            "effects": { "reputation": -1 },
+            "text": "Tu ramasses son arme. C'est ton droit, puisque tu as gagné."
+          }
+        },
+        {
+          "text": "L'achever",
+          "kills": true,
+          "robs": true,
+          "outcome": {
+            "effects": { "sanity": -8, "reputation": -6 },
+            "schedule": { "event": "avenger", "years": [8, 16] },
+            "text": "Tu frappes une dernière fois. Personne n'applaudit. Sa femme et sa fille sont au premier rang."
+          }
+        }
+      ]
+    },
+    "kin": {
+      "plea": "{Foe} est par terre et ne peut plus se relever. {foe:Il|Elle} te demande d'arrêter.",
+      "choices": [
+        {
+          "text": "{foe:Le|La} relever",
+          "outcome": {
+            "effects": { "sanity": 3 },
+            "family": { "bond": { "sibling": 22 } },
+            "text": "Tu {foe:le|la} relèves et tu laves le sang sur son visage. Vous mangez ensemble, sans parler de la maison."
+          }
+        },
+        {
+          "text": "{foe:Le|La} chasser du village",
+          "outcome": {
+            "effects": { "reputation": -2 },
+            "family": { "leaves": "sibling" },
+            "text": "Tu jettes son sac sur la route. {foe:Il|Elle} part en jurant qu'{foe:il|elle} n'a plus de famille."
+          }
+        },
+        {
+          "text": "{foe:Le|La} tuer",
+          "kills": true,
+          "outcome": {
+            "effects": { "sanity": -20, "reputation": -25 },
+            "family": { "dies": "sibling" },
+            "text": "Tu tues {foe:ton frère|ta sœur} dans la maison où vous avez grandi. Tout le monde le sait dès le lendemain, et plus personne ne vient te voir."
+          }
+        }
+      ]
+    },
+    "avenger": {
+      "plea": "Elle est à genoux et elle perd du sang. Elle ne te demande rien.",
+      "choices": [
+        {
+          "text": "La laisser partir",
+          "outcome": {
+            "effects": { "sanity": 5, "reputation": 2 },
+            "text": "Tu lui dis que c'est fini. Elle ramasse sa hache et s'en va sans répondre. Tu ne la revois jamais."
+          }
+        },
+        {
+          "text": "Soigner ses blessures",
+          "outcome": {
+            "effects": { "gold": -3, "will": 3, "sanity": 8 },
+            "text": "Tu la gardes trois semaines, avec une guérisseuse que tu paies. Elle ne te pardonne pas. Le dernier jour, elle te demande quand même comment son père est mort, et tu lui racontes."
+          }
+        },
+        {
+          "text": "La tuer",
+          "kills": true,
+          "outcome": {
+            "effects": { "sanity": -14, "reputation": -4 },
+            "text": "Tu la tues et tu l'enterres à côté de son père. Elle avait une vingtaine d'années."
+          }
+        }
+      ]
+    }
+  }
+}

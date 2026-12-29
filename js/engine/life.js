@@ -3,6 +3,7 @@
 //
 // Phases: birth -> (event -> outcome)* for childhood
 //         -> actions -> [event -> outcome] each adult year -> dead
+// A choice may lead to a fight, which stands between the event and its outcome.
 // A dead life with descendants goes on through `succeed`, which starts the heir's.
 
 import { nextRandom, randomInt, pick } from './rng.js';
@@ -17,11 +18,14 @@ import {
   pallorStage,
   yearlyRule,
 } from './stats.js';
-import { drawEvent, findEvent, meetsConditions } from './events.js';
+import { drawEvent, drawOf, findEvent, meetsConditions } from './events.js';
 import {
   applyFamily, canCast, castParts, familyGold, findPerson, newFamily, passFamilyYear, proposeNames,
 } from './family.js';
 import { newLineage, startHeirLife } from './lineage.js';
+import { newGear, weaponOf } from './gear.js';
+import { applyOutcome, promise, sketch } from './outcomes.js';
+import { currentFoe, describeFoe, listFightOptions, playFightOption, startFight } from './combat.js';
 
 const byId = (list, id) => list.find((item) => item.id === id);
 
@@ -44,6 +48,12 @@ function storyContext(life, content, cast) {
     if (person.partner) tokens[`${role}Partner`] = person.partner.name;
   }
   (life.current?.names ?? []).forEach((name, index) => { tokens[`name${index + 1}`] = name; });
+  tokens.weapon = weaponOf(life, content).noun;
+  if (life.fight) {
+    const foe = currentFoe(life, content, currentEvent(life, content));
+    tokens.foe = foe.noun;
+    genders.foe = foe.gender;
+  }
   return { tokens, genders };
 }
 
@@ -95,6 +105,9 @@ export function createLife(content, character, seed) {
     news: [],
     death: null,
     home: null,
+    gear: newGear(),
+    battles: { fought: 0, won: 0 },
+    fight: null,
     family: newFamily(character),
     lineage: newLineage(),
   };
@@ -137,11 +150,6 @@ function runUpkeep(life, content) {
   }, 'exhaustion');
 
   return { changes: mergeChanges(content, changes), hungry, cause };
-}
-
-// A copy to try things on. Previews never read the past, which is most of a life's weight.
-function sketch(life) {
-  return structuredClone({ ...life, log: [], lineage: null, result: null });
 }
 
 export function previewUpkeep(life, content) {
@@ -229,7 +237,7 @@ export function chooseAction(previous, content, actionId) {
     return life;
   }
 
-  const drawn = action.opens ? { event: findEvent(content, action.opens) } : drawEvent(life, content, 'adult');
+  const drawn = action.opens ? drawOf(life, content, action.opens) : drawEvent(life, content, 'adult');
   if (drawn) {
     life.quietStreak = 0;
     openEvent(life, content, drawn, { text: actionText, changes, notes, notices });
@@ -277,18 +285,17 @@ export function eventText(life, content) {
   return tell(life, content, (inherited && event.heirText) || wording(event, variant));
 }
 
-// Everything an outcome does, on a copy for the preview or for real.
-function applyOutcome(life, content, outcome) {
-  const own = applyEffects(life, content, outcome.effects);
-  const { changes, notes } = applyFamily(life, content, outcome.family, life.current?.cast);
-  return { changes: mergeChanges(content, own, changes), notes };
-}
-
 function previewBranch(life, content, outcome, needsGold = 0) {
   const copy = sketch(life);
   copy.stats.gold = Math.max(copy.stats.gold, needsGold); // a choice still too expensive shows its full price
   const { changes, notes } = applyOutcome(copy, content, outcome);
-  return { changes, notes, fatal: isFatal(copy), sequel: Boolean(outcome.schedule) };
+  return {
+    changes,
+    notes,
+    fatal: isFatal(copy),
+    sequel: Boolean(outcome.schedule),
+    foe: outcome.fight ? describeFoe(life, content, outcome.fight) : null,
+  };
 }
 
 // What opens a reserved choice to this character: a race, an origin or a school.
@@ -348,38 +355,70 @@ export function chooseOption(previous, content, index) {
   const outcome = kind === 'certain' ? choice.outcome : choice[kind];
 
   const { changes, notes } = applyOutcome(life, content, outcome);
-  for (const flag of outcome.setFlags ?? []) life.flags[flag] = true;
-  if (outcome.schedule) {
-    const { event: eventId, years } = outcome.schedule;
-    life.queue.push({ event: eventId, age: life.age + randomInt(life, years[0], years[1]) });
+  promise(life, outcome);
+  if (outcome.fight) {
+    startFight(life, content, event, { index, kind, line: tell(life, content, wording(outcome, variant)) });
+    return life;
   }
-
   // A choice that kills has its own words: they replace the usual ones.
-  const pallor = life.stats.corruption >= 100;
-  const killed = !pallor && isFatal(life);
-  const lines = [tell(life, content, killed ? outcome.death.text : wording(outcome, variant))];
-  record(life, `${option.text}. ${lines[0]}`, tell(life, content, event.title));
-  let fatal = null;
-  if (killed) fatal = { epitaph: tell(life, content, outcome.death.epitaph), pallor };
-  if (pallor) {
-    const { texts, epitaphs } = content.narration.deaths.pallor;
-    lines.push(tell(life, content, pick(life, texts)));
-    record(life, lines[1]);
-    fatal = { epitaph: tell(life, content, pick(life, epitaphs)), pallor };
-  }
-  life.result = {
-    title: tell(life, content, event.title),
+  const killed = life.stats.corruption < 100 && isFatal(life);
+  finish(life, content, {
     choice: option.text,
     kind,
     check: option.check,
-    lines,
+    lines: [tell(life, content, killed ? outcome.death.text : wording(outcome, variant))],
     changes,
     notes,
-    notices: stageNotice(life, content, stageBefore),
-    fatal,
-  };
+  }, { death: outcome.death, stageBefore });
+  return life;
+}
+
+// Closes an event: writes the result, the chronicle, and the death if there is one.
+function finish(life, content, result, { death, stageBefore, story = result.lines }) {
+  const title = tell(life, content, currentEvent(life, content).title);
+  const pallor = life.stats.corruption >= 100;
+  record(life, `${result.choice}. ${story.join(' ')}`, title);
+  let fatal = null;
+  if (pallor) {
+    const { texts, epitaphs } = content.narration.deaths.pallor;
+    const last = tell(life, content, pick(life, texts));
+    result.lines.push(last);
+    record(life, last);
+    fatal = { epitaph: tell(life, content, pick(life, epitaphs)), pallor };
+  } else if (isFatal(life)) {
+    fatal = { epitaph: tell(life, content, death.epitaph), pallor };
+  }
+  life.result = { title, ...result, notices: stageNotice(life, content, stageBefore), fatal };
   life.current = null;
+  life.fight = null;
   life.phase = 'outcome';
+}
+
+// ---------------------------------------------------------------- fights
+
+export function fightOptions(life, content) {
+  return listFightOptions(life, content, currentEvent(life, content), tell);
+}
+
+export function chooseInFight(previous, content, index) {
+  if (previous.phase !== 'fight' || !fightOptions(previous, content)[index]) return previous;
+  const life = structuredClone(previous);
+  const event = currentEvent(life, content);
+  const over = playFightOption(life, content, event, index, tell);
+  if (!over) return life;
+
+  const { spent, notes, index: choiceIndex, round } = life.fight;
+  const breathed = spent.find(({ stat }) => stat === 'corruption')?.delta ?? 0;
+  const before = { ...life, stats: { ...life.stats, corruption: life.stats.corruption - breathed } };
+  finish(life, content, {
+    choice: tell(life, content, event.choices[choiceIndex].text),
+    kind: over.ending,
+    check: null,
+    rounds: round,
+    lines: over.lines,
+    changes: spent,
+    notes: notes.filter(({ delta }) => delta === null),
+  }, { death: currentFoe(life, content, event).death, stageBefore: pallorStage(before, content), story: over.story });
   return life;
 }
 

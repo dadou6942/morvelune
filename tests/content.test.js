@@ -6,9 +6,9 @@ import { content } from './helpers.js';
 import { fillText } from '../js/engine/text.js';
 
 const statIds = new Set(content.stats.map((stat) => stat.id));
-const ROLES = ['spouse', 'late', 'child', 'away', 'grandchild', 'sibling', 'suitor', 'suitorA', 'suitorB', 'suitorC', 'foundling', 'newborn'];
+const ROLES = ['foe', 'spouse', 'late', 'child', 'away', 'grandchild', 'sibling', 'suitor', 'suitorA', 'suitorB', 'suitorC', 'foundling', 'newborn'];
 const tokens = {
-  name: 'Nom', age: 9, guardian: 'le tuteur', elder: 'la doyenne', parent: 'ton père', name1: 'Un', name2: 'Deux', name3: 'Trois',
+  name: 'Nom', weapon: 'ta hache', age: 9, guardian: 'le tuteur', elder: 'la doyenne', parent: 'ton père', name1: 'Un', name2: 'Deux', name3: 'Trois',
 };
 for (const role of ROLES) Object.assign(tokens, { [role]: 'Ondine', [`${role}Age`]: '9 ans', [`${role}Partner`]: 'Odon' });
 const gendersOf = (gender) => Object.fromEntries([...ROLES, 'parent'].map((role) => [role, gender]));
@@ -27,6 +27,11 @@ function outcomesOf(choice) {
   return choice.check ? [choice.success, choice.failure] : [choice.outcome];
 }
 
+// A fight has its own outcomes, and so has a beaten foe.
+const fightsOf = (event) => event.choices.flatMap(outcomesOf).map((outcome) => outcome.fight).filter(Boolean);
+const fightOutcomes = ({ win, fled, yielded }) => [win, fled, yielded].filter(Boolean);
+const mercies = Object.values(content.combat.mercy).flatMap(({ choices }) => choices);
+
 function* everyText(value, path = '') {
   if (typeof value === 'string') yield [path, value];
   else if (value && typeof value === 'object') {
@@ -42,7 +47,8 @@ function assertEffects(effects = {}, where) {
 }
 
 test('identifiers are unique', () => {
-  for (const list of [content.events, content.races, content.origins, content.qualities, content.flaws, content.actions, content.quietYears, content.schools]) {
+  for (const list of [content.events, content.races, content.origins, content.qualities, content.flaws, content.actions, content.quietYears, content.schools,
+    content.foes, content.weapons, content.armours]) {
     const ids = list.map((item) => item.id);
     assert.equal(new Set(ids).size, ids.length);
   }
@@ -73,6 +79,7 @@ test('texts shown before birth do not depend on gender', () => {
 
 test('every event is complete', () => {
   const ids = new Set(content.events.map((event) => event.id));
+  const gearIds = new Set([...content.weapons, ...content.armours].map((item) => item.id));
   for (const event of content.events) {
     assert.ok(event.title && (event.text || event.texts.length >= 3), event.id);
     assert.ok(event.choices.length >= 2, event.id);
@@ -94,13 +101,15 @@ test('every event is complete', () => {
           assert.ok(choice.needsGold === undefined || choice.needsGold >= -outcome.effects.gold, where);
         }
         if (outcome.schedule) assert.ok(ids.has(outcome.schedule.event), where);
+        if (outcome.gear) assert.ok(gearIds.has(outcome.gear), where);
+        if (outcome.fight) assert.equal(outcome.effects, undefined, `${where}: the fight comes first`);
       }
     }
   }
 });
 
 test('family events only name people they call, and only act on them', () => {
-  const common = new Set(['name', 'age', 'guardian', 'elder', 'name1', 'name2', 'name3']);
+  const common = new Set(['weapon', 'name', 'age', 'guardian', 'elder', 'name1', 'name2', 'name3']);
   const operations = new Set(['bond', 'marry', 'dies', 'leaves', 'returns', 'teach', 'school', 'adopt', 'birth', 'weds']);
   for (const event of content.events) {
     const roles = Object.keys(event.cast ?? {});
@@ -109,7 +118,7 @@ test('family events only name people they call, and only act on them', () => {
     const { heirText, ...own } = event;
     for (const [role, text] of namedIn(own)) assert.ok(known.has(role), `${event.id}: ${role} in ${text}`);
     for (const [role, text] of namedIn(heirText ?? '')) assert.ok(role === 'parent' || known.has(role), text);
-    for (const { family = {} } of event.choices.flatMap(outcomesOf)) {
+    for (const { family = {} } of [...event.choices.flatMap(outcomesOf), ...fightsOf(event).flatMap(fightOutcomes)]) {
       for (const [operation, value] of Object.entries(family)) {
         assert.ok(operations.has(operation), `${event.id}: ${operation}`);
         const targets = typeof value === 'string' ? [value] : typeof value === 'object' ? Object.keys(value) : [];
@@ -150,7 +159,8 @@ test('the family stories cover all the news', () => {
 
 test('every sequel is promised by some choice', () => {
   const promised = new Set(
-    content.events.flatMap((event) => event.choices.flatMap(outcomesOf)).map((outcome) => outcome.schedule?.event),
+    [...content.events.flatMap((event) => event.choices.flatMap(outcomesOf)), ...mercies.map((choice) => choice.outcome)]
+      .map((outcome) => outcome.schedule?.event),
   );
   for (const event of content.events.filter((item) => item.sequel)) assert.ok(promised.has(event.id), event.id);
 });
@@ -175,4 +185,60 @@ test('actions and traits only use known stats', () => {
     assertEffects(item.start, item.id);
     assertEffects(item.yearly, item.id);
   }
+});
+
+test('every fight is against someone, from sixteen on, and only the fight itself can kill', () => {
+  for (const event of content.events) {
+    for (const fight of fightsOf(event)) {
+      const foe = content.foes.find((item) => item.id === fight.foe);
+      assert.ok(foe, `${event.id}: ${fight.foe}`);
+      assert.ok(event.sequel || event.stage === 'hunt' || event.requires.age[0] >= content.combat.minAge, event.id);
+      assert.ok(fight.win, event.id);
+      if (foe.relative) assert.ok(event.cast[foe.relative].age[0] >= content.combat.minAge, event.id);
+      for (const outcome of fightOutcomes(fight)) {
+        assert.ok(outcome.text, event.id);
+        assertEffects(outcome.effects, event.id);
+        assert.ok((outcome.effects?.health ?? 0) >= 0 && (outcome.effects?.corruption ?? 0) <= 0, event.id);
+      }
+    }
+  }
+  const used = new Set(content.events.flatMap(fightsOf).map((fight) => fight.foe));
+  assert.deepEqual(content.foes.map((foe) => foe.id).filter((id) => !used.has(id)), []);
+});
+
+test('every foe is complete', () => {
+  const weapons = new Set(content.weapons.map((weapon) => weapon.id));
+  for (const foe of content.foes) {
+    assert.ok(foe.name && foe.noun && foe.fall && foe.death.text && foe.death.epitaph, foe.id);
+    assert.ok(['male', 'female'].includes(foe.gender) && ['dead', 'beast', 'human'].includes(foe.kind), foe.id);
+    assert.ok(foe.moves.length >= 3 && foe.hits.length >= 2, foe.id);
+    assert.ok(foe.moves.filter((move) => move.harm).length >= 2, `${foe.id}: always the same blow`);
+    // Either there is a price for giving up, or the reason why there is none.
+    assert.ok((foe.ransom === undefined) === Boolean(foe.refusal), foe.id);
+    if (foe.mercy) assert.ok(content.combat.mercy[foe.mercy], foe.id);
+    if (foe.weapon) assert.ok(weapons.has(foe.weapon), foe.id);
+    for (const { text, choices } of foe.mercy ? [content.combat.mercy[foe.mercy]] : []) {
+      if (choices.some((choice) => choice.robs)) assert.ok(foe.purse > 0, `${foe.id}: ${text}`);
+    }
+  }
+});
+
+test('only relatives are treated as relatives', () => {
+  for (const [kind, { choices }] of Object.entries(content.combat.mercy)) {
+    const foes = content.foes.filter((foe) => foe.mercy === kind);
+    assert.ok(foes.length, kind);
+    for (const { text, outcome } of choices) {
+      assert.ok(text && outcome.text, kind);
+      assertEffects(outcome.effects, kind);
+      assert.ok(!outcome.effects?.health && !outcome.effects?.corruption, kind);
+      if (outcome.family) assert.ok(foes.every((foe) => foe.relative === 'sibling'), kind);
+    }
+  }
+});
+
+test('the smith has something for every purse', () => {
+  const forSale = (list) => list.filter((item) => item.price && !item.found);
+  assert.ok(forSale(content.weapons).length >= 8 && forSale(content.armours).length >= 4);
+  assert.equal(content.weapons.filter((weapon) => weapon.bare).length, 1);
+  assert.ok(content.weapons.every((weapon) => weapon.bare || weapon.price), 'every weapon has a value');
 });

@@ -46,7 +46,7 @@
     "min": 0,
     "max": 100,
     "good": "up",
-    "help": "Pour te battre, porter et supporter les soins."
+    "help": "Pour frapper, porter et supporter les soins."
   },
   {
     "id": "cunning",
@@ -54,7 +54,7 @@
     "min": 0,
     "max": 100,
     "good": "up",
-    "help": "Pour mentir, négocier et tricher."
+    "help": "Pour mentir, négocier, tricher et feinter en combat."
   },
   {
     "id": "will",
@@ -62,6 +62,6 @@
     "min": 0,
     "max": 100,
     "good": "up",
-    "help": "Pour résister à la peur, à la douleur et aux morts."
+    "help": "Pour résister à la peur, à la douleur et aux morts, et pour parer en combat."
   }
 ]

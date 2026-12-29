@@ -17,14 +17,19 @@ const FILES = {
   sequels: 'events/sequels.json',
   family: 'events/family.json',
   milestones: 'events/milestones.json',
+  hunts: 'events/hunts.json',
   schools: 'schools.json',
+  combat: 'combat.json',
+  foes: 'foes.json',
+  weapons: 'weapons.json',
+  armours: 'armours.json',
   familyStories: 'family-stories.json',
 };
 
 export async function loadContent(readJson) {
   const names = Object.keys(FILES);
   const files = await Promise.all(names.map((name) => readJson(FILES[name])));
-  const { traits, childhood, adult, sequels, family, milestones, ...rest } =
+  const { traits, childhood, adult, sequels, family, milestones, hunts, ...rest } =
     Object.fromEntries(names.map((name, index) => [name, files[index]]));
   return {
     ...rest,
@@ -37,6 +42,7 @@ export async function loadContent(readJson) {
       ...sequels.map((event) => ({ ...event, stage: 'adult', sequel: true })),
       // These come at their own time: each one says its stage.
       ...milestones,
+      ...hunts,
     ],
   };
 }

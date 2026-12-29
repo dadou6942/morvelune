@@ -5,6 +5,7 @@ import { effectiveStat } from './stats.js';
 import { canCast, dueFamilyEvent, household, livingChildren } from './family.js';
 
 const FRESH = 1;
+const SEEN_AGAIN = 0.2;
 
 function inRange(value, { min = -Infinity, max = Infinity }) {
   return value >= min && value <= max;
@@ -19,13 +20,15 @@ function meetsFamily(life, { married, household: anyone, children, names }) {
 
 export function meetsConditions(life, content, conditions) {
   if (!conditions) return true;
-  const { age, stats = {}, race, origin, flags = {}, family, heir } = conditions;
+  const { age, stats = {}, race, origin, flags = {}, family, heir, armed, won } = conditions;
   if (age && !inRange(life.age, { min: age[0], max: age[1] })) return false;
   if (race && !race.includes(life.character.race)) return false;
   // What one learned at school opens the same doors as where one was born.
   if (origin && !origin.includes(life.character.origin) && !origin.includes(life.character.school)) return false;
   if (family && !meetsFamily(life, family)) return false;
   if (heir !== undefined && heir !== life.lineage.generation > 1) return false;
+  if (armed !== undefined && armed !== Boolean(life.gear.weapon)) return false;
+  if (won !== undefined && life.battles.won < won) return false;
   if (flags.all && !flags.all.every((flag) => life.flags[flag])) return false;
   if (flags.none && flags.none.some((flag) => life.flags[flag])) return false;
   return Object.entries(stats).every(([stat, range]) => inRange(effectiveStat(life, content, stat), range));
@@ -72,6 +75,14 @@ function weightOf(life, content, event) {
 
 const drawFrom = (life, content, events) =>
   (events.length ? pickWeighted(life, events, (event) => weightOf(life, content, event)) : null);
+
+// What a year spent on one thing leads to: `stage` names the events of that kind.
+// They all may come back, the latest ones less often.
+export function drawOf(life, content, stage) {
+  const events = content.events.filter((event) => event.stage === stage && meetsConditions(life, content, event.requires));
+  const weight = (event) => weightOf(life, content, event) * (event.id in life.seen ? SEEN_AGAIN : FRESH);
+  return { event: pickWeighted(life, events, weight) };
+}
 
 // Returns { event, cast, inherited }, or null for a quiet year.
 export function drawEvent(life, content, stage) {

@@ -91,17 +91,22 @@
     "choices": [
       {
         "text": "Te battre à sa place",
-        "check": { "stat": "strength", "difficulty": 48 },
-        "success": {
-          "effects": { "gold": 15, "reputation": 6, "strength": 3 },
-          "text": "Ton adversaire est un domestique, payé comme toi pour remplacer son maître. Tu gagnes en lui cassant le bras. Le soir, vous buvez ensemble."
-        },
-        "failure": {
-          "effects": { "health": -39, "gold": 5 },
-          "text": "Au deuxième échange, la lame passe sous l'armure et te perce le ventre. Le noble ne te paie que le tiers de la somme, parce que tu as perdu.",
-          "death": {
-            "text": "Au deuxième échange, la lame passe sous l'armure et te perce le ventre. Tu meurs à l'aube, sous le nom d'un autre.",
-            "epitaph": "{Mort|Morte} en duel, dans l'armure d'un autre."
+        "outcome": {
+          "text": "À l'aube, tu mets l'armure du noble. Elle te serre partout. Ton adversaire t'attend dans le pré, la visière baissée.",
+          "fight": {
+            "foe": "servant",
+            "win": {
+              "effects": { "gold": 15, "reputation": 6, "strength": 3 },
+              "text": "Sous le casque, il y a un domestique, payé comme toi pour remplacer son maître. Le noble te donne tes 15 pièces et te demande de ne rien raconter."
+            },
+            "fled": {
+              "effects": { "reputation": -7 },
+              "text": "Tu cours à travers le pré en armure, devant tous les témoins. Le noble ne te paie pas."
+            },
+            "yielded": {
+              "effects": { "gold": 5, "reputation": -3 },
+              "text": "Tu lèves la main, et ton adversaire baisse son épée tout de suite, soulagé. Tu as perdu, donc le noble ne te paie que 5 pièces."
+            }
           }
         }
       },
@@ -281,21 +286,18 @@
       },
       {
         "text": "Tenir la porte",
-        "check": { "stat": "strength", "difficulty": 52 },
-        "success": {
-          "effects": { "strength": 5, "health": -5, "reputation": 5 },
-          "text": "Tu tiens la porte toute la nuit, une hache à la main. Deux d'entre eux repartent blessés. À l'aube, les autres vont travailler et te laissent tranquille.",
-          "death": {
-            "text": "Tu tiens la porte toute la nuit, une hache à la main. À l'aube, ils rentrent chez eux. Tu t'assois contre la porte et tu meurs de tes blessures.",
-            "epitaph": "{Mort|Morte} en défendant sa porte."
-          }
-        },
-        "failure": {
-          "effects": { "health": -42 },
-          "text": "Ils défoncent la porte à la hache, te traînent dehors et te frappent jusqu'à ce que le prêtre les arrête. Tu as trois côtes cassées.",
-          "death": {
-            "text": "Ils défoncent la porte à la hache, te traînent dehors et te frappent à mort. Le prêtre arrive trop tard.",
-            "epitaph": "{Tué|Tuée} par ses voisins."
+        "outcome": {
+          "text": "Ils ouvrent la porte à la hache. Le boucher entre le premier, parce que c'était son idée.",
+          "fight": {
+            "foe": "butcher",
+            "win": {
+              "effects": { "strength": 3, "reputation": 8 },
+              "text": "Les autres emportent le boucher et rentrent chez eux. À l'aube, tout le monde va travailler et te laisse tranquille."
+            },
+            "fled": {
+              "effects": { "gold": -10, "sanity": -5, "reputation": 14 },
+              "text": "Tu passes par la fenêtre, et ils brûlent ta maison. Tu t'installes dans un autre village, où l'on ne sait presque rien de toi."
+            }
           }
         }
       },
@@ -706,6 +708,386 @@
             "text": "Tu réponds que tu n'as pas l'intention de mourir. Tu meurs la semaine suivante, en coupant du bois.",
             "epitaph": "{Mort|Morte} une semaine après avoir refusé de mourir."
           }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hanged_wood",
+    "title": "Le bois des pendus",
+    "repeat": 11,
+    "weight": 19,
+    "requires": { "age": [16, 70] },
+    "text": "Tu traverses le bois des pendus avant la nuit. Un homme sort de derrière un arbre avec un gourdin. Il veut ta bourse, et il a l'air d'avoir faim.",
+    "choices": [
+      {
+        "text": "Lui donner 8 pièces",
+        "needsGold": 8,
+        "outcome": { "effects": { "gold": -8 }, "text": "Il compte les pièces, te remercie et t'indique un raccourci." }
+      },
+      {
+        "text": "Te battre",
+        "outcome": {
+          "text": "Tu poses ton sac et tu te mets en garde. Il soupire, comme si tu lui donnais du travail.",
+          "fight": {
+            "foe": "bandit",
+            "win": {
+              "effects": { "reputation": 3, "strength": 2 },
+              "text": "Le bois est tranquille pendant quelques mois. Les marchands te saluent sur la route."
+            }
+          }
+        }
+      },
+      {
+        "text": "Lui dire que tu as la fièvre grise",
+        "check": { "stat": "cunning", "difficulty": 42 },
+        "success": {
+          "effects": { "cunning": 3 },
+          "text": "Tu tousses et tu lui demandes de t'aider à marcher. Il recule jusqu'à son arbre et te jette une pièce pour que tu partes plus vite."
+        },
+        "failure": {
+          "text": "Il te répond qu'il l'a déjà eue, et il lève son gourdin.",
+          "fight": {
+            "foe": "bandit",
+            "momentum": -10,
+            "win": {
+              "effects": { "reputation": 3, "strength": 2 },
+              "text": "Le bois est tranquille pendant quelques mois. Les marchands te saluent sur la route."
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "stray_dog",
+    "title": "Le tueur de moutons",
+    "repeat": 15,
+    "weight": 15,
+    "requires": { "age": [16, 70] },
+    "text": "Un chien errant tue les moutons du village depuis trois semaines. Il est énorme et il lui manque une oreille. Hier, il a mordu un enfant. Le berger cherche quelqu'un pour l'abattre.",
+    "choices": [
+      {
+        "text": "Le chasser toi-même",
+        "outcome": {
+          "text": "Tu suis ses traces jusqu'à une grange en ruine. Il t'attend devant, couché sur un mouton.",
+          "fight": {
+            "foe": "stray_dog",
+            "win": {
+              "effects": { "gold": 6, "reputation": 5 },
+              "text": "Le berger te donne 6 pièces et un fromage. Le soir, tout le village compte les moutons."
+            }
+          }
+        }
+      },
+      {
+        "text": "Essayer de l'apprivoiser",
+        "check": { "stat": "will", "difficulty": 50 },
+        "success": {
+          "effects": { "sanity": 10, "reputation": -2 },
+          "text": "Tu reviens tous les jours avec un os. Au bout d'un mois, il dort devant ta porte. Les voisins changent de trottoir, et le berger ne te parle plus."
+        },
+        "failure": {
+          "text": "Tu tends la main avec un morceau de lard. Il préfère la main.",
+          "fight": {
+            "foe": "stray_dog",
+            "momentum": -10,
+            "win": {
+              "effects": { "gold": 6, "reputation": 5 },
+              "text": "Le berger te donne 6 pièces et un fromage. Le soir, tout le village compte les moutons."
+            }
+          }
+        }
+      },
+      {
+        "text": "Laisser le berger se débrouiller",
+        "outcome": {
+          "effects": { "reputation": -3 },
+          "text": "Le berger y va seul, avec son bâton. Il revient avec deux doigts en moins et sans le chien."
+        }
+      }
+    ]
+  },
+  {
+    "id": "sow_escape",
+    "title": "La truie du meunier",
+    "weight": 15,
+    "requires": { "age": [16, 70] },
+    "text": "La truie du meunier s'est échappée. Elle pèse plus de deux cents kilos. Elle a mangé le chien, les poules et une partie du valet. Le meunier s'est enfermé dans le moulin et demande de l'aide par la fenêtre.",
+    "choices": [
+      {
+        "text": "Entrer dans la cour",
+        "outcome": {
+          "text": "Tu fermes la barrière derrière toi. La truie lève la tête et te regarde.",
+          "fight": {
+            "foe": "sow",
+            "win": {
+              "effects": { "gold": 4, "health": 6, "reputation": 3 },
+              "text": "Le meunier partage la viande avec toi. Tu manges bien tout l'hiver, sans demander ce que la truie avait mangé."
+            }
+          }
+        }
+      },
+      {
+        "text": "L'attirer avec des pommes",
+        "check": { "stat": "cunning", "difficulty": 44 },
+        "success": {
+          "effects": { "gold": 5, "cunning": 2 },
+          "text": "Tu fais une ligne de pommes jusqu'à la cave et tu fermes la trappe. Le meunier te paie 5 pièces et vend la truie le jour même, sans parler du valet."
+        },
+        "failure": {
+          "text": "Elle mange les pommes en un instant et elle a encore faim.",
+          "fight": {
+            "foe": "sow",
+            "momentum": -10,
+            "win": {
+              "effects": { "gold": 4, "health": 6, "reputation": 3 },
+              "text": "Le meunier partage la viande avec toi. Tu manges bien tout l'hiver, sans demander ce que la truie avait mangé."
+            }
+          }
+        }
+      },
+      {
+        "text": "Conseiller au meunier de rester dedans",
+        "outcome": {
+          "effects": { "reputation": -2 },
+          "text": "Il y reste neuf jours. La truie finit par partir dans la forêt, où elle vit encore."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fair_wrestler",
+    "title": "Le lutteur de la foire",
+    "repeat": 12,
+    "weight": 15,
+    "requires": { "age": [16, 55] },
+    "text": "À la foire, un lutteur offre 12 pièces à qui le fera tomber. Il a battu tous les hommes du canton et un petit cheval. Il mange un jambon en attendant le suivant.",
+    "choices": [
+      {
+        "text": "Monter dans le cercle",
+        "outcome": {
+          "text": "Le lutteur pose son jambon, s'essuie les mains et te souhaite bonne chance. Il a l'air sincère.",
+          "fight": {
+            "foe": "wrestler",
+            "win": {
+              "effects": { "gold": 12, "reputation": 4, "strength": 2 },
+              "text": "Le patron de la foire te paie 12 pièces, une par une, en espérant que tu perdes le compte."
+            }
+          }
+        }
+      },
+      {
+        "text": "Parier 6 pièces contre le suivant",
+        "needsGold": 6,
+        "check": { "chance": 80 },
+        "success": {
+          "effects": { "gold": 5 },
+          "text": "Le suivant est un boulanger. On le ramasse au bout de huit secondes, et tu gagnes 5 pièces."
+        },
+        "failure": {
+          "effects": { "gold": -6 },
+          "text": "Le suivant est une fermière de cinquante ans. Le lutteur se rend quand elle lui tord le pouce, et tu perds 6 pièces."
+        }
+      },
+      {
+        "text": "Regarder",
+        "outcome": {
+          "effects": { "sanity": 5 },
+          "text": "Tu passes l'après-midi au soleil, à regarder tomber des gens que tu n'aimes pas."
+        }
+      }
+    ]
+  },
+  {
+    "id": "road_dead",
+    "title": "Le mort à la pelle",
+    "repeat": 14,
+    "weight": 19,
+    "requires": { "age": [16, 70], "armed": true },
+    "text": "Un mort marche au milieu de la route avec une pelle. Il a déjà frappé deux voyageurs. Tout le village te regarde, parce que tu es la seule personne à avoir une arme.",
+    "choices": [
+      {
+        "text": "Aller à sa rencontre",
+        "outcome": {
+          "text": "Les voisins ferment leurs volets, sauf un, pour voir. Le mort s'arrête devant toi.",
+          "fight": {
+            "foe": "dead_shovel",
+            "win": {
+              "effects": { "reputation": 10, "will": 2 },
+              "text": "Les voisins sortent de chez eux quand c'est fini. On t'offre à boire pendant une semaine."
+            }
+          }
+        }
+      },
+      {
+        "text": "Lui demander ce qu'il cherche",
+        "check": { "stat": "will", "difficulty": 52 },
+        "success": {
+          "effects": { "will": 4, "sanity": -3, "reputation": 5 },
+          "text": "Il te montre un champ. Tu creuses avec lui toute la nuit, et vous trouvez un petit cercueil. Il se couche à côté, et tu les recouvres tous les deux."
+        },
+        "failure": {
+          "text": "Il s'arrête, réfléchit longtemps, puis lève sa pelle.",
+          "fight": {
+            "foe": "dead_shovel",
+            "momentum": -10,
+            "win": {
+              "effects": { "reputation": 10, "will": 2 },
+              "text": "Les voisins sortent de chez eux quand c'est fini. On t'offre à boire pendant une semaine."
+            }
+          }
+        }
+      },
+      {
+        "text": "Rentrer chez toi",
+        "outcome": {
+          "effects": { "reputation": -7 },
+          "text": "Le mort traverse le village et casse trois portes. Le lendemain, personne ne te dit bonjour."
+        }
+      }
+    ]
+  },
+  {
+    "id": "duellist_list",
+    "title": "Le carnet du duelliste",
+    "weight": 20,
+    "requires": { "age": [18, 60], "won": 2 },
+    "text": "Un homme bien habillé demande à te voir. Il a entendu parler de tes combats. Il a tué trente et une personnes en duel et il note leurs noms dans un carnet. Il voudrait savoir comment s'écrit le tien.",
+    "choices": [
+      {
+        "text": "Accepter le duel",
+        "outcome": {
+          "text": "Vous vous retrouvez à l'aube, derrière le cimetière. Il trouve l'endroit pratique.",
+          "fight": {
+            "foe": "duellist",
+            "win": {
+              "effects": { "reputation": 14, "cunning": 2 },
+              "text": "Tu gardes son carnet. Il y a trente et un noms, et à côté de chacun, le temps que cela a pris."
+            },
+            "fled": {
+              "effects": { "reputation": -10 },
+              "text": "Il ne te poursuit pas. Il se contente de raconter l'histoire dans toutes les auberges de la région."
+            }
+          }
+        }
+      },
+      {
+        "text": "Lui donner un faux nom",
+        "check": { "stat": "cunning", "difficulty": 54 },
+        "success": {
+          "effects": { "cunning": 4, "sanity": 3 },
+          "text": "Tu lui dis que tu n'es que {le domestique|la domestique} et que la personne qu'il cherche habite au nord. Il te laisse une pièce et part vers le nord."
+        },
+        "failure": {
+          "effects": { "reputation": -6 },
+          "text": "Il connaît déjà ton visage. Il écrit « menteur » dans son carnet, le montre à tout le village et s'en va."
+        }
+      },
+      {
+        "text": "Refuser",
+        "outcome": {
+          "effects": { "reputation": -8 },
+          "text": "Il hausse les épaules et te traite de lâche devant le temple, un jour de marché. On te le rappelle pendant des années."
+        }
+      }
+    ]
+  },
+  {
+    "id": "field_sword",
+    "title": "Une épée dans le champ",
+    "weight": 12,
+    "requires": { "age": [15, 70], "armed": false },
+    "text": "En labourant, tu accroches une main, puis un bras, puis une épée. Le mort est un soldat, enterré là depuis longtemps. Il serre encore la poignée.",
+    "choices": [
+      {
+        "text": "Prendre l'épée",
+        "outcome": {
+          "effects": { "sanity": -3 },
+          "gear": "rusty_sword",
+          "text": "Tu ouvres les doigts un par un. La lame est rouillée mais solide. Tu rebouches le trou et tu tasses bien la terre."
+        }
+      },
+      {
+        "text": "La vendre",
+        "outcome": {
+          "effects": { "gold": 9, "sanity": -2 },
+          "text": "Le forgeron t'en donne 9 pièces. Il connaît le soldat : il lui avait vendu la même épée."
+        }
+      },
+      {
+        "text": "Enterrer le soldat avec son épée",
+        "outcome": {
+          "effects": { "will": 4, "reputation": 2 },
+          "text": "Tu creuses plus profond et tu demandes au prêtre de venir. Il fait froid, et vous n'êtes que deux."
+        }
+      }
+    ]
+  },
+  {
+    "id": "old_soldier",
+    "title": "Le vieux soldat",
+    "weight": 12,
+    "requires": { "age": [17, 65] },
+    "text": "Un vieux soldat s'est effondré devant ta porte. Il tousse du sang et il ne passera pas la semaine. Il possède une cotte de mailles, un chapeau et une lettre. Il demande un lit.",
+    "choices": [
+      {
+        "text": "Le garder chez toi jusqu'à la fin",
+        "needsGold": 3,
+        "outcome": {
+          "effects": { "gold": -3, "sanity": -4 },
+          "gear": "old_mail",
+          "text": "Il meurt le sixième jour, en te tenant la main. Il te laisse sa cotte de mailles. La lettre est pour sa sœur, et tu l'envoies."
+        }
+      },
+      {
+        "text": "Porter sa lettre à sa sœur",
+        "outcome": {
+          "effects": { "reputation": 5, "will": 3 },
+          "text": "Tu marches deux jours. La sœur lit la lettre debout, la plie et te remercie. Quand tu reviens, il est mort, et quelqu'un a pris ses affaires."
+        }
+      },
+      {
+        "text": "Le conduire au temple",
+        "outcome": {
+          "effects": { "reputation": 1 },
+          "text": "Les prêtres le prennent. Ils gardent la cotte de mailles pour payer les bougies."
+        }
+      }
+    ]
+  },
+  {
+    "id": "collector",
+    "title": "Le collectionneur",
+    "weight": 12,
+    "requires": { "age": [18, 80], "armed": true, "won": 1 },
+    "text": "Un noble collectionne les armes qui ont servi. Il a entendu parler de toi et il te propose 20 pièces pour {weapon}. Il voudrait aussi savoir où se trouvait le sang.",
+    "choices": [
+      {
+        "text": "Vendre ton arme",
+        "outcome": {
+          "effects": { "gold": 20 },
+          "loses": "weapon",
+          "text": "Il la fait emballer dans du velours. Tu rentres les mains vides, et tu gardes le dos contre les murs pendant quelques jours."
+        }
+      },
+      {
+        "text": "Lui vendre une copie",
+        "check": { "stat": "cunning", "difficulty": 50 },
+        "success": {
+          "effects": { "gold": 20, "cunning": 3 },
+          "text": "Tu achètes une arme semblable à un voisin et tu la trempes dans du sang de poulet. Le noble pleure presque en la voyant."
+        },
+        "failure": {
+          "effects": { "gold": -4, "reputation": -5 },
+          "text": "Le noble reconnaît le sang de poulet à l'odeur. Tu paies une amende, et l'histoire fait rire tout le canton."
+        }
+      },
+      {
+        "text": "Garder ton arme",
+        "outcome": {
+          "effects": { "will": 2 },
+          "text": "Il insiste, monte jusqu'à 22 pièces, puis s'en va. Tu passes la soirée à nettoyer {weapon}."
         }
       }
     ]
