@@ -521,13 +521,17 @@ const checks = {
     const page = await openPage(browser, address, DESKTOP);
     await beBorn(page);
     let previous = await savedLife(page);
-    for (let i = 0; i < 20; i += 1) {
+    const closeCards = async () => {
       await page.waitForTimeout(260);
       while (await page.locator('dialog.card[open]').count()) {
         await page.keyboard.press('1');
         await page.waitForTimeout(260);
       }
+    };
+    for (let i = 0; i < 20; i += 1) {
+      await closeCards();
       await page.keyboard.press(previous.phase === 'actions' ? '2' : '1');
+      await closeCards(); // a stage of the Pallor is told before the next year begins
       let life = await savedLife(page);
       if (JSON.stringify(life) === JSON.stringify(previous)) {
         await page.keyboard.press('3'); // the first choice cost too much
