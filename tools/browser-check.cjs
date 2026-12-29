@@ -274,6 +274,28 @@ const checks = {
     return page;
   },
 
+  async 'effects are told once, on a phone'(browser, address) {
+    const { adult, content, withFamily } = await import('../tests/helpers.js');
+    const { withEvent } = await import('../js/engine/life.js');
+    const { serializeLife } = await import('../js/engine/save.js');
+    const page = await openWith(browser, address, PHONE, serializeLife(withEvent(withFamily(adult()), content, 'birth')));
+    await button(page, /Reprendre cette vie/).click();
+    assert.equal((await storyText(page)).match(/Or −2/g).length, 1, 'the price of a birth is repeated');
+    await assertFits(page);
+    await shot(page, 'phone-birth');
+    await page.waitForTimeout(260);
+    await page.locator('.story .choice').first().click();
+    assert.doesNotMatch(await storyText(page), /Or −2/, 'a certain effect is told again after the choice');
+    await page.waitForTimeout(260);
+    await button(page, 'Année suivante').click();
+    for (let i = 0; i < 40 && !await page.locator('.before h3').count(); i += 1) {
+      if (await page.locator('.epitaph').count()) return page;
+      await step(page);
+    }
+    await shot(page, 'phone-last-year');
+    return page;
+  },
+
   async 'the end of a lineage on a desktop'(browser, address) {
     const saved = await familyLife({
       childAges: [20], change: (life) => {

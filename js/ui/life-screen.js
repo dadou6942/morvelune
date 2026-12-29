@@ -5,6 +5,7 @@ import { currentEvent, eventText, listActions, listChoices, previewAction, previ
 import { heirsOf, yearOf } from '../engine/lineage.js';
 import { changeList, gauge, h, signed } from './dom.js';
 import { raceName, statRows } from './creation.js';
+import { shareEffects } from './effects.js';
 import { fightStory, fightVerdict, foeLines, gearPanel, openingWords, smithShop } from './fight-panel.js';
 import { familyPanel, generationOf, heirChoice, lineageEnd, personLines, years } from './family-panel.js';
 
@@ -69,7 +70,7 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
     }
     return h('span', { class: 'branch' },
       names[branch.kind] && h('span', { class: 'branch-name' }, names[branch.kind]),
-      changeList(content, branch.changes, { notes: branch.notes }),
+      (branch.changes.length > 0 || branch.notes.length > 0 || !branch.shared) && changeList(content, branch.changes, { notes: branch.notes }),
       ENDINGS[branch.ending] && life.fight.stage === 'round' && h('span', { class: 'fight-end' }, ENDINGS[branch.ending]),
       branch.fatal && h('span', { class: 'end-mark' }, 'Mortel'),
       branch.sequel && h('span', { class: 'sequel' }, ' Aura des suites'));
@@ -139,14 +140,16 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
   function actionsStory() {
     const { result } = life;
     const upkeep = previewUpkeep(life, content);
+    // Two lines tell a year without an event: what one did, then what the year was like.
+    const lastYear = result?.lines.length > 1 && years(life.age - 1);
     return [
       result && h('div', { class: 'before' },
-        result.lines.map((line) => h('p', {}, line)),
-        (result.changes.length > 0 || result.notes.length > 0) && changeList(content, result.changes, { notes: result.notes })),
+        lastYear && h('h3', {}, `L'année de tes ${lastYear}`),
+        result.lines.map((line) => h('p', {}, line))),
       newsList(),
       result && notices(result.notices),
       h('h2', {}, years(life.age)),
-      h('p', { class: 'upkeep' }, 'Quoi que tu fasses cette année :', changeList(content, upkeep.changes, { empty: 'rien ne change' })),
+      h('p', { class: 'upkeep' }, 'Cette année, quoi que tu fasses :', changeList(content, upkeep.changes, { empty: 'rien ne change' })),
       upkeep.hungry && h('p', { class: 'upkeep is-hungry' }, "Tu n'as pas de quoi manger. Sans travail, tu auras faim."),
       h('ul', { class: 'action-grid' }, listActions(life, content).map((action) => {
         const preview = previewAction(life, content, action);
@@ -165,14 +168,17 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
   function eventStory() {
     const event = currentEvent(life, content);
     const { prelude, seized } = life.current;
+    const { shared, options } = shareEffects(listChoices(life, content, event));
     return [
       life.age < content.balance.adultAge && newsList(),
-      prelude && h('div', { class: 'before' }, h('p', {}, prelude.text), changeList(content, prelude.changes, { notes: prelude.notes })),
+      prelude && h('div', { class: 'before' }, h('p', {}, prelude.text)),
       prelude && notices(prelude.notices),
       h('h2', {}, tell(life, content, event.title)),
       h('p', {}, eventText(life, content)),
       seized !== null && h('p', { class: 'sequel' }, "Tu n'as plus toute ta tête. Cette fois, tu ne contrôles pas ce que tu fais."),
-      h('ul', { class: 'choice-list' }, listChoices(life, content, event).map(choiceButton)),
+      (shared.changes.length > 0 || shared.notes.length > 0)
+        && h('p', { class: 'upkeep' }, 'Quel que soit ton choix :', changeList(content, shared.changes, { notes: shared.notes })),
+      h('ul', { class: 'choice-list' }, options.map(choiceButton)),
     ];
   }
 
@@ -180,6 +186,8 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
     const { title, choice, kind, check, rounds, lines, changes, notes, notices: found, fatal } = life.result;
     const verdict = check ? { success: [`Réussite (${check.chance} % de chances)`, 'is-good'], failure: [`Échec (${check.chance} % de chances)`, 'is-bad'] }[kind]
       : fightVerdict(life.result);
+    // A certain choice already showed its effects on its button. A roll or a fight did not say which would happen.
+    const known = choice && !check && !rounds && !fatal;
     const label = fatal ? 'Fermer les yeux'
       : life.age < content.balance.adultAge ? 'Grandir' : 'Année suivante';
     return [
@@ -187,7 +195,7 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
       choice && h('p', { class: 'story-choice' }, choice),
       verdict && h('p', { class: `verdict ${verdict[1]}` }, verdict[0]),
       lines.map((line) => h('p', {}, line)),
-      h('p', { class: 'story-changes' }, rounds && h('span', { class: 'fight-total' }, 'Sur tout le combat'), changeList(content, changes, { notes })),
+      !known && h('p', { class: 'story-changes' }, rounds && h('span', { class: 'fight-total' }, 'Sur tout le combat'), changeList(content, changes, { notes })),
       notices(found),
       mainButton(label, handlers.onContinue),
     ];
