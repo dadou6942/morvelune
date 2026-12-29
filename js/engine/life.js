@@ -266,17 +266,18 @@ export function chooseOption(previous, content, index) {
     life.queue.push({ event: eventId, age: life.age + randomInt(life, years[0], years[1]) });
   }
 
-  const text = tell(life, content, outcome.text);
-  record(life, `${option.text}. ${text}`, tell(life, content, event.title));
-  const lines = [text];
+  // A choice that kills has its own words: they replace the usual ones.
+  const pallor = life.stats.corruption >= 100;
+  const killed = !pallor && isFatal(life);
+  const lines = [tell(life, content, killed ? outcome.death.text : outcome.text)];
+  record(life, `${option.text}. ${lines[0]}`, tell(life, content, event.title));
   let fatal = null;
-  if (isFatal(life)) {
-    const pallor = life.stats.corruption >= 100;
-    const death = content.narration.deaths[pallor ? 'pallor' : 'event'];
-    const last = tell(life, content, pick(life, death.texts));
-    lines.push(last);
-    record(life, last);
-    fatal = { epitaph: tell(life, content, pallor ? pick(life, death.epitaphs) : event.epitaph), pallor };
+  if (killed) fatal = { epitaph: tell(life, content, outcome.death.epitaph), pallor };
+  if (pallor) {
+    const { texts, epitaphs } = content.narration.deaths.pallor;
+    lines.push(tell(life, content, pick(life, texts)));
+    record(life, lines[1]);
+    fatal = { epitaph: tell(life, content, pick(life, epitaphs)), pallor };
   }
   life.result = {
     title: tell(life, content, event.title),
@@ -317,7 +318,10 @@ function nextChildhoodStep(life, content) {
 
 function die(life, content) {
   const { epitaph, pallor } = life.result.fatal;
-  const remarks = content.epitaphs.filter((remark) => meetsConditions(life, content, remark.requires));
+  // The Pallor leaves nobody to bury.
+  const remarks = content.epitaphs.filter(
+    (remark) => !(pallor && remark.burial) && meetsConditions(life, content, remark.requires),
+  );
   const chosen = [];
   while (chosen.length < 2 && remarks.length) {
     const remark = pick(life, remarks);

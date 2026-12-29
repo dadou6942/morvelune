@@ -1,22 +1,65 @@
 [
-  { "text": "Sa tombe est fermée à clé. C'est une précaution." },
-  { "text": "Le fossoyeur a creusé un peu plus profond que d'habitude. Il n'a pas dit pourquoi." },
-  { "text": "On a planté un arbre. Il pousse vers le bas." },
-  { "text": "Le voisin a récupéré les outils avant la fin de la cérémonie." },
-  { "text": "La poussière est tombée sur la pierre toute la nuit. On ne lit déjà plus la date." },
-  { "requires": { "stats": { "gold": { "min": 40 } } }, "text": "Laisse de l'or et des regrets. L'or a trouvé preneur." },
-  { "requires": { "stats": { "gold": { "max": 2 } } }, "text": "Laisse une cuillère. Il a fallu la partager en trois." },
-  { "requires": { "stats": { "reputation": { "min": 30 } } }, "text": "Tout le village est venu. Le village d'à côté aussi, pour vérifier." },
-  { "requires": { "stats": { "reputation": { "max": -30 } } }, "text": "Tout le village est venu. On a dansé jusqu'à l'aube." },
-  { "requires": { "stats": { "corruption": { "min": 50 } } }, "text": "La nuit, la terre éclaire un peu à cet endroit." },
-  { "requires": { "stats": { "sanity": { "max": 15 } } }, "text": "Ses dernières paroles s'adressaient à la chaise. La chaise n'a pas souhaité commenter." },
-  { "requires": { "stats": { "cunning": { "min": 65 } } }, "text": "Trois créanciers surveillent la tombe. On ne sait jamais." },
-  { "requires": { "stats": { "strength": { "min": 65 } } }, "text": "Il a fallu huit porteurs. Six auraient suffi, mais on se méfiait." },
-  { "requires": { "stats": { "will": { "min": 65 } } }, "text": "Même le prêtre a attendu un moment, au cas où." },
-  { "requires": { "age": [14, 24] }, "text": "C'était tôt. On l'a dit deux fois, puis on est passé à table." },
-  { "requires": { "age": [58, 120] }, "text": "Un âge pareil, dans ce pays, passe pour de l'obstination." },
-  { "requires": { "flags": { "all": ["legally_dead"] } }, "text": "L'administration refuse d'enregistrer ce décès : il l'est déjà." },
-  { "requires": { "race": ["elf"] }, "text": "Les Elfes ont observé trois jours de silence, puis trois jours de reproches." },
-  { "requires": { "race": ["orc"] }, "text": "Dossier clos. Il manque une signature." },
-  { "requires": { "race": ["dwarf"] }, "text": "Repose dans une concession de luxe, payée jusqu'à la Saint-Orvin." }
+  { "burial": true, "text": "On a posé une grosse pierre sur la tombe, pour l'empêcher de se relever." },
+  { "burial": true, "text": "Le fossoyeur a creusé plus profond que d'habitude." },
+  { "burial": true, "text": "La poussière tombait fort, et la cérémonie a été courte." },
+  { "text": "Le voisin a pris ses outils le soir même." },
+  { "text": "Sa maison a été vendue en une semaine." },
+  {
+    "requires": { "stats": { "gold": { "min": 40 } } },
+    "text": "On a trouvé son or sous le plancher, et on s'est disputé tout l'hiver."
+  },
+  {
+    "requires": { "stats": { "gold": { "max": 2 } } },
+    "text": "{Il|Elle} ne laisse rien, à part une cuillère."
+  },
+  {
+    "requires": { "stats": { "reputation": { "min": 30 } } },
+    "burial": true,
+    "text": "Tout le village est venu à l'enterrement."
+  },
+  {
+    "requires": { "stats": { "reputation": { "max": -30 } } },
+    "burial": true,
+    "text": "Le soir même, le village a fait la fête."
+  },
+  {
+    "requires": { "stats": { "corruption": { "min": 50 } } },
+    "burial": true,
+    "text": "La nuit, sa tombe éclaire un peu."
+  },
+  {
+    "requires": { "stats": { "sanity": { "max": 15 } } },
+    "text": "À la fin, {il|elle} parlait surtout à sa chaise."
+  },
+  {
+    "requires": { "stats": { "cunning": { "min": 65 } } },
+    "burial": true,
+    "text": "Trois personnes à qui {il|elle} devait de l'argent sont venues vérifier {qu'il était bien mort|qu'elle était bien morte}."
+  },
+  {
+    "requires": { "stats": { "strength": { "min": 65 } } },
+    "burial": true,
+    "text": "Il a fallu huit personnes pour porter le cercueil."
+  },
+  {
+    "requires": { "stats": { "will": { "min": 65 } } },
+    "text": "{Il|Elle} n'a jamais supplié qui que ce soit."
+  },
+  { "requires": { "age": [14, 24] }, "text": "{Il|Elle} n'a pas eu le temps de faire grand-chose." },
+  { "requires": { "age": [58, 120] }, "text": "Dans ce pays, c'est un âge rare." },
+  {
+    "requires": { "flags": { "all": ["legally_dead"] } },
+    "text": "Dans les registres, {il|elle} était déjà {mort|morte} depuis longtemps."
+  },
+  { "requires": { "race": ["elf"] }, "text": "Ses cousins, plus vieux de trois siècles, ont porté le deuil." },
+  {
+    "requires": { "race": ["orc"] },
+    "burial": true,
+    "text": "Le percepteur a réclamé l'impôt de l'année à la sortie du cimetière."
+  },
+  {
+    "requires": { "race": ["dwarf"] },
+    "burial": true,
+    "text": "{Enterré|Enterrée} dans une galerie, au tarif habituel."
+  }
 ]

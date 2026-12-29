@@ -1,6 +1,6 @@
 # Morvelune
 
-La lune est morte il y a trois cents ans. Elle tombe encore.
+La lune est morte il y a trois cents ans. Depuis, sa poussière tombe sur le royaume.
 
 Morvelune est un jeu à choix qui se joue dans le navigateur. On y vit la vie d'un personnage, année par année, dans un royaume sombre et absurde.
 
@@ -37,16 +37,19 @@ Les événements sont dans `data/events/` : enfance, âge adulte, et suites d'un
   "id": "new_bell",
   "title": "La nouvelle cloche",
   "requires": { "age": [16, 60], "stats": { "reputation": { "min": 10 } } },
-  "text": "Le village a acheté une cloche.",
-  "epitaph": "{Écrasé|Écrasée} par une cloche.",
+  "text": "Le village a acheté une cloche. Il faut la hisser en haut du clocher.",
   "choices": [
     {
       "text": "Tirer avec les autres",
       "check": { "stat": "strength", "difficulty": 44 },
-      "success": { "effects": { "reputation": 9 }, "text": "Elle monte." },
-      "failure": { "effects": { "health": -28 }, "text": "Elle redescend." }
+      "success": { "effects": { "reputation": 9 }, "text": "La cloche arrive en haut, et on te paie à boire." },
+      "failure": {
+        "effects": { "health": -28 },
+        "text": "La corde casse, et la cloche t'écrase la jambe.",
+        "death": { "text": "La corde casse, et la cloche te tombe dessus.", "epitaph": "{Écrasé|Écrasée} par la cloche du village." }
+      }
     },
-    { "text": "Rentrer chez toi", "outcome": { "effects": { "sanity": 2 }, "text": "Tu rentres." } }
+    { "text": "Rentrer chez toi", "outcome": { "effects": { "sanity": 2 }, "text": "Tu passes la journée au chaud." } }
   ]
 }
 ```
@@ -56,7 +59,8 @@ Les événements sont dans `data/events/` : enfance, âge adulte, et suites d'un
 - `requires` limite un événement ou un choix (âge, statistiques, race, origine). `needsGold` est le prix à avoir en poche.
 - `schedule` promet une suite : `{ "event": "shard_opens", "years": [4, 8] }`.
 - `repeat` autorise l'événement à revenir après ce nombre d'années. Sans lui, il n'arrive qu'une fois par vie.
-- Un événement qui peut blesser doit avoir une `epitaph`, et chaque événement doit garder au moins un choix gratuit ouvert à tous.
+- Un résultat qui fait perdre de la santé doit avoir un `death` : le texte affiché si le personnage en meurt, et son épitaphe.
+- Chaque événement doit garder au moins un choix gratuit ouvert à tous.
 
 Les tests vérifient ces règles :
 

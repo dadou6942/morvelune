@@ -2,37 +2,37 @@
   {
     "id": "human",
     "name": { "male": "Humain", "female": "Humaine" },
-    "text": "Majoritaires. Ils meurent en général avant d'avoir compris.",
-    "rule": "La santé mentale baisse moins vite : ils oublient.",
+    "text": "Les plus nombreux. Ils vivent peu et oublient vite.",
+    "rule": "Ta santé mentale baisse moins vite.",
     "start": { "reputation": 5, "gold": 5 },
     "scale": { "sanity": { "loss": 0.7 } },
-    "birth": "La sage-femme te compte les doigts, trouve le bon nombre et réclame un supplément."
+    "birth": "La sage-femme te trouve {petit|petite} et conseille à ta famille de ne pas trop s'attacher avant le printemps."
   },
   {
     "id": "elf",
     "name": { "male": "Elfe", "female": "Elfe" },
-    "text": "Immortels tant que la lune vivait. Ils vieillissent depuis, et le prennent très mal.",
-    "rule": "La vieillesse les ronge moins vite.",
+    "text": "Ils étaient immortels quand la lune vivait. Maintenant ils vieillissent, et ils ne s'y font pas.",
+    "rule": "La vieillesse t'abîme moins vite.",
     "start": { "will": 10, "cunning": 5, "sanity": -12, "strength": -4 },
     "agingScale": 0.7,
-    "birth": "Les Elfes présents te souhaitent une longue vie, puis se taisent. Plusieurs sortent pleurer."
+    "birth": "Les anciens de ton peuple viennent te voir. Ils ont plus de trois cents ans, et ils pleurent en pensant que toi, tu vieilliras."
   },
   {
     "id": "dwarf",
     "name": { "male": "Nain", "female": "Naine" },
-    "text": "Ils ont creusé pour fuir la poussière. Ils vendent maintenant des places à l'abri, hors de prix.",
-    "rule": "Les événements leur donnent moins de Pâleur.",
+    "text": "Ils ont creusé des galeries pour échapper à la poussière, et ils y louent des places très cher.",
+    "rule": "Les événements te donnent moins de Pâleur.",
     "start": { "strength": 8, "health": 5, "reputation": -8 },
     "scale": { "corruption": { "gain": 0.6 } },
-    "birth": "Ta naissance est facturée : quatre heures de galerie chauffée, eau comprise. Tu commences ta vie avec une dette, comme tout le monde ici."
+    "birth": "Le propriétaire de la galerie voisine envoie ses félicitations. Il augmente aussi le loyer, puisque vous êtes un de plus."
   },
   {
     "id": "orc",
     "name": { "male": "Orque", "female": "Orque" },
-    "text": "Ruinés par la paix, reconvertis en percepteurs de l'impôt sur la poussière.",
-    "rule": "Touchent une pension : la vie leur coûte 1 or de moins par an.",
+    "text": "D'anciens soldats. Depuis la fin des guerres, ils collectent l'impôt sur la poussière.",
+    "rule": "Tu touches une pension : la vie te coûte 1 or de moins par an.",
     "start": { "strength": 10, "health": 8, "will": 2, "reputation": -14, "cunning": -4 },
     "yearly": { "gold": 1 },
-    "birth": "On t'inscrit au registre des naissances en double exemplaire. Le premier mot que tu entends est « tampon »."
+    "birth": "Un employé vient t'inscrire au registre le jour même. Tu es dans la colonne des dépenses."
   }
 ]
