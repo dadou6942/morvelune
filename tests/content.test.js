@@ -249,3 +249,16 @@ test('every number, action and stage of the Pallor has its icon', () => {
     assert.ok(hasIcon(icon), `${id ?? name}: no icon named ${icon}`);
   }
 });
+
+test('small scenes stay small, and cover every adult life', () => {
+  const scenes = content.events.filter((event) => event.stage === 'scene');
+  assert.ok(scenes.length >= 30, String(scenes.length));
+  assert.ok(scenes.filter((event) => !event.requires && !event.cast).length >= 20);
+  for (const event of scenes) {
+    for (const outcome of event.choices.flatMap(outcomesOf)) {
+      assert.ok(!outcome.fight && !outcome.schedule && !outcome.death, event.id);
+      assert.ok(outcome.effects || outcome.family, event.id);
+      for (const [stat, delta] of Object.entries(outcome.effects ?? {})) assert.ok(Math.abs(delta) <= 5, `${event.id}: ${stat}`);
+    }
+  }
+});

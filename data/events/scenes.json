@@ -1,0 +1,369 @@
+[
+  {
+    "id": "old_road",
+    "title": "La vieille route",
+    "text": "En creusant des tombes derrière l'église, les hommes trouvent une route pavée. Elle date d'avant la mort de la lune, et elle est assez large pour quatre charrettes. Personne au village ne sait où elle mène.",
+    "choices": [
+      { "text": "La suivre une heure", "outcome": { "effects": { "cunning": 1 }, "text": "Tu passes une borne, puis une autre. Sur chacune, on a effacé le nom de la ville à coups de burin. Tu fais demi-tour avant la nuit." } },
+      { "text": "Emporter quelques pavés", "outcome": { "effects": { "gold": 2 }, "text": "Les pavés sont bien taillés. Un maçon te les achète 2 pièces pour réparer sa cheminée." } },
+      { "text": "Rentrer, il fait trop froid", "outcome": { "effects": { "health": 1 }, "text": "Tu rentres te chauffer. La semaine suivante, le prêtre fait recouvrir la route." } }
+    ]
+  },
+  {
+    "id": "moon_song",
+    "title": "La chanson de la lune",
+    "text": "Une vieille femme chante en étendant son linge. Sa chanson parle d'une lune toute ronde, qui éclairait assez pour rentrer chez soi sans lanterne. Elle la tient de sa grand-mère.",
+    "choices": [
+      { "text": "Apprendre la chanson", "outcome": { "effects": { "sanity": 2 }, "text": "Elle te la chante trois fois. Il manque le dernier couplet, parce que sa grand-mère n'a jamais voulu le lui apprendre." } },
+      { "text": "Demander qui a vu cette lune", "outcome": { "effects": { "cunning": 1 }, "text": "Elle compte les générations sur ses doigts. La dernière de sa famille à l'avoir vue entière rentrait des foins, un soir de septembre. Le lendemain, il n'en restait que la moitié." } },
+      { "text": "L'aider à étendre les draps", "outcome": { "effects": { "reputation": 1 }, "text": "Vous étendez les draps à deux. Avant midi, la poussière les a salis, et il faut tout relaver." } }
+    ]
+  },
+  {
+    "id": "elf_queue",
+    "title": "Dans la file du boulanger",
+    "text": "Une Elfe de quatre cents ans attend derrière toi chez le boulanger. Elle était déjà adulte quand la lune est morte. Tu as le temps de lui poser une question.",
+    "choices": [
+      { "text": "Demander ce qu'elle a entendu", "outcome": { "effects": { "will": 1 }, "text": "Elle a entendu un grand craquement, puis plus rien pendant onze jours. Pendant ces onze jours, même les chiens n'ont pas aboyé." } },
+      { "text": "Demander qui l'a tuée", "outcome": { "effects": { "cunning": 1 }, "text": "À l'époque, trois hommes s'en sont vantés, et le roi les a fait pendre tous les trois. Elle ajoute que le premier était son mari, et qu'il mentait." } },
+      { "text": "Lui laisser ta place", "outcome": { "effects": { "reputation": 1 }, "text": "Elle te remercie et achète le dernier pain blanc. Tu rentres avec du pain de son." } }
+    ]
+  },
+  {
+    "id": "dwarf_tunnel",
+    "title": "Une galerie à visiter",
+    "text": "Un Nain fait visiter une galerie aux gens du village. Sous terre, il n'y a pas de poussière, et on respire sans tousser. La visite coûte 1 pièce, et la file est longue.",
+    "choices": [
+      { "text": "Payer la visite", "needsGold": 1, "outcome": { "effects": { "gold": -1, "health": 3 }, "text": "Pendant une heure, tu respires à fond. En remontant, tu tousses de nouveau avant d'arriver à la route." } },
+      { "text": "Demander à louer une place", "outcome": { "effects": { "cunning": 1 }, "text": "Il te montre un lit taillé dans la pierre, à 900 pièces. Il y a quarante ans d'attente, et il faut apporter ses draps." } },
+      { "text": "Vendre de la soupe à la file", "outcome": { "effects": { "gold": 2 }, "text": "Il gèle, et les gens attendent depuis le matin. Ta marmite est vide en une heure." } }
+    ]
+  },
+  {
+    "id": "dust_man",
+    "title": "Le bonhomme de poussière",
+    "text": "Les enfants du village ont construit un bonhomme avec la poussière de lune. Ils ont les mains grises jusqu'aux coudes, et ils rient. Aucun adulte ne les a vus.",
+    "choices": [
+      { "text": "Leur laver les mains", "outcome": { "effects": { "reputation": 2, "corruption": 1 }, "text": "Tu frottes leurs mains à l'eau chaude, un enfant après l'autre. Deux d'entre eux gardent les doigts gris." } },
+      { "text": "Appeler les parents", "outcome": { "effects": { "will": 1 }, "text": "Les parents arrivent en courant avec des seaux. Une mère gifle son fils, puis elle le serre contre elle." } },
+      { "text": "Casser le bonhomme à la pelle", "outcome": { "effects": { "strength": 1, "corruption": 1 }, "text": "Les enfants pleurent et te traitent de monstre. Le lendemain, aucun ne retourne jouer dans la poussière." } }
+    ]
+  },
+  {
+    "id": "king_portrait",
+    "title": "Le portrait du roi",
+    "text": "Un cavalier distribue le portrait du nouveau roi. Chaque maison doit l'accrocher au mur. C'est le même dessin que pour l'ancien roi, avec une moustache en plus.",
+    "choices": [
+      { "text": "L'accrocher au-dessus de la table", "outcome": { "effects": { "reputation": 1 }, "text": "Le bailli passe vérifier dans la semaine. Il écrit ton nom dans la liste des bonnes maisons." } },
+      { "text": "Boucher une fenêtre avec", "outcome": { "effects": { "health": 2, "reputation": -1 }, "text": "Le carton est épais, et il arrête bien le vent. Deux voisins trouvent que tu manques de respect et le disent au temple." } },
+      { "text": "Le vendre à un marchand", "outcome": { "effects": { "gold": 1 }, "text": "Il t'en donne 1 pièce. Il en a déjà une charrette pleine, tous du même village." } }
+    ]
+  },
+  {
+    "id": "night_watch",
+    "title": "Veiller un mort",
+    "text": "Un homme sans famille est mort dans la rue. Le prêtre cherche quelqu'un pour passer la nuit à côté du corps, au cas où il se relèverait.",
+    "choices": [
+      { "text": "Veiller jusqu'au matin", "outcome": { "effects": { "will": 2, "sanity": -1 }, "text": "Vers trois heures, sa main bouge. Tu appelles le prêtre, qui lui attache les poignets. On l'enterre à l'aube." } },
+      { "text": "Veiller contre 2 pièces", "outcome": { "effects": { "gold": 2, "reputation": -1 }, "text": "Le prêtre te paie avec l'argent trouvé dans la poche du mort. Rien ne bouge de la nuit, et tu dors un peu." } },
+      { "text": "Refuser et rentrer dormir", "outcome": { "effects": { "health": 1 }, "text": "Personne d'autre n'accepte. Le lendemain matin, le corps n'est plus là." } }
+    ]
+  },
+  {
+    "id": "thawed_pilgrims",
+    "title": "Six pèlerins",
+    "text": "Au dégel, on retrouve six pèlerins au bord de la route du col. Ils sont morts de froid en décembre, serrés les uns contre les autres. Il faut les descendre au village.",
+    "choices": [
+      { "text": "Aider à les porter", "outcome": { "effects": { "strength": 1, "reputation": 1 }, "text": "Vous faites trois voyages. Le dernier corps est celui d'une fille de douze ans. Tu la portes {tout seul|toute seule} jusqu'au cimetière." } },
+      { "text": "Chercher leurs noms", "outcome": { "effects": { "cunning": 1 }, "text": "Tu fouilles leurs sacs et tu trouves quatre noms. Les deux autres sont enterrés sans rien sur la croix." } },
+      { "text": "Prendre une paire de gants", "outcome": { "effects": { "health": 3, "reputation": -2 }, "text": "Les gants sont fourrés et presque neufs. Une voisine te voit les prendre, et elle en parle autour d'elle." } }
+    ]
+  },
+  {
+    "id": "moon_glass",
+    "title": "Le verre de lune",
+    "text": "Un verrier fabrique des vitres avec de la poussière de lune. La nuit, elles brillent un peu. Il cherche quelqu'un pour tamiser la poussière pendant une semaine.",
+    "choices": [
+      { "text": "Tamiser toute la semaine", "outcome": { "effects": { "gold": 4, "corruption": 2 }, "text": "Tu travailles avec un linge mouillé sur la bouche. Le soir, tu craches gris." } },
+      { "text": "Acheter un verre raté", "needsGold": 1, "outcome": { "effects": { "gold": -1, "sanity": 3 }, "text": "Il est tordu et il ne tient pas debout. Tu le couches près du lit, et la chambre n'est plus tout à fait noire." } },
+      { "text": "Lui dire que c'est dangereux", "outcome": { "effects": { "will": 1 }, "text": "Il te montre ses mains, grises jusqu'aux poignets. Il le sait depuis longtemps, et il a quatre enfants à nourrir. Il meurt avant l'été." } }
+    ]
+  },
+  {
+    "id": "moon_prayers",
+    "title": "Ceux qui prient la lune",
+    "text": "Derrière le moulin, une douzaine de voisins prient la lune en cachette. Ils pensent qu'elle n'est pas morte, seulement malade. L'un d'eux t'a {vu|vue}.",
+    "choices": [
+      { "text": "Prier avec eux", "outcome": { "effects": { "sanity": 3, "corruption": 1 }, "text": "Vous restez à genoux dehors jusqu'à minuit. La poussière vous tombe sur les épaules, et personne ne la secoue." } },
+      { "text": "Promettre de te taire", "outcome": { "effects": { "reputation": 1 }, "text": "Ils te remercient tous, un par un. Jusqu'au printemps, tu trouves des œufs devant ta porte." } },
+      { "text": "Les dénoncer au prêtre", "outcome": { "effects": { "gold": 3, "reputation": -3 }, "text": "Le prêtre te donne 3 pièces. Tes voisins passent deux jours au pilori en plein mois de février, et le plus vieux en meurt." } }
+    ]
+  },
+  {
+    "id": "grey_remedy",
+    "title": "Le remède contre la Pâleur",
+    "text": "Un marchand vend une poudre qui guérit la Pâleur en trois jours. Il en vend beaucoup. Il a lui-même les oreilles toutes grises.",
+    "choices": [
+      { "text": "En acheter un sachet", "needsGold": 2, "outcome": { "effects": { "gold": -2, "corruption": -1 }, "text": "C'est du charbon avec un peu de menthe. Tu en prends pendant trois jours, et tu tousses un peu moins." } },
+      {
+        "text": "Le faire boire pour avoir la recette",
+        "check": { "stat": "cunning", "difficulty": 40 },
+        "success": { "effects": { "gold": 3, "cunning": 1 }, "text": "Au troisième verre, il te donne sa recette : du charbon, de la menthe et de la cendre. Tu en vends à la foire suivante." },
+        "failure": { "effects": { "gold": -2 }, "text": "Il tient mieux l'alcool que toi. Tu te réveilles dans la paille, et c'est toi qui as payé les verres." }
+      },
+      { "text": "Avertir le bailli", "outcome": { "effects": { "reputation": 1 }, "text": "Le bailli le chasse du village. Ceux qui en avaient acheté te reprochent de ne pas avoir parlé plus tôt." } }
+    ]
+  },
+  {
+    "id": "footprints",
+    "title": "Des pas autour de la maison",
+    "text": "Ce matin, il y a des traces de pieds nus autour de ta maison. Quelqu'un en a fait le tour plusieurs fois et s'est arrêté devant chaque fenêtre.",
+    "choices": [
+      {
+        "text": "Suivre les traces",
+        "check": { "stat": "will", "difficulty": 40 },
+        "success": { "effects": { "will": 2 }, "text": "Elles mènent au cimetière, à une tombe ouverte. C'est celle de l'homme qui habitait ta maison avant toi. Le fossoyeur la referme avec une dalle plus lourde." },
+        "failure": { "effects": { "sanity": -3 }, "text": "Tu les suis jusqu'aux premiers arbres. Quelqu'un tousse dans le noir, tout près, et tu rentres en courant." }
+      },
+      { "text": "Poser un bol de soupe dehors", "outcome": { "effects": { "sanity": 2 }, "text": "Au matin, le bol est vide et rangé contre le mur. Les traces ne reviennent pas." } },
+      { "text": "Clouer les volets", "outcome": { "effects": { "strength": 1, "sanity": -1 }, "text": "Tu y passes la journée. La nuit suivante, on essaie d'ouvrir la porte, tout doucement, puis on s'en va." } }
+    ]
+  },
+  {
+    "id": "army_letter",
+    "title": "Une lettre pour la voisine",
+    "text": "Ta voisine ne sait pas lire. Elle te tend une lettre de l'armée et te demande ce qu'elle dit. Son fils est mort à la guerre contre la lune, en tombant d'une échelle.",
+    "choices": [
+      { "text": "Lui lire la lettre", "outcome": { "effects": { "will": 1, "reputation": 1 }, "text": "Elle t'écoute jusqu'au bout sans bouger. Elle te demande ensuite de relire la ligne où il y a le nom de son fils." } },
+      { "text": "Dire qu'il est mort au combat", "outcome": { "effects": { "reputation": 2, "sanity": -1 }, "text": "Elle le raconte à tout le village, et on grave le nom du garçon sur le mur du temple. Tu brûles la lettre." } },
+      { "text": "Dire qu'il va bien", "outcome": { "effects": { "cunning": 1, "sanity": -3 }, "text": "Elle t'embrasse et te donne un fromage. Pendant des années, elle garde une assiette pour lui à table." } }
+    ]
+  },
+  {
+    "id": "moon_game",
+    "title": "Un jeu d'enfants",
+    "text": "Devant le temple, des enfants jouent à tuer la lune. L'un fait le roi, un autre fait le boucher. Il leur manque quelqu'un pour faire la lune.",
+    "choices": [
+      { "text": "Faire la lune", "outcome": { "effects": { "sanity": 3 }, "text": "Tu montes sur un seau. Le boucher te tue avec un bâton, et tous les enfants tombent par terre : ils font la poussière." } },
+      { "text": "Demander pourquoi un boucher", "outcome": { "effects": { "cunning": 1 }, "text": "C'est la règle, et ils la tiennent de leurs parents. Un enfant du village d'à côté dit que chez lui, c'est un maçon qui tue la lune." } },
+      { "text": "Les envoyer chercher du bois", "outcome": { "effects": { "reputation": 1 }, "text": "Ils partent en te traitant de vieille bique. Leurs parents te remercient." } }
+    ]
+  },
+  {
+    "id": "hangman_helper",
+    "title": "L'aide du bourreau",
+    "requires": { "age": [18, 120] },
+    "text": "L'aide du bourreau est malade, et il y a un faussaire à pendre à midi. Le bourreau frappe à ta porte. Il paie 4 pièces pour la journée.",
+    "choices": [
+      { "text": "Accepter", "outcome": { "effects": { "gold": 4, "reputation": -2, "sanity": -2 }, "text": "Tu tiens l'échelle. Le condamné a froid, et il te demande de lui remonter son col. Tu le fais avant qu'on le pende." } },
+      { "text": "Refuser", "outcome": { "effects": { "will": 1 }, "text": "Le bourreau te salue et frappe à la porte suivante. Il trouve quelqu'un avant le bout de la rue." } },
+      { "text": "Aller voir la pendaison", "outcome": { "effects": { "cunning": 2, "sanity": -1 }, "text": "Avant de mourir, le faussaire explique à la foule comment reconnaître ses pièces. Tout le monde vide sa bourse pour vérifier." } }
+    ]
+  },
+  {
+    "id": "torn_register",
+    "title": "Le registre du temple",
+    "text": "Tu aides le prêtre à vider la cave du temple. Vous trouvez le registre de l'année où la lune est morte. Les pages de l'automne ont été arrachées.",
+    "choices": [
+      { "text": "Lire les pages qui restent", "outcome": { "effects": { "cunning": 2 }, "text": "L'été est ordinaire : des baptêmes, un vol de poules, un procès pour un mur. La dernière ligne note que le roi a commandé une échelle de neuf cents pieds." } },
+      { "text": "En parler à la taverne", "outcome": { "effects": { "reputation": 1 }, "text": "On en discute pendant une semaine. Ensuite, le prêtre annonce que les rats ont mangé le registre." } },
+      { "text": "Continuer à porter les caisses", "outcome": { "effects": { "strength": 1 }, "text": "Tu montes quarante caisses de cierges. Quand tu redescends, le prêtre est en train de cacher le registre sous sa robe." } }
+    ]
+  },
+  {
+    "id": "blind_man",
+    "title": "L'aveugle",
+    "text": "Un aveugle te demande de lui décrire la lune. Il a perdu la vue à deux ans, et les gens lui répondent toujours autre chose.",
+    "choices": [
+      { "text": "Lui dire la vérité", "outcome": { "effects": { "will": 1 }, "text": "Tu lui parles du grand trou, des morceaux qui pendent et de la poussière. Il t'écoute avec attention. Il l'imaginait plus petite." } },
+      { "text": "Dire qu'elle est belle", "outcome": { "effects": { "sanity": 2 }, "text": "Il sourit et te serre la main longtemps. Tu fais un détour, les semaines suivantes, pour ne plus passer devant lui." } },
+      { "text": "Demander ce qu'il entend", "outcome": { "effects": { "cunning": 1 }, "text": "Le grincement vient toujours du même côté, dit-il. Dessous, il y a un deuxième bruit, plus régulier, comme quelqu'un qui scie." } }
+    ]
+  },
+  {
+    "id": "dead_mans_sale",
+    "title": "Les affaires du voisin",
+    "text": "Ton voisin est mort sans enfants, et on vend ses affaires devant sa porte. Il reste une couverture, un miroir et des meubles à sortir.",
+    "choices": [
+      { "text": "Acheter la couverture", "needsGold": 2, "outcome": { "effects": { "gold": -2, "health": 4 }, "text": "Elle sent le chien et la fumée. Tu dors au chaud tout l'hiver." } },
+      { "text": "Acheter le miroir", "needsGold": 3, "outcome": { "effects": { "gold": -3, "reputation": 3 }, "text": "C'est le seul miroir de la rue. Le dimanche, les voisins viennent se coiffer chez toi." } },
+      { "text": "Aider à sortir les meubles", "outcome": { "effects": { "strength": 1 }, "text": "Tu portes l'armoire et le lit. Le soir même, une autre famille s'installe dans la maison." } }
+    ]
+  },
+  {
+    "id": "under_ice",
+    "title": "Sous la glace",
+    "text": "Le fleuve a gelé en une nuit. Sous la glace, on voit un cheval, une charrette et deux personnes assises dessus. Elles étaient en route pour le marché.",
+    "choices": [
+      { "text": "Aider à casser la glace", "outcome": { "effects": { "strength": 1, "reputation": 1 }, "text": "Il faut deux jours pour les sortir. C'était un couple de potiers, et on les enterre dans la même tombe." } },
+      { "text": "Prier sur la rive", "outcome": { "effects": { "will": 1 }, "text": "Vous êtes une vingtaine. Le prêtre écourte la cérémonie, parce que la glace commence à craquer." } },
+      { "text": "Attendre le dégel au chaud", "outcome": { "effects": { "health": 2, "sanity": -1 }, "text": "Au dégel, le courant emporte tout. On retrouve seulement une roue, trois villages plus bas." } }
+    ]
+  },
+  {
+    "id": "tax_mistake",
+    "title": "L'erreur du percepteur",
+    "text": "Le percepteur s'est trompé dans son calcul. Il t'a rendu 4 pièces de trop, et il est déjà au bout de la rue.",
+    "choices": [
+      {
+        "text": "Les garder et ne rien dire",
+        "check": { "stat": "cunning", "difficulty": 42 },
+        "success": { "effects": { "gold": 4 }, "text": "Il refait ses comptes chez le voisin et accuse son commis. Tu ranges les 4 pièces sous une planche." },
+        "failure": { "effects": { "reputation": -4 }, "text": "Il revient avec deux gardes et recompte tout devant tes voisins. Tu rends les pièces." }
+      },
+      { "text": "Courir les lui rendre", "outcome": { "effects": { "reputation": 2, "will": 1 }, "text": "En vingt ans de métier, c'est la première fois qu'on lui rend de l'argent. Il te demande de signer un papier, et il doit d'abord l'inventer." } }
+    ]
+  },
+  {
+    "id": "orc_bench",
+    "title": "Le banc du vieil Orque",
+    "text": "Un vieil Orque s'assoit chaque jour devant chez toi. Son ancêtre gardait la porte du palais la nuit où la lune est morte. Il le raconte à tout le monde, et plus personne ne l'écoute.",
+    "choices": [
+      { "text": "L'écouter jusqu'au bout", "outcome": { "effects": { "cunning": 1 }, "text": "Cette nuit-là, un homme est sorti du palais avec un sac trempé. Le garde lui a ouvert la porte, parce que l'homme avait un ordre du roi." } },
+      { "text": "Lui apporter à manger", "needsGold": 1, "outcome": { "effects": { "gold": -1, "reputation": 2 }, "text": "Il mange tout, sans parler de son ancêtre une seule fois. Il te rapporte l'assiette le lendemain, bien lavée." } },
+      { "text": "Lui demander d'aller plus loin", "outcome": { "effects": { "sanity": 1, "reputation": -1 }, "text": "Il s'installe devant la maison d'en face. Un matin de janvier, on le trouve mort sur son banc." } }
+    ]
+  },
+  {
+    "id": "fortune_teller",
+    "title": "La diseuse d'avenir",
+    "text": "À la foire, une femme lit l'avenir dans la poussière de lune. À côté d'elle, on peut gagner 3 pièces en lançant des fers à cheval.",
+    "choices": [
+      { "text": "Payer pour connaître ton avenir", "needsGold": 1, "outcome": { "effects": { "gold": -1, "sanity": 3 }, "text": "Elle voit une dispute, un voyage et une longue vieillesse. La dispute arrive le soir même, et tu te mets à croire au reste." } },
+      { "text": "Demander comment la lune est morte", "outcome": { "effects": { "cunning": 1 }, "text": "« D'un coup de couteau dans le dos », répond-elle. Tu lui demandes de quel côté est le dos de la lune. Elle appelle le client suivant." } },
+      {
+        "text": "Lancer les fers à cheval",
+        "check": { "stat": "strength", "difficulty": 40 },
+        "success": { "effects": { "gold": 3, "strength": 1 }, "text": "Tu en places trois de suite autour du piquet. On te donne 3 pièces et on te demande de ne pas rejouer." },
+        "failure": { "effects": { "reputation": -1 }, "text": "Le deuxième fer casse le vase de la diseuse d'avenir. Elle dit qu'elle ne l'avait pas vu venir." }
+      }
+    ]
+  },
+  {
+    "id": "turnip_contest",
+    "title": "Le concours de navets",
+    "text": "Le village organise un concours du plus gros navet. Le gagnant reçoit un cochon. Tu en as un très gros cette année, et tu as aussi des cailloux.",
+    "choices": [
+      { "text": "Le présenter tel quel", "outcome": { "effects": { "reputation": 1 }, "text": "Tu finis troisième sur quatre. Tu passes l'après-midi à boire avec les perdants." } },
+      {
+        "text": "Le remplir de cailloux",
+        "check": { "stat": "cunning", "difficulty": 45 },
+        "success": { "effects": { "gold": 5 }, "text": "La balance penche de ton côté, et on te donne le cochon. Tu le revends 5 pièces avant que quelqu'un ait l'idée de couper le navet." },
+        "failure": { "effects": { "reputation": -4 }, "text": "Le navet se fend sur la balance, et les cailloux roulent par terre. On t'appelle « Navet » jusqu'à l'année suivante." }
+      },
+      { "text": "Le manger", "outcome": { "effects": { "health": 2 }, "text": "Tu en fais quatre soupes et un gratin. C'est la meilleure semaine de l'hiver." } }
+    ]
+  },
+  {
+    "id": "grey_bread",
+    "title": "Le pain gris",
+    "text": "La récolte est mauvaise, et le boulanger mélange de la poussière à sa farine. Le pain est gris et il craque sous les dents. Il n'y a rien d'autre à acheter au village.",
+    "choices": [
+      { "text": "En manger comme tout le monde", "outcome": { "effects": { "health": 1, "corruption": 2 }, "text": "On s'habitue au goût. Au printemps, le boulanger a perdu ses deux plus jeunes fils." } },
+      { "text": "Acheter de la farine en ville", "needsGold": 4, "outcome": { "effects": { "gold": -4, "health": 4 }, "text": "Tu reviens de nuit avec le sac caché sous du foin. Si on savait que tu as de la farine blanche, on viendrait la prendre." } },
+      { "text": "Te contenter de soupe d'orties", "outcome": { "effects": { "will": 2, "sanity": -2 }, "text": "Tu fais deux trous de plus à ta ceinture. Tu rêves de fromage presque toutes les nuits." } }
+    ]
+  },
+  {
+    "id": "tavern_stories",
+    "title": "Autour du feu",
+    "text": "Un soir de tempête, vous êtes dix autour du feu de la taverne. Chacun raconte comment la lune est morte, et personne n'est d'accord.",
+    "choices": [
+      {
+        "text": "Raconter ta version",
+        "check": { "stat": "cunning", "difficulty": 40 },
+        "success": { "effects": { "reputation": 3 }, "text": "Tu racontes que la lune devait de l'argent à un Nain. On te paie à boire. Un mois plus tard, un marchand de Valcendre te raconte ton histoire et jure qu'elle est vraie." },
+        "failure": { "effects": { "reputation": -1 }, "text": "Tu te trompes de roi au milieu de l'histoire. On te coupe la parole, et quelqu'un d'autre recommence depuis le début." }
+      },
+      { "text": "Écouter les autres", "outcome": { "effects": { "cunning": 1 }, "text": "Le coupable change à chaque fois : un boucher, un prêtre, un roi jaloux. Dans toutes les versions, il monte par une échelle." } },
+      { "text": "Dormir près du feu", "outcome": { "effects": { "health": 2 }, "text": "Tu dors jusqu'au matin sous le manteau de quelqu'un. Il te réveille pour le reprendre." } }
+    ]
+  },
+  {
+    "id": "market_thief",
+    "title": "Le petit voleur",
+    "requires": { "stats": { "gold": { "min": 5 } } },
+    "text": "Au marché, un enfant te vole 4 pièces et s'enfuit. Il court mal : une de ses jambes est grise jusqu'au genou.",
+    "choices": [
+      {
+        "text": "Le rattraper",
+        "check": { "stat": "strength", "difficulty": 36 },
+        "success": { "effects": { "strength": 1 }, "text": "Tu le rattrapes en dix pas et tu reprends tes pièces. Il ne pleure pas. Il demande seulement si tu vas appeler le bailli." },
+        "failure": { "effects": { "gold": -4 }, "text": "Tu glisses sur des feuilles de chou. Quand tu te relèves, il a disparu derrière les étals." }
+      },
+      { "text": "Le laisser partir", "needsGold": 4, "outcome": { "effects": { "gold": -4, "sanity": 4 }, "text": "Tu le revois en mars, au même endroit. Il marche avec une béquille neuve, et il te salue." } },
+      { "text": "Crier au voleur", "outcome": { "effects": { "reputation": 2, "sanity": -3 }, "text": "Deux gardes l'attrapent au coin de la rue et te rendent tes pièces. Le bailli l'envoie travailler dans les mines, et il y meurt avant l'hiver." } }
+    ]
+  },
+  {
+    "id": "ladder_dream",
+    "title": "Toujours le même rêve",
+    "requires": { "stats": { "sanity": { "max": 55 } } },
+    "text": "Depuis une semaine, tu fais le même rêve. Tu montes à une échelle très haute, dans le noir. En haut, quelqu'un te demande de ne pas faire de bruit.",
+    "choices": [
+      {
+        "text": "Monter jusqu'en haut",
+        "check": { "stat": "will", "difficulty": 42 },
+        "success": { "effects": { "will": 3 }, "text": "Tu arrives en haut. Il n'y a personne, seulement un tablier de cuir plié sur le dernier barreau. Le rêve ne revient plus." },
+        "failure": { "effects": { "sanity": -4 }, "text": "Un barreau casse, et tu tombes longtemps. Tu te réveilles par terre, avec du sang dans la bouche." }
+      },
+      { "text": "En parler au prêtre", "outcome": { "effects": { "sanity": 4, "reputation": -1 }, "text": "Il écrit tout, puis il brûle la feuille devant toi. Trois autres personnes lui ont déjà raconté ce rêve cette année." } },
+      { "text": "Dormir le moins possible", "outcome": { "effects": { "cunning": 1, "sanity": -1 }, "text": "Tu passes tes nuits à réparer des outils. Tu t'endors deux fois à la messe." } }
+    ]
+  },
+  {
+    "id": "spouse_wine",
+    "title": "Une vieille bouteille",
+    "cast": { "spouse": {} },
+    "text": "{spouse} a trouvé une bouteille de vin derrière le tonneau de sel. Elle date d'avant votre mariage. Ce soir, il n'y a que vous deux à la maison.",
+    "choices": [
+      { "text": "La boire ensemble", "outcome": { "effects": { "sanity": 3 }, "family": { "bond": { "spouse": 5 } }, "text": "Le vin a tourné en vinaigre. Vous le buvez quand même, avec des grimaces, et vous parlez jusqu'au milieu de la nuit." } },
+      { "text": "La vendre à l'aubergiste", "outcome": { "effects": { "gold": 3 }, "family": { "bond": { "spouse": -3 } }, "text": "L'aubergiste t'en donne 3 pièces sans la goûter. {spouse} ne dit rien et mange sa soupe." } },
+      { "text": "La garder pour un grand jour", "outcome": { "effects": { "will": 1 }, "text": "Tu la caches au grenier. Il n'y a pas de grand jour cette année, et l'hiver fait éclater la bouteille." } }
+    ]
+  },
+  {
+    "id": "milk_tooth",
+    "title": "La dent {de child}",
+    "cast": { "child": { "age": [5, 9] } },
+    "text": "{child} a perdu une dent de lait. Au village, on les enterre, par peur qu'elles se relèvent comme les morts. {child} voudrait garder la sienne dans une boîte.",
+    "choices": [
+      { "text": "L'enterrer ensemble", "outcome": { "effects": { "sanity": 1 }, "family": { "bond": { "child": 3 } }, "text": "Vous creusez un petit trou au pied du mur. {child} plante une croix dessus et demande une minute de silence." } },
+      { "text": "Lui laisser sa dent", "outcome": { "effects": { "sanity": -1 }, "family": { "bond": { "child": 7 } }, "text": "La boîte reste sous son lit. Certaines nuits, tu entends quelque chose taper contre le couvercle, et tu espères que c'est une souris." } },
+      { "text": "La vendre à un moine", "outcome": { "effects": { "gold": 2 }, "family": { "bond": { "child": -4 } }, "text": "La semaine suivante, elle est sur son étal, sous le nom de « dent de saint Orvin enfant ». {child} la reconnaît." } }
+    ]
+  },
+  {
+    "id": "noisy_moon",
+    "title": "{child} ne dort pas",
+    "cast": { "child": { "age": [4, 10] } },
+    "text": "La lune grince depuis le coucher du soleil. {child} ne dort pas et te demande si elle va tomber sur la maison.",
+    "choices": [
+      { "text": "Jurer que non", "outcome": { "effects": { "sanity": -1 }, "family": { "bond": { "child": 5 } }, "text": "{child} s'endort contre toi. Tu restes {éveillé|éveillée} jusqu'au matin, à écouter le bruit." } },
+      { "text": "Dire que tu n'en sais rien", "outcome": { "effects": { "will": 1 }, "family": { "bond": { "child": 2 } }, "text": "{child} réfléchit et propose de dormir avec les chaussures aux pieds. Toute la maison le fait pendant un mois." } },
+      { "text": "Descendre dormir à la cave", "outcome": { "effects": { "sanity": 2 }, "text": "Il fait humide, et vous êtes serrés entre les tonneaux. En bas, on n'entend presque plus la lune." } }
+    ]
+  },
+  {
+    "id": "attic_box",
+    "title": "Une caisse au grenier",
+    "requires": { "heir": true },
+    "text": "Au grenier, tu trouves une caisse qui appartenait à {parent}. Il y a dedans de vieux habits, un carnet et une mèche de cheveux.",
+    "choices": [
+      { "text": "Lire le carnet", "outcome": { "effects": { "cunning": 2, "sanity": -1 }, "text": "C'est la liste de toutes ses dépenses, année après année. Ton nom y est, entre un cheval et une toiture." } },
+      { "text": "Porter les habits", "outcome": { "effects": { "health": 1, "reputation": 1 }, "text": "Ils te vont presque. Quand tu entres à la taverne, les vieux arrêtent de parler pendant quelques secondes." } },
+      { "text": "Tout brûler", "outcome": { "effects": { "sanity": 2 }, "text": "La caisse brûle en une heure. Au dernier moment, tu gardes la mèche de cheveux." } }
+    ]
+  },
+  {
+    "id": "childhood_friends",
+    "title": "Les amis d'enfance",
+    "requires": { "age": [50, 120] },
+    "text": "Ce matin, tu comptes les amis avec qui tu jouais enfant. Ils étaient neuf. Un seul est encore en vie, et un autre s'est relevé du cimetière.",
+    "choices": [
+      { "text": "Voir celui qui est en vie", "outcome": { "effects": { "sanity": 3 }, "text": "Il habite chez sa fille, près du feu. Il te prend pour quelqu'un d'autre et te raconte de très bons souvenirs." } },
+      { "text": "Voir celui qui s'est relevé", "outcome": { "effects": { "will": 2, "sanity": -1 }, "text": "Il est assis contre le mur du cimetière, attaché à un anneau. Il ne te reconnaît pas. Tu restes une heure avec lui." } },
+      { "text": "Écrire les neuf noms", "outcome": { "effects": { "cunning": 1 }, "text": "Pour trois d'entre eux, tu ne retrouves que le surnom. Tu donnes la feuille au prêtre, pour qu'il dise les noms à la messe." } }
+    ]
+  }
+]

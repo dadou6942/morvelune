@@ -84,7 +84,15 @@ export function drawOf(life, content, stage) {
   return { event: pickWeighted(life, events, weight) };
 }
 
-// Returns { event, cast, inherited }, or null for a quiet year.
+// Something small, when nothing big comes: never two empty years in a row.
+function drawScene(life, content) {
+  const roll = nextRandom(life);
+  if (!life.emptyYear && roll >= content.balance.sceneChance) return null;
+  const event = drawFrom(life, content, eligibleEvents(life, content, 'scene'));
+  return event && { event, small: true };
+}
+
+// Returns { event, cast, inherited, small }, or null for a quiet year.
 export function drawEvent(life, content, stage) {
   const sequel = takeDueSequel(life, content);
   if (sequel) return sequel;
@@ -101,7 +109,7 @@ export function drawEvent(life, content, stage) {
     }
     const { eventChance, maxQuietYears } = content.balance;
     const roll = nextRandom(life);
-    if (life.quietStreak < maxQuietYears && roll >= eventChance) return null;
+    if (life.quietStreak < maxQuietYears && roll >= eventChance) return drawScene(life, content);
   }
   const event = drawFrom(life, content, eligibleEvents(life, content, stage));
   return event && { event };
