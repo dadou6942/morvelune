@@ -2,68 +2,198 @@
   {
     "id": "buyer_returns",
     "title": "L'acheteur",
-    "text": "Un homme se présente avec un contrat. C'est ton écriture d'enfant, avec un soleil en guise de signature. Tu t'es {vendu|vendue} pour huit pièces il y a des années. Il vient prendre livraison.",
-    "epitaph": "{Livré|Livrée} avec du retard, et en mauvais état.",
+    "text": "Un marchand frappe à ta porte avec un vieux contrat. Dans ton enfance, un soir de marché, tu t'es {vendu|vendue} à lui pour 8 pièces. Il vient te chercher.",
     "choices": [
-      { "text": "Te racheter", "needsGold": 16, "outcome": { "effects": { "gold": -16 }, "text": "Il compte les pièces, te remercie et te demande si tu connais d'autres enfants sérieux." } },
-      { "text": "Contester le soleil", "check": { "stat": "cunning", "difficulty": 46 },
-        "success": { "effects": { "gold": 6, "cunning": 5 }, "text": "Tu plaides qu'un soleil n'engage à rien, puisque personne ne l'a vu depuis des années. Il repart consulter et te dédommage pour l'attente." },
-        "failure": { "effects": { "health": -20, "strength": 6, "sanity": -5 }, "text": "Tu fais un an de carrière. Tu apprends à casser des pierres et à ne plus rien signer." } },
-      { "text": "T'enfuir par le toit", "outcome": { "effects": { "health": -6, "reputation": -8 }, "text": "Tu cours pendant deux jours. Lui marche. Il marche très bien. Au troisième, il s'arrête. Tu n'as pas vérifié pourquoi." } }
+      {
+        "text": "Racheter le contrat",
+        "needsGold": 16,
+        "outcome": {
+          "effects": { "gold": -16 },
+          "text": "Il réclame le double du prix, à cause de l'attente. Tu paies, et il déchire le contrat devant toi."
+        }
+      },
+      {
+        "text": "Aller voir le bailli",
+        "check": { "stat": "cunning", "difficulty": 46 },
+        "success": {
+          "effects": { "gold": 6, "cunning": 5 },
+          "text": "Le bailli lit le contrat et rappelle qu'un enfant n'a pas le droit de signer. Le marchand doit te verser 6 pièces de dédommagement."
+        },
+        "failure": {
+          "effects": { "health": -20, "strength": 6, "sanity": -5 },
+          "text": "Le bailli donne raison au marchand. Tu travailles des mois dans sa carrière, à casser des pierres du matin au soir. Tu en reviens plus {fort|forte}, mais {abîmé|abîmée}.",
+          "death": {
+            "text": "Le bailli donne raison au marchand. Tu travailles dans sa carrière jusqu'au jour où un bloc de pierre te tombe dessus.",
+            "epitaph": "{Mort|Morte} dans une carrière, à cause d'un contrat signé dans l'enfance."
+          }
+        }
+      },
+      {
+        "text": "T'enfuir dans les bois",
+        "outcome": {
+          "effects": { "health": -6, "reputation": -8 },
+          "text": "Tu te caches deux semaines dans les bois, sous la pluie. À ton retour, le marchand est parti, mais il a raconté l'histoire à tout le village.",
+          "death": {
+            "text": "Tu te caches dans les bois, sous la pluie. Tu prends froid et tu meurs au bout de deux semaines.",
+            "epitaph": "{Mort|Morte} de froid dans les bois."
+          }
+        }
+      }
     ]
   },
   {
     "id": "well_calls",
-    "title": "Des nouvelles du puits",
-    "text": "Le puits de ton enfance t'a {retrouvé|retrouvée}. C'est un autre puits, dans un autre village, mais la voix est la même. « Tu m'avais répondu, dit-elle. Alors j'ai attendu. »",
-    "epitaph": "{Descendu|Descendue} dans un puits pour tenir une promesse d'enfant.",
+    "title": "La voix est revenue",
+    "text": "En tirant de l'eau, tu reconnais la voix du puits de ton enfance. C'est pourtant un autre puits, dans un autre village. « Tu avais promis de revenir, dit-elle. Je t'ai {cherché|cherchée} partout. »",
     "choices": [
-      { "text": "Descendre", "check": { "stat": "will", "difficulty": 48 },
-        "success": { "effects": { "gold": 22, "corruption": 8, "will": 4 }, "text": "Au fond, il y a tout ce que les gens ont jeté en faisant un vœu. La voix n'a jamais su quoi en faire. Elle te demande juste si le ciel est toujours bleu." },
-        "failure": { "effects": { "health": -25, "corruption": 8 }, "text": "Tu remontes. Il te manque une botte, et tu n'es pas {certain|certaine} de remonter {seul|seule}." } },
-      { "text": "Lui raconter ta vie", "outcome": { "effects": { "sanity": 14, "corruption": 5 }, "text": "Cela prend toute la nuit. Elle pose de bonnes questions. Au matin, l'eau a un peu ton goût." } },
-      { "text": "Faire boucher le puits", "needsGold": 8, "outcome": { "effects": { "gold": -8, "reputation": 5, "sanity": -7 }, "text": "Les maçons travaillent vite. Elle ne crie pas. Elle répète seulement ton prénom, de mieux en mieux prononcé." } }
+      {
+        "text": "Descendre dans le puits",
+        "check": { "stat": "will", "difficulty": 48 },
+        "success": {
+          "effects": { "gold": 22, "corruption": 8, "will": 4 },
+          "text": "Au fond, tu trouves les os d'un enfant et toutes les pièces qu'on a jetées là pour faire un vœu. Tu remontes {couvert|couverte} de poussière et tu enterres les os. La voix se tait, et tu gardes les pièces."
+        },
+        "failure": {
+          "effects": { "health": -25, "corruption": 8 },
+          "text": "La corde lâche. Tu passes deux jours au fond, dans l'eau glacée et la poussière, avec la voix qui te parle sans arrêt.",
+          "death": {
+            "text": "La corde lâche et tu tombes au fond. La voix te tient compagnie jusqu'à la fin.",
+            "epitaph": "{Mort|Morte} au fond d'un puits, pour tenir une promesse d'enfant."
+          }
+        }
+      },
+      {
+        "text": "Lui parler depuis le bord",
+        "outcome": {
+          "effects": { "sanity": 14, "corruption": 5 },
+          "text": "Tu t'assois au bord et tu lui racontes ta vie jusqu'au matin, sous la poussière. C'est la meilleure conversation que tu aies eue depuis des années."
+        }
+      },
+      {
+        "text": "Faire boucher le puits",
+        "needsGold": 8,
+        "outcome": {
+          "effects": { "gold": -8, "reputation": 5, "sanity": -7 },
+          "text": "Tu paies des maçons. Le village te remercie, parce que la voix effrayait tout le monde. Elle répète ton nom jusqu'à la dernière pierre."
+        }
+      }
     ]
   },
   {
     "id": "saint_assembled",
-    "title": "Le saint est complet",
-    "text": "Les os que tu as fournis ont été rassemblés. Le saint est complet. Il est debout sur le parvis du temple et il demande, avec beaucoup de patience, qui l'a vendu.",
-    "epitaph": "{Béni|Bénie} trop fort par un saint à onze doigts.",
+    "title": "Le saint se relève",
+    "text": "Avec les os que tu lui vendais, le moine a reconstitué un squelette entier. Cette nuit, le squelette s'est levé. Il attend devant le temple et demande qui l'a déterré.",
     "choices": [
-      { "text": "Te dénoncer", "check": { "stat": "will", "difficulty": 50 },
-        "success": { "effects": { "reputation": 16, "will": 4 }, "text": "Il te regarde longtemps, avec deux yeux qui n'appartenaient pas à la même personne. Puis il te bénit, avec les onze doigts. La foule s'agenouille, faute d'une meilleure idée." },
-        "failure": { "effects": { "health": -34, "reputation": 6 }, "text": "Il te bénit. Il n'a pas encore l'habitude de sa force." } },
-      { "text": "Montrer le moine du doigt", "outcome": { "effects": { "reputation": -5, "cunning": 4, "sanity": -4 }, "text": "Le saint emporte le moine sous son bras. On retrouve une sandale au printemps. Elle est devenue une relique." } },
-      { "text": "Réclamer ta commission", "check": { "stat": "cunning", "difficulty": 60 },
-        "success": { "effects": { "gold": 28 }, "text": "Personne ne lui avait jamais parlé d'argent. Il trouve l'idée fascinante. Il fait la quête lui-même, et personne n'ose refuser." },
-        "failure": { "effects": { "health": -28 }, "text": "Il n'a pas de poches, explique-t-il. Il cherche ce qu'il peut te donner. Puis il se demande plutôt ce qu'il peut te prendre." } }
+      {
+        "text": "Avouer",
+        "check": { "stat": "will", "difficulty": 50 },
+        "success": {
+          "effects": { "reputation": 16, "will": 4 },
+          "text": "Tu t'avances devant tout le village. Le squelette te regarde longtemps, puis il pose la main sur ta tête et retourne se coucher. Les gens y voient un miracle."
+        },
+        "failure": {
+          "effects": { "health": -34, "reputation": 6 },
+          "text": "Il te saisit à la gorge et te jette contre le mur du temple, puis il retourne se coucher. Au village, on reconnaît que tu as eu du courage.",
+          "death": {
+            "text": "Il te saisit à la gorge et serre jusqu'à ce que tu ne respires plus. Ensuite, il retourne se coucher.",
+            "epitaph": "{Étranglé|Étranglée} par un saint."
+          }
+        }
+      },
+      {
+        "text": "Accuser le moine",
+        "outcome": {
+          "effects": { "reputation": -5, "cunning": 4, "sanity": -4 },
+          "text": "Le squelette emporte le moine, qui crie ton nom jusqu'au bout. On ne les revoit jamais, et les gens se posent des questions sur toi."
+        }
+      },
+      {
+        "text": "Lui proposer de faire la quête",
+        "check": { "stat": "cunning", "difficulty": 60 },
+        "success": {
+          "effects": { "gold": 28 },
+          "text": "Tu l'installes à la porte du temple avec un panier. Les fidèles ont tellement peur qu'ils donnent tout ce qu'ils ont. Il n'a pas besoin d'argent et te laisse le panier."
+        },
+        "failure": {
+          "effects": { "health": -28 },
+          "text": "Il n'aime pas du tout l'idée. Il te casse le bras et deux côtes, puis il retourne se coucher.",
+          "death": {
+            "text": "Il n'aime pas du tout l'idée. Il te brise la nuque et retourne se coucher.",
+            "epitaph": "{Tué|Tuée} par un saint en colère."
+          }
+        }
+      }
     ]
   },
   {
     "id": "own_funeral",
-    "title": "Tes obsèques",
-    "text": "L'administration a fini par organiser ton enterrement. La cérémonie est jeudi. Ta présence est obligatoire.",
-    "epitaph": "{Mort|Morte} à son propre enterrement, avec une ponctualité rare.",
+    "title": "Ton enterrement",
+    "text": "Comme tu es {mort|morte} dans les registres, l'administration a organisé ton enterrement. Il a lieu jeudi. On te demande de venir, parce qu'il faut bien mettre quelqu'un dans le cercueil.",
     "choices": [
-      { "text": "Rester au fond et regarder", "outcome": { "effects": { "sanity": 10, "will": 3 }, "text": "Six personnes sont venues. Quatre pleurent. C'est quatre de plus que prévu. Tu rentres {léger|légère}." } },
-      { "text": "Prononcer l'éloge", "check": { "stat": "cunning", "difficulty": 44 },
-        "success": { "effects": { "reputation": 15, "sanity": 4 }, "text": "Tu parles de toi avec une émotion sincère. On t'applaudit. Une veuve te demande si {le défunt|la défunte} avait de la famille." },
-        "failure": { "effects": { "reputation": -10 }, "text": "Tu cherches trois qualités. Le silence dure. Quelqu'un propose « la ponctualité », sans conviction." } },
-      { "text": "T'allonger, pour ne vexer personne", "outcome": { "effects": { "health": 16, "corruption": 8 }, "text": "Deux jours sous terre, au calme et au frais. Tu n'avais pas aussi bien dormi depuis des années. Tu demandes si la place reste libre." } }
+      {
+        "text": "Regarder de loin",
+        "outcome": {
+          "effects": { "sanity": 10, "will": 3 },
+          "text": "Tu te caches derrière un arbre pendant qu'on enterre un cercueil rempli de navets. Six personnes sont venues, et quatre pleurent vraiment. Cela te touche."
+        }
+      },
+      {
+        "text": "Prononcer ton propre éloge",
+        "check": { "stat": "cunning", "difficulty": 44 },
+        "success": {
+          "effects": { "reputation": 15, "sanity": 4 },
+          "text": "Tu parles de toi pendant une demi-heure, et les gens applaudissent. Beaucoup découvrent tes qualités."
+        },
+        "failure": {
+          "effects": { "reputation": -10 },
+          "text": "Tu cherches quelque chose de bien à dire sur toi et tu ne trouves pas. Le prêtre abrège la cérémonie, et l'assemblée ricane."
+        }
+      },
+      {
+        "text": "T'allonger dans le cercueil",
+        "outcome": {
+          "effects": { "health": 16, "corruption": 8 },
+          "text": "On t'enterre dans les règles, avec un tuyau pour respirer. Tu dors deux jours sans être {dérangé|dérangée}. Tu ressors en pleine forme, {couvert|couverte} de poussière."
+        }
+      }
     ]
   },
   {
     "id": "shard_opens",
-    "title": "L'éclat s'est ouvert",
-    "text": "Un matin, l'éclat de lune est en deux moitiés, vides et propres. Quelque chose en est sorti pendant la nuit. En partant, il a refermé la porte de ta chambre, sans bruit.",
-    "epitaph": "A suivi des traces blanches jusqu'à ce qu'elles s'arrêtent.",
+    "title": "Le morceau de lune est ouvert",
+    "text": "Ce matin, le morceau de lune que tu gardais près du feu est ouvert en deux, comme un œuf. Il est vide. Des traces de petits pieds nus, toutes blanches, vont de la cheminée à la porte.",
     "choices": [
-      { "text": "Suivre les traces", "check": { "stat": "will", "difficulty": 53 },
-        "success": { "effects": { "will": 9, "sanity": -8 }, "setFlags": ["moon_question"], "text": "Elles s'arrêtent au milieu d'un champ, face au ciel. À côté, tracé d'un doigt très fin dans la poussière, il y a un seul mot : « Qui ? »" },
-        "failure": { "effects": { "health": -22, "corruption": 7 }, "text": "Elles tournent en rond, puis elles tournent autour de toi. Tu rentres trois jours plus tard, par la fenêtre." } },
-      { "text": "Vendre la coquille", "outcome": { "effects": { "gold": 18, "sanity": -3 }, "text": "Un noble en fait un berceau. Tu décides de ne pas donner ton avis." } },
-      { "text": "Laisser une assiette dehors", "outcome": { "effects": { "sanity": 9, "corruption": 4 }, "text": "Au matin, l'assiette est vide et lavée. Tu recommences le lendemain. Cela dure des années. C'est ta relation la plus stable." } }
+      {
+        "text": "Suivre les traces",
+        "check": { "stat": "will", "difficulty": 53 },
+        "success": {
+          "effects": { "will": 9, "sanity": -8 },
+          "setFlags": ["moon_question"],
+          "text": "Elles s'arrêtent d'un coup au milieu d'un champ. À cet endroit, un doigt a écrit dans la poussière : « Qui a tué ma mère ? » Tu lèves les yeux vers la lune, et tu mets longtemps à rentrer."
+        },
+        "failure": {
+          "effects": { "health": -22, "corruption": 7 },
+          "text": "Tu marches trois jours dans la poussière sans rien trouver. Tu rentres à moitié {gelé|gelée}, avec une toux qui ne passe pas.",
+          "death": {
+            "text": "Tu marches trois jours dans la poussière sans rien trouver. Tu t'assois pour te reposer, et tu meurs de froid.",
+            "epitaph": "{Mort|Morte} de froid en suivant des traces dans la poussière."
+          }
+        }
+      },
+      {
+        "text": "Vendre la coquille",
+        "outcome": {
+          "effects": { "gold": 18, "sanity": -3 },
+          "text": "Un noble te l'achète pour en faire un berceau. Tu penses parfois au bébé, et tu regrettes un peu."
+        }
+      },
+      {
+        "text": "Laisser à manger devant la porte",
+        "outcome": {
+          "effects": { "sanity": 9, "corruption": 4 },
+          "text": "Au matin, l'assiette est vide et il y a des traces blanches sur le seuil. Tu recommences tous les soirs. Tu te sens moins {seul|seule}."
+        }
+      }
     ]
   }
 ]

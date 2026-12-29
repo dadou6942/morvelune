@@ -1,62 +1,77 @@
 [
   {
-    "id": "train", "name": "S'entraîner", "effects": { "strength": 4, "health": -1 }, "trained": ["strength"],
+    "id": "train",
+    "name": "S'entraîner",
+    "effects": { "strength": 4, "health": -1 },
+    "trained": ["strength"],
     "texts": [
-      "Tu frappes un poteau toute l'année. Le poteau progresse aussi.",
-      "Tu portes des pierres d'un tas à un autre. En automne, tu les rapportes.",
-      "Un vieux soldat t'apprend trois bottes. Il est mort avant la quatrième, d'une botte.",
-      "Tu cours chaque matin. Personne ne te poursuit. C'est nouveau, et assez triste.",
-      "Tu t'entraînes à l'épée contre un épouvantail. Le score reste serré."
+      "Tu t'entraînes à l'épée derrière la grange, tous les matins avant le travail. Au bout de quelques mois, tes mains ne saignent plus.",
+      "Tu montes des sacs de pierres en haut de la colline et tu les redescends. Les voisins te croient {fou|folle}.",
+      "Un vieux soldat t'apprend à te battre en échange de vin. Il cogne fort, même quand il a bu.",
+      "Tu cours tous les matins jusqu'à la rivière, même quand la poussière tombe.",
+      "Tu passes l'année à couper du bois à la hache. Tes épaules ne passent plus dans tes chemises."
     ]
   },
   {
-    "id": "work", "name": "Travailler", "effects": { "gold": 8, "sanity": -1, "health": -1 },
+    "id": "work",
+    "name": "Travailler",
+    "effects": { "gold": 8, "sanity": -1, "health": -1 },
     "texts": [
-      "Tu balaies la poussière des toits. Elle retombe. C'est un emploi stable.",
-      "Tu charries du bois, des sacs et un cousin du bailli. On te paie au poids.",
-      "Tu passes l'année à la tannerie. Les gens te laissent de la place au marché.",
-      "Tu plumes des oies pour des oreillers de nobles. Les oies te reconnaissent dans la rue.",
-      "Tu recopies des actes de décès. Tu en corriges l'orthographe, faute de mieux."
+      "Tu balaies la poussière sur les toits des autres. Il faut recommencer chaque semaine, donc le travail ne manque pas.",
+      "Tu charges et tu décharges des chariots toute l'année. Tu as tout le temps mal au dos.",
+      "Tu travailles à la tannerie. L'odeur reste sur toi, même le dimanche.",
+      "Tu creuses des fossés pour le bailli, dans la boue, de mars à novembre.",
+      "Tu recopies la liste des morts pour le temple. L'hiver a été long, et tu fais des heures en plus."
     ]
   },
   {
-    "id": "study", "name": "Étudier", "effects": { "cunning": 4, "gold": -2 }, "trained": ["cunning"],
+    "id": "study",
+    "name": "Étudier",
+    "effects": { "cunning": 4, "gold": -2 },
+    "trained": ["cunning"],
     "texts": [
-      "Tu lis un traité de logique. Le dernier chapitre réfute les autres.",
-      "Tu apprends à compter sur les doigts, puis sur ceux des autres.",
-      "Un joueur professionnel te donne des leçons. Tu paies la dernière sans t'en apercevoir.",
-      "Tu étudies les lois du royaume. Il y en a deux, et elles se contredisent.",
-      "Tu loues un livre au temple. Quelqu'un a souligné les passages sur toi."
+      "Tu empruntes des livres au temple et tu les lis à la bougie, jusqu'à en avoir mal aux yeux.",
+      "Un marchand t'apprend à compter, à peser et à mentir sur le poids.",
+      "Un joueur de cartes te montre comment il triche. Il te fait payer la leçon.",
+      "Tu étudies les lois du royaume. Elles se contredisent souvent, et c'est bon à savoir.",
+      "Tu paies à boire aux voyageurs de l'auberge et tu retiens tout ce qu'ils racontent."
     ]
   },
   {
-    "id": "pray", "name": "Prier", "effects": { "will": 4, "sanity": 3 }, "trained": ["will"],
+    "id": "pray",
+    "name": "Prier",
+    "effects": { "will": 4, "sanity": 3 },
+    "trained": ["will"],
     "texts": [
-      "Tu pries une lune morte. Elle ne répond pas. Tu préfères ça.",
-      "Tu jeûnes quarante jours. Au trentième, une voix te recommande la soupe.",
-      "Tu veilles les reliques, la nuit. Une seule a bougé, et poliment.",
-      "Tu apprends les cent douze psaumes. Le cent treizième t'apprend, lui.",
-      "Tu te confesses. Le prêtre prend des notes, puis te demande si tu fais ça souvent."
+      "Tu vas au temple tous les soirs. Il y fait froid et le prêtre chante mal, mais tu dors mieux.",
+      "Tu jeûnes quarante jours, comme les saints. Les dix derniers sont très longs.",
+      "Tu veilles les reliques la nuit, sans lumière. À la fin de l'année, tu n'as plus peur du noir.",
+      "Tu apprends les cent douze psaumes et tu les récites en marchant.",
+      "Tu aides les prêtres à laver les morts. Au début tu vomis, ensuite cela t'apaise."
     ]
   },
   {
-    "id": "tavern", "name": "Traîner à la taverne", "effects": { "sanity": 12, "gold": -3, "reputation": 1, "health": -1 },
+    "id": "tavern",
+    "name": "Traîner à la taverne",
+    "effects": { "sanity": 12, "gold": -3, "reputation": 1, "health": -1 },
     "texts": [
-      "Tu chantes faux avec des gens qui chantent pire. C'est ta meilleure année depuis longtemps.",
-      "Le tavernier te garde une chaise. Il en retire une dent de temps en temps.",
-      "Tu gagnes un concours de boisson. On te remet le perdant.",
-      "Tu racontes ta vie à une inconnue. Elle est partie avant la fin, mais tu avais commencé tôt.",
-      "On joue aux cartes avec un jeu de cinquante-trois. Personne ne parle de la dernière carte."
+      "Tu chantes faux avec des gens qui chantent encore plus faux. C'est une bonne année.",
+      "Tu bois trop et tu ris beaucoup. Le patron te garde toujours le même tabouret.",
+      "Tu gagnes le concours de boisson du village. On doit te le raconter le lendemain.",
+      "Tu racontes tes malheurs à des inconnus, et ils te racontent les leurs. Cela fait du bien.",
+      "Tu joues aux cartes tous les samedis. Tu perds plus que tu ne gagnes, mais on t'aime bien."
     ]
   },
   {
-    "id": "rest", "name": "Se reposer", "effects": { "health": 8, "sanity": 4 },
+    "id": "rest",
+    "name": "Se reposer",
+    "effects": { "health": 8, "sanity": 4 },
     "texts": [
-      "Tu dors. Tu te lèves. Tu regrettes. Tu te recouches.",
-      "Tu passes l'année au coin du feu. Le feu fait l'essentiel de la conversation.",
-      "Un rebouteux te prescrit du bouillon et du silence. Le bouillon est la partie difficile.",
-      "Tu soignes tes blessures, sauf celles qui se voient.",
-      "Tu ne fais rien, méthodiquement, et tu y prends goût."
+      "Tu dors beaucoup, tu manges chaud et tu ne fais presque rien.",
+      "Tu passes l'hiver au coin du feu, sous trois couvertures.",
+      "Une guérisseuse te fait boire du bouillon d'os tous les jours. C'est infect, et cela marche.",
+      "Tu soignes tes blessures et tu laisses les gros travaux aux autres.",
+      "Tu te lèves tard toute l'année et tu reprends des forces. Les voisins font des remarques."
     ]
   }
 ]

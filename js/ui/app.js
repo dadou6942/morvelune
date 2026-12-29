@@ -66,7 +66,7 @@ export function startApp(root, content) {
       canvas,
       h('div', { class: 'title-body' },
         heading,
-        h('p', { class: 'title-line' }, 'La lune est morte il y a trois cents ans. Elle tombe encore.'),
+        h('p', { class: 'title-line' }, 'La lune est morte il y a trois cents ans. Depuis, sa poussière tombe sur le royaume.'),
         broken === true && h('p', { class: 'title-line' }, 'La vie enregistrée dans ce navigateur est abîmée. Une nouvelle vie la remplacera.'),
         h('div', { class: 'title-buttons' },
           life && h('button', { class: 'button is-main', onclick: showLife },

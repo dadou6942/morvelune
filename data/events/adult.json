@@ -4,56 +4,167 @@
     "title": "L'impôt sur la poussière",
     "repeat": 14,
     "weight": 14,
-    "text": "Un Orque en manteau propre pèse ce qui est tombé sur ton toit. « Quatre livres. C'est imposable. » Tu fais remarquer que ça vient du ciel. Il note que tu reconnais les faits.",
+    "text": "Le percepteur, un Orque, vient peser la poussière de lune tombée sur ton toit. Il en trouve quatre livres. Comme chaque livre est taxée, tu lui dois 6 pièces d'or.",
     "choices": [
-      { "text": "Payer", "needsGold": 6, "outcome": { "effects": { "gold": -6 }, "text": "Il te remet un reçu. Le reçu est imposable, mais seulement l'an prochain." } },
-      { "text": "Tricher sur la balance", "check": { "stat": "cunning", "difficulty": 42 },
-        "success": { "effects": { "gold": 4, "cunning": 2 }, "text": "Tu déplaces un poids. Il te rembourse le trop-perçu, avec des excuses en trois exemplaires." },
-        "failure": { "effects": { "gold": -12, "reputation": -5 }, "text": "Il a vu. Il ne dit rien. Il sort un second registre, plus épais que le premier." } },
-      { "text": "Manger la poussière devant lui", "outcome": { "effects": { "corruption": 9, "reputation": 4 }, "text": "Tu avales quatre livres de lune sans le quitter des yeux. « Plus de matière, plus d'impôt », admet-il. Il en parlera à ses collègues." } },
-      { "text": "Parler entre collègues", "requires": { "race": ["orc"] }, "outcome": { "effects": { "gold": -1, "reputation": -2 }, "text": "Vous échangez un regard, puis un formulaire. Quatre livres deviennent quatre onces. L'erreur est humaine, dites-vous, et vous riez longtemps." } }
+      {
+        "text": "Payer",
+        "needsGold": 6,
+        "outcome": { "effects": { "gold": -6 }, "text": "Tu paies. Il te donne un reçu et passe à la maison suivante." }
+      },
+      {
+        "text": "Tricher sur la balance",
+        "check": { "stat": "cunning", "difficulty": 42 },
+        "success": {
+          "effects": { "gold": 4, "cunning": 2 },
+          "text": "Pendant qu'il écrit, tu soulèves le plateau avec ton pied. D'après son calcul, c'est le royaume qui te doit 4 pièces. Il te les verse en s'excusant."
+        },
+        "failure": {
+          "effects": { "gold": -12, "reputation": -5 },
+          "text": "Il te voit soulever le plateau. Tu paies une grosse amende, et tout le village l'apprend avant midi."
+        }
+      },
+      {
+        "text": "Manger la poussière devant lui",
+        "outcome": {
+          "effects": { "corruption": 9, "reputation": 4 },
+          "text": "Tu avales les quatre livres, poignée par poignée. Il ne reste rien à peser, alors il s'en va. Tu vomis blanc toute la nuit, mais le village est de ton côté."
+        }
+      },
+      {
+        "text": "Parler entre collègues",
+        "requires": { "race": ["orc"] },
+        "outcome": {
+          "effects": { "gold": -1, "reputation": -2 },
+          "text": "Ton cousin travaille dans le même bureau que lui. Il note une livre au lieu de quatre, et tu ne paies qu'une pièce. Les voisins ont tout vu."
+        }
+      }
     ]
   },
   {
     "id": "saint_bone",
     "title": "L'os du saint",
-    "text": "Un moine vend le doigt de saint Orvin, celui qui bénissait. Il en a onze sur son étal, tous authentiques.",
+    "text": "Au marché, un moine vend les doigts de saint Orvin. Il jure qu'ils protègent de la Pâleur. Il en a onze sur son étal.",
     "choices": [
-      { "text": "En acheter un", "needsGold": 8, "outcome": { "effects": { "gold": -8, "sanity": 9, "will": 4 }, "text": "Tu le portes autour du cou. La nuit, il se tourne vers le nord. Tu décides que c'est bon signe." } },
-      { "text": "Compter les doigts à voix haute", "check": { "stat": "cunning", "difficulty": 44 },
-        "success": { "effects": { "gold": 8, "cunning": 2 }, "text": "« Un saint généreux », dit le moine. Il te verse une part des ventes pour que tu ailles compter ailleurs." },
-        "failure": { "effects": { "reputation": -7 }, "text": "« Un miracle à onze doigts, et tu doutes ? » La foule, elle, ne doute pas. Elle te raccompagne." } },
-      { "text": "Lui proposer de fournir le reste du saint", "outcome": { "effects": { "gold": 14, "reputation": -4, "sanity": -6 }, "schedule": { "event": "saint_assembled", "years": [3, 7] }, "text": "Tu livres un tibia, des côtes et deux crânes, au cas où. Le moine ne demande pas d'où ça vient. Toi non plus, au bout d'un moment." } },
-      { "text": "Réciter le vrai nombre d'os du saint", "requires": { "origin": ["orphan"] }, "outcome": { "effects": { "reputation": 6, "gold": 6 }, "text": "Cent quatre-vingt-dix-neuf : il lui manquait un pied. Tu l'as appris au temple, à coups de règle. Le moine remballe et te laisse la caisse." } }
+      {
+        "text": "En acheter un",
+        "needsGold": 8,
+        "outcome": {
+          "effects": { "gold": -8, "sanity": 9, "will": 4 },
+          "text": "Tu le portes autour du cou. C'est sans doute un os de porc, mais tu dors mieux et tu as moins peur."
+        }
+      },
+      {
+        "text": "Compter les doigts à voix haute",
+        "check": { "stat": "cunning", "difficulty": 44 },
+        "success": {
+          "effects": { "gold": 8, "cunning": 2 },
+          "text": "Le moine te prend à part et te donne 8 pièces pour que tu te taises."
+        },
+        "failure": {
+          "effects": { "reputation": -7 },
+          "text": "« Onze doigts, c'est un miracle de plus ! » crie le moine. La foule l'applaudit et te chasse du marché."
+        }
+      },
+      {
+        "text": "Lui fournir d'autres os",
+        "outcome": {
+          "effects": { "gold": 14, "reputation": -4, "sanity": -6 },
+          "schedule": { "event": "saint_assembled", "years": [3, 7] },
+          "text": "Tu passes plusieurs nuits au cimetière avec une pelle et un sac. Le moine t'achète tout, même les crânes. Des gens t'ont {vu|vue} rentrer {couvert|couverte} de terre, et tu dors mal."
+        }
+      },
+      {
+        "text": "Dire que tu viens du temple",
+        "requires": { "origin": ["orphan"] },
+        "outcome": {
+          "effects": { "reputation": 6, "gold": 6 },
+          "text": "Tu as lavé les vrais os de saint Orvin tous les dimanches de ton enfance, et il ne lui manque aucun doigt. Le moine s'enfuit en laissant sa caisse, et la foule te félicite."
+        }
+      }
     ]
   },
   {
     "id": "hired_duel",
-    "title": "Duel par procuration",
+    "title": "Le duel d'un autre",
     "requires": { "age": [16, 50] },
-    "text": "Un jeune noble doit se battre à l'aube. Il a un rhume. Il t'offre quinze pièces pour avoir du courage à sa place.",
-    "epitaph": "{Tué|Tuée} en duel au nom d'un homme enrhumé.",
+    "text": "Un jeune noble doit se battre en duel demain à l'aube, et il a peur. Il te propose 15 pièces pour mettre son armure et te battre à sa place.",
     "choices": [
-      { "text": "Te battre pour lui", "check": { "stat": "strength", "difficulty": 48 },
-        "success": { "effects": { "gold": 15, "reputation": 6, "strength": 3 }, "text": "L'adversaire avait envoyé quelqu'un, lui aussi. Vous vous entendez très bien, jusqu'à la fin." },
-        "failure": { "effects": { "health": -39, "gold": 5 }, "text": "Tu reçois un acompte, puis une lame entre deux côtes. Dans cet ordre, heureusement." } },
-      { "text": "Prendre l'acompte et disparaître", "check": { "stat": "cunning", "difficulty": 42 },
-        "success": { "effects": { "gold": 10, "reputation": -4 }, "text": "Tu quittes la ville par le nord. L'honneur du jeune homme la quitte par le sud." },
-        "failure": { "effects": { "health": -17, "reputation": -8 }, "text": "Son valet courait plus vite que son courage. Il te rattrape au pont, avec une rame." } },
-      { "text": "Soigner le rhume", "outcome": { "effects": { "will": 4, "reputation": 4 }, "text": "Une tisane, deux jours de lit. Il guérit, se bat et meurt en pleine santé. La famille te remercie pour tes soins." } }
+      {
+        "text": "Te battre à sa place",
+        "check": { "stat": "strength", "difficulty": 48 },
+        "success": {
+          "effects": { "gold": 15, "reputation": 6, "strength": 3 },
+          "text": "Ton adversaire est un domestique, payé comme toi pour remplacer son maître. Tu gagnes en lui cassant le bras. Le soir, vous buvez ensemble."
+        },
+        "failure": {
+          "effects": { "health": -39, "gold": 5 },
+          "text": "Au deuxième échange, la lame passe sous l'armure et te perce le ventre. Le noble ne te paie que le tiers de la somme, parce que tu as perdu.",
+          "death": {
+            "text": "Au deuxième échange, la lame passe sous l'armure et te perce le ventre. Tu meurs à l'aube, sous le nom d'un autre.",
+            "epitaph": "{Mort|Morte} en duel, dans l'armure d'un autre."
+          }
+        }
+      },
+      {
+        "text": "Prendre une avance et disparaître",
+        "check": { "stat": "cunning", "difficulty": 42 },
+        "success": {
+          "effects": { "gold": 10, "reputation": -4 },
+          "text": "Il te donne 10 pièces d'avance et tu quittes la ville dans la nuit. Au matin, le noble doit se battre lui-même. On l'enterre le lendemain."
+        },
+        "failure": {
+          "effects": { "health": -17, "reputation": -8 },
+          "text": "Son valet te rattrape au pont et te bat à coups de rame. Il reprend l'avance, et tout le monde apprend l'histoire.",
+          "death": {
+            "text": "Son valet te rattrape au pont. Il te bat à coups de rame et jette ton corps dans la rivière.",
+            "epitaph": "{Battu|Battue} à mort pour 10 pièces d'avance."
+          }
+        }
+      },
+      {
+        "text": "Lui apprendre à tenir son épée",
+        "outcome": {
+          "effects": { "will": 4, "reputation": 4 },
+          "text": "Vous vous entraînez toute la nuit. Il perd quand même, mais il meurt debout. Sa famille vient te remercier."
+        }
+      }
     ]
   },
   {
     "id": "new_bell",
     "title": "La nouvelle cloche",
-    "text": "Le village a acheté une cloche pour couvrir le bruit que fait la lune. Il faut la monter. La corde est celle de l'ancienne cloche, et du dernier sonneur.",
-    "epitaph": "{Écrasé|Écrasée} par une cloche. Elle a sonné juste.",
+    "text": "La lune grince toutes les nuits, et le village n'en dort plus. On a acheté une cloche pour couvrir le bruit. Il faut la hisser en haut du clocher, mais la corde a l'air très usée.",
     "choices": [
-      { "text": "Tirer avec les autres", "check": { "stat": "strength", "difficulty": 44 },
-        "success": { "effects": { "reputation": 9, "strength": 3 }, "text": "Elle monte. Elle sonne. Pendant une minute entière, personne n'entend la lune. Certains pleurent." },
-        "failure": { "effects": { "health": -28 }, "text": "La cloche redescend plus vite qu'elle n'était montée. Elle sonne très juste, tout le monde le reconnaît." } },
-      { "text": "Exiger une corde neuve", "outcome": { "effects": { "cunning": 4, "reputation": -4 }, "text": "La cloche monte sans incident. Personne ne saura que tu as sauvé douze personnes. On te reproche encore le prix de la corde." } },
-      { "text": "Rester dehors pour écouter la lune", "outcome": { "effects": { "will": 9, "sanity": -9, "corruption": 4 }, "text": "Elle grince comme une dent. Entre deux grincements, elle respire. Tu comprends pourquoi ils voulaient une cloche." } }
+      {
+        "text": "Tirer avec les autres",
+        "check": { "stat": "strength", "difficulty": 44 },
+        "success": {
+          "effects": { "reputation": 9, "strength": 3 },
+          "text": "Vous tirez pendant quatre heures, et la cloche arrive en haut. Ce soir-là, le village dort enfin. On te paie à boire pendant un mois."
+        },
+        "failure": {
+          "effects": { "health": -28 },
+          "text": "La corde casse. La cloche tue deux hommes en tombant et t'écrase la jambe.",
+          "death": {
+            "text": "La corde casse, et la cloche te tombe dessus.",
+            "epitaph": "{Écrasé|Écrasée} par la cloche du village."
+          }
+        }
+      },
+      {
+        "text": "Exiger une corde neuve",
+        "outcome": {
+          "effects": { "cunning": 4, "reputation": -4 },
+          "text": "Tu refuses qu'on commence avec cette corde. La cloche monte sans accident, mais les villageois te reprochent la dépense."
+        }
+      },
+      {
+        "text": "Passer la nuit dehors à écouter la lune",
+        "outcome": {
+          "effects": { "will": 9, "sanity": -9, "corruption": 4 },
+          "text": "Tu restes toute la nuit sous la poussière. Vers la fin, le grincement ressemble à des mots, et tu crois reconnaître ton nom. Tu ne t'enfuis pas."
+        }
+      }
     ]
   },
   {
@@ -61,46 +172,141 @@
     "title": "L'hiver blanc",
     "repeat": 14,
     "weight": 12,
-    "text": "Il tombe trois pieds de poussière en une semaine. Les Nains vendent des places à l'abri. Le tarif est affiché à l'entrée, et il monte pendant que tu le lis.",
-    "epitaph": "{Pris|Prise} par l'hiver blanc, porte fermée.",
+    "text": "En une semaine, la poussière est montée jusqu'aux fenêtres. Ceux qui la respirent trop longtemps tombent malades. Les Nains louent des places dans leurs galeries, et le prix augmente toutes les heures.",
     "choices": [
-      { "text": "Payer ta place", "needsGold": 14, "outcome": { "effects": { "gold": -14, "health": 4, "sanity": -3 }, "text": "Quatre mois dans le noir avec soixante personnes et un accordéon. Tu ressors en pleine santé, et tu ne supporteras plus jamais l'accordéon." } },
-      { "text": "Calfeutrer la maison", "check": { "stat": "cunning", "difficulty": 44 },
-        "success": { "effects": { "corruption": 3, "cunning": 4 }, "text": "De la cire, de la laine et tous tes habits dans les fentes. Tu passes l'hiver au sec, sans pantalon." },
-        "failure": { "effects": { "corruption": 14, "health": -8 }, "text": "Tu oublies la cheminée. Elle ne t'oublie pas." } },
-      { "text": "Sortir aider les voisins", "outcome": { "effects": { "corruption": 12, "reputation": 14, "health": -5 }, "text": "Tu déterres onze personnes. Dix étaient tombées cet hiver. On ne sait pas trop quoi faire de la onzième, qui remercie dans une langue ancienne." } },
-      { "text": "Entrer par la porte du personnel", "requires": { "race": ["dwarf"] }, "outcome": { "effects": { "gold": 5, "reputation": -4, "strength": 2 }, "text": "On te confie la caisse, puis l'accordéon. Tu n'es pas {fier|fière} de ta conduite avec l'accordéon." } }
+      {
+        "text": "Payer ta place",
+        "needsGold": 14,
+        "outcome": {
+          "effects": { "gold": -14, "health": 4, "sanity": -3 },
+          "text": "Tu passes quatre mois sous terre avec soixante inconnus et un joueur de cornemuse. Tu ressors en bonne santé, mais tu ne supportes plus la cornemuse."
+        }
+      },
+      {
+        "text": "Boucher les fentes de ta maison",
+        "check": { "stat": "cunning", "difficulty": 44 },
+        "success": {
+          "effects": { "corruption": 3, "cunning": 4 },
+          "text": "Tu bouches chaque trou avec de la cire et de vieux habits, même la cheminée. Tu manges des navets froids jusqu'au printemps, mais presque rien n'est entré."
+        },
+        "failure": {
+          "effects": { "corruption": 14, "health": -8 },
+          "text": "Tu oublies le conduit de la cheminée. Une nuit, tu te réveilles sous une couche blanche, sans pouvoir respirer.",
+          "death": {
+            "text": "Tu oublies le conduit de la cheminée. La poussière remplit la maison pendant ton sommeil, et tu étouffes.",
+            "epitaph": "{Étouffé|Étouffée} par la poussière pendant l'hiver blanc."
+          }
+        }
+      },
+      {
+        "text": "Sortir aider les voisins",
+        "outcome": {
+          "effects": { "corruption": 12, "reputation": 14, "health": -5 },
+          "text": "Tu dégages les portes à la pelle, maison après maison, et tu sauves dix personnes. Tu craches blanc pendant des semaines. Le village s'en souviendra.",
+          "death": {
+            "text": "Tu dégages les portes à la pelle, maison après maison, jusqu'à ce que tu t'écroules. Les gens que tu as sauvés portent ton cercueil.",
+            "epitaph": "{Mort|Morte} en sauvant ses voisins pendant l'hiver blanc."
+          }
+        }
+      },
+      {
+        "text": "Entrer avec les employés",
+        "requires": { "race": ["dwarf"] },
+        "outcome": {
+          "effects": { "gold": 5, "reputation": -4, "strength": 2 },
+          "text": "Un cousin te fait passer par l'entrée de service. Tu travailles à la pompe tout l'hiver, et on te paie. Les gens restés dehors t'ont {vu|vue} entrer."
+        }
+      }
     ]
   },
   {
     "id": "legally_dead",
     "title": "Une erreur au registre",
     "requires": { "age": [18, 70] },
-    "text": "Au guichet, on t'apprend que tu es {mort|morte} depuis l'an dernier. L'Orque te montre le registre. C'est bien ton nom, et la date est plutôt jolie.",
+    "text": "Au bureau des impôts, l'employé t'annonce que tu es {mort|morte} depuis l'an dernier. C'est écrit dans le registre, avec ton nom et la date. Il refuse de continuer la conversation, parce qu'il ne reçoit pas les morts.",
     "choices": [
-      { "text": "Protester", "check": { "stat": "will", "difficulty": 44 },
-        "success": { "effects": { "will": 5, "reputation": 3 }, "text": "Après six guichets, tu obtiens un certificat de vie provisoire. Il est valable un an, sous réserve." },
-        "failure": { "effects": { "sanity": -11, "gold": -3 }, "text": "Au quatrième guichet, tu commences à trouver leurs arguments solides." } },
-      { "text": "Accepter la situation", "outcome": { "effects": { "gold": 16, "reputation": -8 }, "setFlags": ["legally_dead"], "schedule": { "event": "own_funeral", "years": [2, 5] }, "text": "Les morts ne paient pas d'impôts, et on te rembourse ceux de l'année. Tu signes où on te dit. La plume est froide." } },
-      { "text": "Glisser quelques pièces", "needsGold": 7, "outcome": { "effects": { "gold": -7, "sanity": -2, "cunning": 2 }, "text": "Il gratte ton nom et décale tout d'une ligne. Quelque part, quelqu'un vient d'avoir une très mauvaise journée." } }
+      {
+        "text": "Protester",
+        "check": { "stat": "will", "difficulty": 44 },
+        "success": {
+          "effects": { "will": 5, "reputation": 3 },
+          "text": "Tu reviens tous les jours pendant un mois. Le chef du bureau finit par te déclarer {vivant|vivante}, à titre provisoire. Le village a suivi l'affaire et te félicite."
+        },
+        "failure": {
+          "effects": { "sanity": -11, "gold": -3 },
+          "text": "On t'envoie de bureau en bureau, et chaque tampon est payant. Tu n'obtiens rien. Le soir, tu te pinces pour vérifier que tu es en vie."
+        }
+      },
+      {
+        "text": "Rester {mort|morte}",
+        "outcome": {
+          "effects": { "gold": 16, "reputation": -8 },
+          "setFlags": ["legally_dead"],
+          "schedule": { "event": "own_funeral", "years": [2, 5] },
+          "text": "Les morts ne paient pas d'impôts, et on te rembourse même ceux de l'année. En revanche, les voisins n'osent plus te toucher."
+        }
+      },
+      {
+        "text": "Payer l'employé pour qu'il corrige",
+        "needsGold": 7,
+        "outcome": {
+          "effects": { "gold": -7, "sanity": -2, "cunning": 2 },
+          "text": "Il gratte ton nom et met celui d'un voisin à la place. Tu décides de ne pas prévenir le voisin."
+        }
+      }
     ]
   },
   {
     "id": "angry_mob",
-    "title": "Le comité de quartier",
+    "title": "Les voisins en colère",
     "repeat": 9,
     "weight": 40,
     "requires": { "age": [16, 120], "stats": { "reputation": { "max": -30 } } },
-    "text": "Une trentaine de voisins attendent devant ta porte avec des torches. Ils ont voté. Le résultat te concerne.",
-    "epitaph": "{Élu|Élue} à l'unanimité, puis {pendu|pendue}.",
+    "text": "Une trentaine de voisins attendent devant ta porte avec des torches. Depuis des mois, ils t'accusent de tout ce qui va mal au village. Ce soir, ils ont voté ta mort à main levée.",
     "choices": [
-      { "text": "Déménager par la fenêtre", "outcome": { "effects": { "gold": -10, "sanity": -5, "reputation": 14 }, "text": "Tu changes de village, de nom et de coiffure. Seule la coiffure te manque." } },
-      { "text": "Tenir la porte", "check": { "stat": "strength", "difficulty": 52 },
-        "success": { "effects": { "strength": 5, "health": -5, "reputation": 5 }, "text": "Au petit matin, ils se lassent. On te respecte un peu, de loin, avec des fourches." },
-        "failure": { "effects": { "health": -42 }, "text": "La porte tient bon. C'est le mur qui lâche." } },
-      { "text": "Exiger un vote à bulletin secret", "check": { "stat": "cunning", "difficulty": 48 },
-        "success": { "effects": { "reputation": 18, "cunning": 2 }, "text": "Personne ne sait écrire. La séance est levée. On te nomme secrétaire du comité." },
-        "failure": { "effects": { "health": -28, "reputation": 4 }, "text": "Le second tour est plus serré que le premier. La corde aussi." } }
+      {
+        "text": "T'enfuir par la fenêtre",
+        "outcome": {
+          "effects": { "gold": -10, "sanity": -5, "reputation": 14 },
+          "text": "Tu pars avec ce que tu as sur le dos, et ils brûlent ta maison. Tu t'installes dans un autre village, où l'on ne sait presque rien de toi."
+        }
+      },
+      {
+        "text": "Tenir la porte",
+        "check": { "stat": "strength", "difficulty": 52 },
+        "success": {
+          "effects": { "strength": 5, "health": -5, "reputation": 5 },
+          "text": "Tu tiens la porte toute la nuit, une hache à la main. Deux d'entre eux repartent blessés. À l'aube, les autres vont travailler et te laissent tranquille.",
+          "death": {
+            "text": "Tu tiens la porte toute la nuit, une hache à la main. À l'aube, ils rentrent chez eux. Tu t'assois contre la porte et tu meurs de tes blessures.",
+            "epitaph": "{Mort|Morte} en défendant sa porte."
+          }
+        },
+        "failure": {
+          "effects": { "health": -42 },
+          "text": "Ils défoncent la porte à la hache, te traînent dehors et te frappent jusqu'à ce que le prêtre les arrête. Tu as trois côtes cassées.",
+          "death": {
+            "text": "Ils défoncent la porte à la hache, te traînent dehors et te frappent à mort. Le prêtre arrive trop tard.",
+            "epitaph": "{Tué|Tuée} par ses voisins."
+          }
+        }
+      },
+      {
+        "text": "Demander qu'on recompte les voix",
+        "check": { "stat": "cunning", "difficulty": 48 },
+        "success": {
+          "effects": { "reputation": 18, "cunning": 2 },
+          "text": "Les voisins ne sont pas d'accord sur le nombre de mains levées. Ils se disputent, puis ressortent de vieilles histoires de clôtures. Au matin, ils ont oublié pourquoi ils étaient venus."
+        },
+        "failure": {
+          "effects": { "health": -28, "reputation": 4 },
+          "text": "Ils recomptent, et tu perds encore. Ils te pendent à un arbre, mais la branche casse. Certains y voient un signe, et on te laisse par terre, à moitié {mort|morte}.",
+          "death": {
+            "text": "Ils recomptent, et tu perds encore. Ils te pendent à l'arbre de la place avant l'aube.",
+            "epitaph": "{Pendu|Pendue} par ses voisins, après un vote."
+          }
+        }
+      }
     ]
   },
   {
@@ -108,17 +314,51 @@
     "title": "À la table du seigneur",
     "weight": 24,
     "requires": { "age": [16, 120], "stats": { "reputation": { "min": 15 } } },
-    "text": "Le seigneur de Valcendre t'invite à dîner. Il n'a plus de nez depuis l'hiver dernier. Personne ne t'a {prévenu|prévenue}, et toute la table guette ta réaction.",
-    "epitaph": "{Mort|Morte} à table, pour une question de nez.",
+    "text": "Ta bonne réputation te vaut une invitation à dîner chez le seigneur de Valcendre. En t'asseyant, tu découvres qu'il n'a plus de nez : la Pâleur le lui a pris l'hiver dernier. Toute la table attend ta réaction.",
     "choices": [
-      { "text": "Complimenter le repas", "check": { "stat": "cunning", "difficulty": 44 },
-        "success": { "effects": { "gold": 18, "reputation": 5 }, "text": "Tu loues la sauce, le vin et la conversation. Il t'offre une bourse. Il a l'air de respirer mieux." },
-        "failure": { "effects": { "reputation": -12 }, "text": "« Et quel parfum ! » dis-tu. Une fourchette tombe. Il était trop tard dès « quel »." } },
-      { "text": "Lui parler du nez", "check": { "stat": "will", "difficulty": 50 },
-        "success": { "effects": { "reputation": 12, "gold": 10, "will": 3 }, "text": "Il te raconte tout, soulagé. Tu es la première personne à demander. Il sait même où il est, mais il n'ose pas aller le chercher." },
-        "failure": { "effects": { "health": -21, "reputation": -4 }, "text": "Il apprécie ta franchise. Son bourreau, qui a peu d'occasions de sortir, l'apprécie aussi." } },
-      { "text": "Voler l'argenterie", "outcome": { "effects": { "gold": 16, "reputation": -10, "cunning": 2 }, "text": "Douze cuillères, un chandelier et une petite boîte en velours. Tu n'aurais pas dû ouvrir la petite boîte. C'était le nez." } },
-      { "text": "L'appeler « père »", "requires": { "origin": ["bastard"] }, "outcome": { "effects": { "gold": 24, "reputation": -6, "sanity": -4 }, "text": "Un long silence. Il fait porter une bourse, un hochet et une nouvelle lettre qui nie tout. Tu commences à avoir une collection." } }
+      {
+        "text": "Complimenter le repas",
+        "check": { "stat": "cunning", "difficulty": 44 },
+        "success": {
+          "effects": { "gold": 18, "reputation": 5 },
+          "text": "Tu parles de la viande et du vin sans fixer son visage. Le seigneur est soulagé. Il te donne une bourse en te raccompagnant."
+        },
+        "failure": {
+          "effects": { "reputation": -12 },
+          "text": "Tu dis que la viande sent très bon. Toute la table se tait. On te raccompagne avant le dessert, et l'histoire fait le tour du pays."
+        }
+      },
+      {
+        "text": "Lui demander ce qui est arrivé à son nez",
+        "check": { "stat": "will", "difficulty": 50 },
+        "success": {
+          "effects": { "reputation": 12, "gold": 10, "will": 3 },
+          "text": "Il te raconte tout. C'est la première fois qu'on ose lui poser la question. Il te donne 10 pièces et te présente à ses invités comme {un ami|une amie}."
+        },
+        "failure": {
+          "effects": { "health": -21, "reputation": -4 },
+          "text": "Il devient blanc de colère. Ses gardes te fouettent dans la cour pendant que les autres mangent le dessert.",
+          "death": {
+            "text": "Il devient blanc de colère. Ses gardes te fouettent dans la cour, et tu meurs sous les coups.",
+            "epitaph": "{Fouetté|Fouettée} à mort au château de Valcendre."
+          }
+        }
+      },
+      {
+        "text": "Voler l'argenterie",
+        "outcome": {
+          "effects": { "gold": 16, "reputation": -10, "cunning": 2 },
+          "text": "Tu repars avec douze cuillères dans les manches. Les domestiques les comptent le soir même, et on devine vite qui les a prises."
+        }
+      },
+      {
+        "text": "L'appeler « père »",
+        "requires": { "origin": ["bastard"] },
+        "outcome": {
+          "effects": { "gold": 24, "reputation": -6, "sanity": -4 },
+          "text": "Il fait semblant de ne pas entendre. Après le dessert, un valet t'apporte une bourse et une lettre où le seigneur jure qu'il n'a jamais vu ta mère."
+        }
+      }
     ]
   },
   {
@@ -126,95 +366,296 @@
     "title": "La fièvre grise",
     "repeat": 12,
     "weight": 12,
-    "text": "Tu as de la fièvre depuis neuf jours. Le médecin conseille la saignée. Il la conseille aussi pour les chevaux, les dettes et le chagrin.",
-    "epitaph": "{Emporté|Emportée} par la fièvre grise, malgré les médecins ou à cause d'eux.",
+    "text": "Tu as de la fièvre depuis neuf jours, et ta peau devient grise. Le médecin veut te saigner. Il saigne tous ses malades, et la moitié environ guérit.",
     "choices": [
-      { "text": "Accepter la saignée", "needsGold": 4, "check": { "stat": "strength", "difficulty": 40 },
-        "success": { "effects": { "gold": -4, "health": 6 }, "text": "Il remplit trois bols et te félicite pour la couleur. Tu guéris, sans doute pour qu'il s'en aille." },
-        "failure": { "effects": { "gold": -4, "health": -22 }, "text": "Il remplit trois bols, puis cherche un quatrième bol. Quand tu te réveilles, il est en train d'emprunter une bassine." } },
-      { "text": "Attendre que ça passe", "check": { "stat": "will", "difficulty": 42 },
-        "success": { "effects": { "will": 6, "health": -4 }, "text": "Au douzième jour, la fièvre se lasse. Tu l'entends presque prendre son manteau." },
-        "failure": { "effects": { "health": -25 }, "text": "Tu attends. Elle aussi. Elle a plus de patience que toi." } },
-      { "text": "Avaler une cuillère de poussière", "outcome": { "effects": { "corruption": 12, "health": 10 }, "text": "La fièvre tombe aussitôt. Elle a trouvé plus froid qu'elle." } }
+      {
+        "text": "Accepter la saignée",
+        "needsGold": 4,
+        "check": { "stat": "strength", "difficulty": 40 },
+        "success": {
+          "effects": { "gold": -4, "health": 6 },
+          "text": "Il te prend trois bols de sang et quelques pièces. La fièvre tombe le lendemain, et tu te sens mieux qu'avant."
+        },
+        "failure": {
+          "effects": { "gold": -4, "health": -22 },
+          "text": "Il te prend cinq bols de sang et te les fait payer. Tu restes au lit deux mois, trop faible pour tenir une cuillère.",
+          "death": {
+            "text": "Il te prend cinq bols de sang. Tu meurs avant qu'il ait rangé ses outils.",
+            "epitaph": "{Mort|Morte} de la fièvre grise et de son médecin."
+          }
+        }
+      },
+      {
+        "text": "Attendre que ça passe",
+        "check": { "stat": "will", "difficulty": 42 },
+        "success": {
+          "effects": { "will": 6, "health": -4 },
+          "text": "Tu restes {couché|couchée} douze jours, presque sans manger, et la fièvre finit par tomber. Tu en sors très maigre, et beaucoup plus {têtu|têtue}.",
+          "death": {
+            "text": "Tu restes {couché|couchée} douze jours, presque sans manger. La fièvre finit par tomber, mais ton cœur s'arrête le lendemain.",
+            "epitaph": "{Emporté|Emportée} par la fièvre grise."
+          }
+        },
+        "failure": {
+          "effects": { "health": -25 },
+          "text": "La fièvre dure encore deux semaines. Tu perds tes cheveux et un tiers de ton poids. Au printemps, tu remarches avec un bâton.",
+          "death": {
+            "text": "La fièvre dure encore deux semaines. Tu ne reconnais plus les gens qui te veillent. Tu meurs un matin, sans te réveiller.",
+            "epitaph": "{Emporté|Emportée} par la fièvre grise."
+          }
+        }
+      },
+      {
+        "text": "Avaler de la poussière de lune",
+        "outcome": {
+          "effects": { "corruption": 12, "health": 10 },
+          "text": "C'est un vieux remède interdit. La fièvre tombe en une heure, et tu te sens en pleine forme. Le lendemain, tes ongles sont devenus blancs."
+        }
+      }
     ]
   },
   {
     "id": "elf_dice",
     "title": "Les dés de l'Elfe",
     "repeat": 12,
-    "text": "Au fond de la taverne, un Elfe joue aux dés. Il joue depuis deux cent douze ans et il perd depuis le premier jour. Il attend que ça tourne.",
-    "epitaph": "{Mort|Morte} pour une paire de dés un peu lourds.",
+    "text": "À la taverne, un vieil Elfe joue aux dés. Le patron te raconte qu'il vient tous les soirs depuis deux cents ans, et qu'il n'a jamais gagné une partie. Il cherche un adversaire.",
     "choices": [
-      { "text": "Miser 8 pièces contre lui", "needsGold": 8, "check": { "stat": "cunning", "difficulty": 38 },
-        "success": { "effects": { "gold": 12 }, "text": "Il perd, avec l'aisance de l'habitude. « Demain », dit-il. Il dit ça chaque soir." },
-        "failure": { "effects": { "gold": -8, "sanity": -3 }, "text": "Il gagne. Pour la première fois en deux cent douze ans, il gagne. Il te serre dans ses bras. Il pleure. Tu as tout perdu." } },
-      { "text": "Lui demander comment c'était, avant", "outcome": { "effects": { "will": 6, "sanity": -4 }, "text": "Il te parle de la lune entière. Elle était ronde, dit-il, et elle ne faisait aucun bruit. Tu n'en crois pas un mot. Tu en rêves un mois." } },
-      { "text": "Vendre des dés pipés aux deux joueurs", "check": { "stat": "cunning", "difficulty": 52 },
-        "success": { "effects": { "gold": 18, "reputation": -3 }, "text": "Avec deux paires pipées, la partie redevient honnête. Personne ne comprend. Tu ne comprends pas non plus, mais tu es déjà loin." },
-        "failure": { "effects": { "health": -20, "reputation": -6 }, "text": "Les dés roulent, s'arrêtent et te désignent tous les deux." } },
-      { "text": "Reconnaître un cousin", "requires": { "race": ["elf"] }, "outcome": { "effects": { "sanity": 10, "gold": 5 }, "text": "Vous parlez toute la nuit de gens morts et de fenêtres fermées. Au matin, il te confie sa mise. Il dit que tu as l'air plus {pressé|pressée} que lui." } }
+      {
+        "text": "Miser 8 pièces contre lui",
+        "needsGold": 8,
+        "check": { "stat": "cunning", "difficulty": 38 },
+        "success": {
+          "effects": { "gold": 12 },
+          "text": "Il perd, comme d'habitude. Il te paie plus que la mise et te donne rendez-vous le lendemain."
+        },
+        "failure": {
+          "effects": { "gold": -8, "sanity": -3 },
+          "text": "Il gagne pour la première fois en deux cents ans. Toute la taverne l'applaudit et le porte en triomphe. Tu rentres chez toi sans ton argent."
+        }
+      },
+      {
+        "text": "Lui demander à quoi ressemblait la lune",
+        "outcome": {
+          "effects": { "will": 6, "sanity": -4 },
+          "text": "Il l'a connue entière. Il te la décrit longtemps, puis il se met à pleurer. Tu rentres triste, mais tu comprends mieux comment on tient deux cents ans."
+        }
+      },
+      {
+        "text": "Vendre des dés truqués aux joueurs",
+        "check": { "stat": "cunning", "difficulty": 52 },
+        "success": {
+          "effects": { "gold": 18, "reputation": -3 },
+          "text": "Tu vends des dés truqués à l'Elfe, puis les mêmes à son adversaire. Ils mettent toute la nuit à s'en rendre compte. Tu quittes la ville avant l'aube."
+        },
+        "failure": {
+          "effects": { "health": -20, "reputation": -6 },
+          "text": "Un joueur casse un dé et trouve le plomb à l'intérieur. Ils te cassent deux doigts et te jettent dehors.",
+          "death": {
+            "text": "Un joueur casse un dé et trouve le plomb à l'intérieur. Ils t'emmènent derrière la taverne et te battent à mort.",
+            "epitaph": "{Tué|Tuée} derrière une taverne, pour des dés truqués."
+          }
+        }
+      },
+      {
+        "text": "Lui parler dans votre langue",
+        "requires": { "race": ["elf"] },
+        "outcome": {
+          "effects": { "sanity": 10, "gold": 5 },
+          "text": "Il n'avait pas parlé elfique depuis quarante ans. Vous discutez jusqu'au matin. Il refuse de prendre ton argent et te donne le sien."
+        }
+      }
     ]
   },
   {
     "id": "widows_ring",
     "title": "La bague de la veuve",
     "requires": { "age": [15, 65] },
-    "text": "Une veuve te paie pour récupérer la bague de son mari. Elle est à son doigt. Le doigt est au cimetière, du moins il y était dimanche.",
-    "epitaph": "{Retrouvé|Retrouvée} au cimetière, la main prise.",
+    "text": "Une veuve te paie pour récupérer une bague. Elle est au doigt de son mari, enterré la semaine dernière. Elle préfère te prévenir : la nuit, on l'entend gratter.",
     "choices": [
-      { "text": "Creuser", "check": { "stat": "will", "difficulty": 44 },
-        "success": { "effects": { "gold": 14, "sanity": -5, "will": 3 }, "text": "Tu tires. Il tire. Tu lui expliques la situation de sa femme. Il lâche." },
-        "failure": { "effects": { "health": -18, "corruption": 7 }, "text": "Il ne veut pas la rendre. Il te serre même la main, longuement." } },
-      { "text": "Faire fabriquer une fausse bague", "check": { "stat": "cunning", "difficulty": 46 },
-        "success": { "effects": { "gold": 12, "cunning": 3 }, "text": "Elle pleure en la reconnaissant. Tu sors avant le mari, qui arrive avec la vraie." },
-        "failure": { "effects": { "reputation": -10 }, "text": "« Il s'appelait Robert », dit-elle en lisant la gravure. Tu avais fait écrire « Mon chéri », par prudence. Au pluriel." } },
-      { "text": "Refuser", "outcome": { "effects": { "reputation": 3, "sanity": 2 }, "text": "Elle y va elle-même. Au matin, elle porte la bague. Son mari l'accompagne, un peu en retrait." } },
-      { "text": "Appliquer le tarif de la maison", "requires": { "origin": ["gravedigger"] }, "outcome": { "effects": { "gold": 12, "will": 2 }, "text": "Chez toi, on frappe trois coups sur la pierre et on demande poliment. La bague est posée sur le rebord. Le client est roi, même après." } }
+      {
+        "text": "Ouvrir la tombe",
+        "check": { "stat": "will", "difficulty": 44 },
+        "success": {
+          "effects": { "gold": 14, "sanity": -5, "will": 3 },
+          "text": "Tu ouvres le cercueil. Le mort te regarde et serre le poing. Tu lui parles doucement de sa femme, et il finit par ouvrir la main."
+        },
+        "failure": {
+          "effects": { "health": -18, "corruption": 7 },
+          "text": "Le mort t'attrape le poignet et t'entraîne dans la fosse. Tu t'en sors au matin, le bras en sang et la bouche pleine de poussière.",
+          "death": {
+            "text": "Le mort t'attrape le poignet et t'entraîne dans la fosse. La terre s'effondre sur vous deux.",
+            "epitaph": "{Enterré|Enterrée} dans la tombe d'un autre."
+          }
+        }
+      },
+      {
+        "text": "Faire fabriquer une fausse bague",
+        "check": { "stat": "cunning", "difficulty": 46 },
+        "success": {
+          "effects": { "gold": 12, "cunning": 3 },
+          "text": "Le forgeron t'en fait une pour presque rien. La veuve ne voit pas la différence et te paie."
+        },
+        "failure": {
+          "effects": { "reputation": -10 },
+          "text": "La veuve voit tout de suite que la gravure est fausse. Elle le raconte à tout le marché."
+        }
+      },
+      {
+        "text": "Refuser",
+        "outcome": {
+          "effects": { "reputation": 3, "sanity": 2 },
+          "text": "Tu lui conseilles de laisser son mari en paix. Elle réfléchit et te donne raison. Depuis, elle dit du bien de toi."
+        }
+      },
+      {
+        "text": "Faire comme ton père te l'a appris",
+        "requires": { "origin": ["gravedigger"] },
+        "outcome": {
+          "effects": { "gold": 12, "will": 2 },
+          "text": "Tu frappes trois fois sur la pierre et tu demandes la bague poliment. Au matin, elle est posée sur la tombe."
+        }
+      }
     ]
   },
   {
     "id": "moon_shard",
-    "title": "Un éclat dans le champ",
+    "title": "Un morceau de lune",
     "weight": 12,
-    "text": "Un morceau de lune tombe dans un champ, gros comme un veau. Il est tiède. En posant la main dessus, tu sens quelque chose battre, lentement.",
-    "epitaph": "{Écrasé|Écrasée} par un morceau de lune qui ne voulait pas être enterré.",
+    "text": "Un morceau de lune gros comme un veau est tombé dans un champ, près de chez toi. Il est tiède. Quand tu poses la main dessus, tu sens battre quelque chose, comme un cœur.",
     "choices": [
-      { "text": "Le rapporter chez toi", "outcome": { "effects": { "corruption": 10, "will": 8 }, "schedule": { "event": "shard_opens", "years": [4, 8] }, "text": "Tu l'installes près du feu, avec une couverture. Tu ne sais pas pourquoi la couverture. Le battement ralentit, comme quelqu'un qui s'endort." } },
-      { "text": "Le vendre au temple", "outcome": { "effects": { "gold": 20, "sanity": -3 }, "text": "Le temple paie comptant et ne pose aucune question. C'est la première chose qui t'inquiète." } },
-      { "text": "L'enterrer très profond", "check": { "stat": "strength", "difficulty": 46 },
-        "success": { "effects": { "strength": 4, "sanity": 7 }, "text": "Tu creuses trois jours. Au fond, tu trouves un autre éclat, enterré par quelqu'un d'autre. Tu les laisses faire connaissance." },
-        "failure": { "effects": { "health": -21, "corruption": 4 }, "text": "Il glisse et te roule sur la jambe. Tu jurerais qu'il l'a fait exprès." } },
-      { "text": "Le découper et le passer en fraude", "requires": { "origin": ["smuggler"] }, "outcome": { "effects": { "gold": 26, "corruption": 6, "reputation": -4 }, "text": "Quarante parts, emballées comme du fromage. Au contrôle, l'une d'elles bat plus fort que ton cœur. Le garde aime le fromage. Tant pis pour lui." } }
+      {
+        "text": "Le rapporter chez toi",
+        "outcome": {
+          "effects": { "corruption": 10, "will": 8 },
+          "schedule": { "event": "shard_opens", "years": [4, 8] },
+          "text": "Tu le tires jusqu'à ta maison et tu l'installes près du feu. Il bat toute la nuit, et tu finis par t'y habituer. Sa poussière se dépose partout."
+        }
+      },
+      {
+        "text": "Le vendre au temple",
+        "outcome": {
+          "effects": { "gold": 20, "sanity": -3 },
+          "text": "Les prêtres te donnent 20 pièces et l'emportent sous une bâche. Ils te demandent de garder le secret. Cela t'inquiète un peu."
+        }
+      },
+      {
+        "text": "L'enterrer très profond",
+        "check": { "stat": "strength", "difficulty": 46 },
+        "success": {
+          "effects": { "strength": 4, "sanity": 7 },
+          "text": "Tu creuses pendant trois jours, puis tu le recouvres de terre et de pierres. On ne l'entend plus battre, et tu dors bien."
+        },
+        "failure": {
+          "effects": { "health": -21, "corruption": 4 },
+          "text": "Il bascule dans le trou avant que tu en sois {sorti|sortie} et t'écrase la jambe. Des voisins te trouvent au matin, {couvert|couverte} de poussière.",
+          "death": {
+            "text": "Il bascule dans le trou avant que tu en sois {sorti|sortie}. Des voisins retrouvent ton corps au matin.",
+            "epitaph": "{Écrasé|Écrasée} par un morceau de lune."
+          }
+        }
+      },
+      {
+        "text": "Le revendre en petits morceaux",
+        "requires": { "origin": ["smuggler"] },
+        "outcome": {
+          "effects": { "gold": 26, "corruption": 6, "reputation": -4 },
+          "text": "Tu le casses à la masse et tu caches les morceaux dans des fromages. Tout est vendu en une semaine. Tu as respiré beaucoup de poussière, et les gens se doutent de quelque chose."
+        }
+      }
     ]
   },
   {
     "id": "moon_war",
     "title": "La guerre contre la lune",
     "requires": { "age": [16, 40] },
-    "text": "Le roi lève une armée contre la lune. Le recruteur précise que le plan est encore à l'étude, mais que les bottes sont fournies.",
-    "epitaph": "{Tombé|Tombée} pour le roi, très loin en dessous de l'ennemi.",
+    "text": "Le roi a déclaré la guerre à la lune. Un recruteur passe dans les villages. Il ne sait pas encore comment l'armée montera là-haut, mais la solde est bonne.",
     "choices": [
-      { "text": "T'engager", "check": { "stat": "strength", "difficulty": 46 },
-        "success": { "effects": { "strength": 9, "gold": 12, "sanity": -7 }, "text": "Deux ans de marche vers une colline plus haute que les autres. On tire des flèches. Elles retombent. Tu fais partie de ceux qui l'avaient prévu." },
-        "failure": { "effects": { "health": -34, "gold": 4 }, "text": "Les flèches montent très bien. Personne n'avait réfléchi à la suite." } },
-      { "text": "Te déclarer inapte", "check": { "stat": "cunning", "difficulty": 40 },
-        "success": { "effects": { "cunning": 5 }, "text": "Tu plaides un conflit d'intérêts : la lune t'a vu naître. Le recruteur n'a pas de case pour ça." },
-        "failure": { "effects": { "reputation": -9, "gold": -4 }, "text": "Le médecin militaire te trouve en parfaite santé. Il est aveugle, mais il est capitaine." } },
-      { "text": "Envoyer une armure vide", "needsGold": 5, "outcome": { "effects": { "gold": -5, "reputation": 8 }, "text": "Elle obéit mieux que les autres. Elle est promue deux fois, puis décorée. On te félicite dans la rue pour ta discrétion." } },
-      { "text": "Montrer tes mains de paysan", "requires": { "origin": ["peasant"] }, "outcome": { "effects": { "strength": 3, "gold": 4 }, "text": "« Il faut bien que quelqu'un nourrisse l'armée. » On t'achète tes navets d'avance. L'armée ne revient pas. Tu manges les navets." } }
+      {
+        "text": "T'engager",
+        "check": { "stat": "strength", "difficulty": 46 },
+        "success": {
+          "effects": { "strength": 9, "gold": 12, "sanity": -7 },
+          "text": "Vous marchez jusqu'à la plus haute montagne du royaume et vous tirez des flèches vers le ciel. Le roi annonce la victoire. La moitié des soldats est morte de froid."
+        },
+        "failure": {
+          "effects": { "health": -34, "gold": 4 },
+          "text": "Au premier assaut, des milliers de flèches partent vers le ciel et retombent sur vous. Tu en reçois deux dans le dos.",
+          "death": {
+            "text": "Au premier assaut, des milliers de flèches partent vers le ciel et retombent sur vous. Tu meurs avec la moitié de l'armée.",
+            "epitaph": "{Mort|Morte} à la guerre contre la lune, sous les flèches de son propre camp."
+          }
+        }
+      },
+      {
+        "text": "Te faire passer pour malade",
+        "check": { "stat": "cunning", "difficulty": 40 },
+        "success": {
+          "effects": { "cunning": 5 },
+          "text": "Tu mâches du savon et tu baves devant le recruteur. Il te raye de sa liste."
+        },
+        "failure": {
+          "effects": { "reputation": -9, "gold": -4 },
+          "text": "Le recruteur a déjà vu ce numéro dix fois. Tu paies une amende, et on te traite de lâche."
+        }
+      },
+      {
+        "text": "Envoyer une armure vide",
+        "needsGold": 5,
+        "outcome": {
+          "effects": { "gold": -5, "reputation": 8 },
+          "text": "Tu achètes une vieille armure, tu l'attaches sur un cheval de l'armée et tu l'inscris à ton nom. Elle revient avec une médaille. Au village, on te félicite."
+        }
+      },
+      {
+        "text": "Leur vendre tes navets",
+        "requires": { "origin": ["peasant"] },
+        "outcome": {
+          "effects": { "strength": 3, "gold": 4 },
+          "text": "Tu expliques qu'une armée doit manger. Le recruteur t'achète une partie de ta récolte. Tu charges les sacs toi-même, et il te laisse à ta ferme."
+        }
+      }
     ]
   },
   {
     "id": "bridge_toll",
     "title": "Le péage du pont",
-    "text": "Une chose vit sous le pont. Elle demande un péage : une pièce d'or, un doigt ou une bonne histoire. Le tarif est gravé dans la pierre, avec les jours de fermeture.",
-    "epitaph": "N'a pas trouvé la fin de l'histoire.",
+    "text": "Une créature vit sous le pont et fait payer le passage. Elle accepte trois choses : une pièce d'or, un doigt ou une bonne histoire. Elle attend ta réponse en se curant les dents avec un os.",
     "choices": [
-      { "text": "Une pièce", "needsGold": 1, "outcome": { "effects": { "gold": -1 }, "text": "Elle te rend la monnaie. Tu n'as pas envie de savoir avec quoi elle l'a faite, mais elle est chaude." } },
-      { "text": "Un doigt", "outcome": { "effects": { "health": -8, "will": 9, "strength": -2 }, "text": "Le petit, à gauche. Elle le range avec les autres, dans une boîte doublée de soie. Elle a de très belles pièces. Elle te montre sa préférée." } },
-      { "text": "Une bonne histoire", "check": { "stat": "cunning", "difficulty": 42 },
-        "success": { "effects": { "sanity": 8, "cunning": 5 }, "text": "Tu racontes la fois où on t'a {oublié|oubliée} quelque part. Elle rit si fort que le pont bouge. Elle demande si tu reviendras." },
-        "failure": { "effects": { "health": -25 }, "text": "Elle connaissait la fin. Elle te la montre." } }
+      {
+        "text": "Donner une pièce",
+        "needsGold": 1,
+        "outcome": {
+          "effects": { "gold": -1 },
+          "text": "Elle mord la pièce pour vérifier qu'elle est vraie, puis elle te laisse passer."
+        }
+      },
+      {
+        "text": "Donner un doigt",
+        "outcome": {
+          "effects": { "health": -8, "will": 9, "strength": -2 },
+          "text": "Elle te coupe le petit doigt d'un coup de dents, et tu traverses sans crier. Tu tiens moins bien tes outils, mais il en faut maintenant beaucoup pour te faire peur.",
+          "death": {
+            "text": "Elle te coupe le petit doigt d'un coup de dents. La plaie s'infecte et tu meurs dix jours plus tard.",
+            "epitaph": "{Mort|Morte} pour avoir payé un pont avec son doigt."
+          }
+        }
+      },
+      {
+        "text": "Raconter une histoire",
+        "check": { "stat": "cunning", "difficulty": 42 },
+        "success": {
+          "effects": { "sanity": 8, "cunning": 5 },
+          "text": "Tu lui racontes la pire journée de ta vie, en exagérant un peu. Elle rit tellement que le pont tremble. Elle te demande de repasser."
+        },
+        "failure": {
+          "effects": { "health": -25 },
+          "text": "Elle s'ennuie et te le dit. Tu essaies de courir, mais elle te rattrape et te mord la jambe jusqu'à l'os.",
+          "death": {
+            "text": "Elle s'ennuie et te le dit. Tu essaies de courir, mais elle te rattrape et te mange.",
+            "epitaph": "{Mangé|Mangée} par la créature du pont."
+          }
+        }
+      }
     ]
   },
   {
@@ -222,14 +663,43 @@
     "title": "Une place au cimetière",
     "weight": 20,
     "requires": { "age": [42, 120] },
-    "text": "À ton âge, il est prudent de réserver. Le fossoyeur te fait visiter. Vue sur la vallée, sol sec, voisinage calme la plupart des nuits.",
-    "epitaph": "{Tombé|Tombée} dans sa propre tombe pendant la visite.",
+    "text": "Le fossoyeur passe te voir. À ton âge, dit-il, il vaut mieux choisir sa place tant qu'il en reste. Il t'emmène visiter un emplacement au soleil.",
     "choices": [
-      { "text": "Réserver", "needsGold": 10, "outcome": { "effects": { "gold": -10, "sanity": 15 }, "text": "Tu signes. C'est la première fois que tu possèdes un terrain. Tu y retournes le dimanche, avec un pliant." } },
-      { "text": "Marchander une place d'occasion", "check": { "stat": "cunning", "difficulty": 48 },
-        "success": { "effects": { "gold": 6, "sanity": 6 }, "text": "L'ancien occupant est parti en marchant. Le fossoyeur te paie pour que la place ait l'air prise." },
-        "failure": { "effects": { "health": -9, "gold": -4 }, "text": "Tu te penches pour vérifier la profondeur. Elle est bonne." } },
-      { "text": "Refuser de mourir, par principe", "outcome": { "effects": { "will": 9, "health": -3 }, "text": "Le fossoyeur te souhaite bonne chance. Il note quand même tes mesures, à l'œil, en regardant ailleurs." } }
+      {
+        "text": "Réserver la place",
+        "needsGold": 10,
+        "outcome": {
+          "effects": { "gold": -10, "sanity": 15 },
+          "text": "Savoir où tu seras {enterré|enterrée} te soulage plus que tu ne l'aurais cru. Tu y vas parfois le dimanche, avec du pain et du fromage."
+        }
+      },
+      {
+        "text": "Négocier une place d'occasion",
+        "check": { "stat": "cunning", "difficulty": 48 },
+        "success": {
+          "effects": { "gold": 6, "sanity": 6 },
+          "text": "Le mort qui l'occupait s'est relevé et n'est jamais revenu. Le fossoyeur a honte. Il te paie pour que tu prennes la place sans en parler."
+        },
+        "failure": {
+          "effects": { "health": -9, "gold": -4 },
+          "text": "Tu te penches pour vérifier la profondeur et tu tombes dedans. Tu te foules la cheville, et le fossoyeur te fait payer la location de l'échelle.",
+          "death": {
+            "text": "Tu te penches pour vérifier la profondeur, tu tombes dedans et tu te brises la nuque. Le fossoyeur te laisse la place.",
+            "epitaph": "{Mort|Morte} en visitant sa tombe."
+          }
+        }
+      },
+      {
+        "text": "Refuser",
+        "outcome": {
+          "effects": { "will": 9, "health": -3 },
+          "text": "Tu réponds que tu n'as pas l'intention de mourir. Pour le prouver, tu coupes ton bois sans aide tout l'hiver. Au printemps, tu as mal au dos et tu es {fier|fière} de toi.",
+          "death": {
+            "text": "Tu réponds que tu n'as pas l'intention de mourir. Tu meurs la semaine suivante, en coupant du bois.",
+            "epitaph": "{Mort|Morte} une semaine après avoir refusé de mourir."
+          }
+        }
+      }
     ]
   }
 ]

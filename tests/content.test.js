@@ -49,6 +49,13 @@ test('every text resolves for both genders', () => {
   }
 });
 
+test('texts shown before birth do not depend on gender', () => {
+  const shownRaw = [...content.races, ...content.origins, ...content.qualities, ...content.flaws]
+    .flatMap(({ text, rule = '' }) => [text, rule])
+    .concat(content.balance.pallorStages.flatMap(({ name, summary }) => [name, summary]));
+  for (const text of shownRaw) assert.ok(!text.includes('{'), text);
+});
+
 test('every event is complete', () => {
   const ids = new Set(content.events.map((event) => event.id));
   for (const event of content.events) {
@@ -64,7 +71,8 @@ test('every event is complete', () => {
       for (const outcome of outcomesOf(choice)) {
         assert.ok(outcome?.text, where);
         assertEffects(outcome.effects, where);
-        if ((outcome.effects?.health ?? 0) < 0) assert.ok(event.epitaph, `${where}: can kill, needs an epitaph`);
+        const canKill = (outcome.effects?.health ?? 0) < 0;
+        assert.equal(Boolean(outcome.death?.text && outcome.death?.epitaph), canKill, `${where}: death text`);
         if (outcome.effects?.gold < 0 && !choice.check) {
           // A price must be affordable; a flight or a loss may simply empty the purse.
           assert.ok(choice.needsGold === undefined || choice.needsGold >= -outcome.effects.gold, where);

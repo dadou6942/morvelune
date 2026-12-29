@@ -151,7 +151,7 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
       prelude && notices(prelude.notices),
       h('h2', {}, tell(event.title)),
       h('p', {}, tell(event.text)),
-      seized !== null && h('p', { class: 'sequel' }, "Tu réfléchis encore. Ta main, elle, a déjà choisi."),
+      seized !== null && h('p', { class: 'sequel' }, "Tu n'as plus toute ta tête. Cette fois, tu ne contrôles pas ce que tu fais."),
       h('ul', { class: 'choice-list' }, listChoices(life, content, event).map(choiceButton)),
     ];
   }
@@ -159,7 +159,7 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
   function outcomeStory() {
     const { title, choice, kind, check, lines, changes, notices: found, fatal } = life.result;
     const verdict = { success: ['Réussite', 'is-good'], failure: ['Échec', 'is-bad'] }[kind];
-    const label = fatal ? (fatal.pallor ? 'Laisser faire' : 'Fermer les yeux')
+    const label = fatal ? 'Fermer les yeux'
       : life.age < content.balance.adultAge ? 'Grandir' : 'Année suivante';
     return [
       h('h2', {}, title),

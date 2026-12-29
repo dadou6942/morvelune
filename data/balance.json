@@ -1,7 +1,13 @@
 {
   "startingStats": {
-    "health": 80, "sanity": 70, "corruption": 2, "reputation": 0,
-    "gold": 8, "strength": 28, "cunning": 28, "will": 28
+    "health": 80,
+    "sanity": 70,
+    "corruption": 2,
+    "reputation": 0,
+    "gold": 8,
+    "strength": 28,
+    "cunning": 28,
+    "will": 28
   },
   "childhoodSlots": [[4, 5], [7, 8], [9, 10], [12, 13]],
   "adultAge": 14,
@@ -14,23 +20,23 @@
     {
       "at": 25,
       "name": "Teint de craie",
-      "summary": "Tu vois dans le noir, et on évite de te croiser.",
-      "text": "Tes veines ont blanchi. Tu vois très bien dans le noir, désormais. Dans le noir, on te voit très bien aussi.",
+      "summary": "Tu vois dans le noir, mais les gens t'évitent.",
+      "text": "À force de respirer la poussière, ta peau et tes yeux sont devenus blancs. Tu vois maintenant dans le noir, et les gens changent de chemin quand ils te croisent.",
       "modifiers": { "cunning": 6, "reputation": -8 }
     },
     {
       "at": 50,
-      "name": "Os de lune",
-      "summary": "Tes os ne cassent plus, mais ils chantent la nuit.",
-      "text": "Tu tombes d'un toit et c'est la cour qui se fend. La nuit, tes os émettent une note, toujours la même. Tu la connais. Tu ne sais pas d'où.",
+      "name": "Os de pierre",
+      "summary": "Tes os ne cassent plus, mais tu dors mal et tu fais peur.",
+      "text": "Tu tombes d'un toit et tu te relèves sans une égratignure. Tes os sont devenus durs comme la pierre. La nuit, ils vibrent et t'empêchent de dormir.",
       "modifiers": { "cunning": 6, "strength": 12, "reputation": -15 },
       "yearly": { "sanity": -1 }
     },
     {
       "at": 75,
-      "name": "Presque clair",
-      "summary": "Plus rien ne te fait peur, et presque plus rien ne te retient.",
-      "text": "On distingue la bougie à travers ta main. Tu n'as plus peur de rien. Tu essaies de te souvenir si c'était une qualité.",
+      "name": "Peau de verre",
+      "summary": "Plus rien ne te fait peur, mais tu oublies qui tu es.",
+      "text": "On voit la lumière à travers ta main. Tu n'as plus peur de rien, et tu oublies parfois le nom de tes proches. Si tu respires encore beaucoup de poussière, tu ne seras plus toi.",
       "modifiers": { "cunning": 6, "strength": 12, "will": 20, "reputation": -30 },
       "yearly": { "sanity": -2 }
     }

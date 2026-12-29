@@ -1,48 +1,177 @@
 [
-  { "id": "q01", "text": "Rien à signaler. Le registre du village note : « Rien à signaler, ce qui est signalé. »" },
-  { "id": "q02", "text": "Une corneille te suit de mars à octobre. En novembre, elle suit quelqu'un d'autre. Tu es un peu {vexé|vexée}." },
-  { "id": "q03", "text": "Le puits gèle. En été." },
-  { "id": "q04", "text": "On pend un voleur sur la place. Il s'excuse du dérangement." },
-  { "id": "q05", "text": "La récolte est bonne. Tout le monde attend de comprendre pourquoi." },
-  { "id": "q06", "text": "Un morceau de lune tombe sur la maison du bailli. On fait une quête pour en acheter un second." },
-  { "id": "q07", "text": "Ton voisin meurt. Ton voisin revient. Il ne rend toujours pas l'échelle." },
-  { "id": "q08", "text": "Tu perds une chaussure. Tu en trouves une autre. Elle n'est pas vide." },
-  { "id": "q09", "text": "Le roi meurt et son frère lui succède. Même barbe, mêmes impôts, même odeur de cave." },
-  { "id": "q10", "text": "Des pèlerins demandent la route du nord. Tu indiques le sud. Ils te remercient l'année suivante." },
-  { "id": "q11", "text": "Il pleut de l'eau. Les enfants n'en avaient jamais vu et se cachent." },
-  { "id": "q12", "text": "Une vache prédit l'avenir pendant deux semaines. Elle avait raison pour la soupe." },
-  { "id": "q13", "text": "Le temple change de dieu. Les horaires restent les mêmes." },
-  { "id": "q14", "text": "Tu trouves une clé. Tu passes l'année à essayer des portes. Une seule s'ouvre, et tu la refermes." },
-  { "id": "q15", "text": "Quelqu'un a peint un œil sur ta porte. Il est assez ressemblant." },
-  { "id": "q16", "text": "L'hiver est court. On dépose une plainte." },
-  { "id": "q17", "text": "Un barde écrit une chanson sur toi. Elle est lente et s'arrête au deuxième couplet." },
-  { "id": "q18", "text": "La foire est annulée. Le montreur d'ours a perdu l'ours. L'ours tient la caisse." },
-  { "id": "q19", "text": "Trois personnes portent le même nom que toi dans le registre des décès. Tu fais vérifier l'orthographe." },
-  { "id": "q20", "text": "Tu rêves chaque nuit du même escalier. Tu montes une marche de plus à chaque fois." },
-  { "id": "q21", "text": "La lune grince plus fort que d'habitude. On accuse les charnières, puis les charpentiers." },
-  { "id": "q22", "text": "Un cousin que tu ne connaissais pas vient dîner. Tu ne le connais toujours pas. Il a pris tes draps." },
-  { "id": "q23", "text": "Les rats quittent le village en file indienne, avec des bagages." },
-  { "id": "q24", "text": "On invente un nouveau péché. Tu l'avais déjà commis." },
-  { "id": "q25", "text": "Le boulanger est condamné pour sorcellerie. Le pain était trop bon." },
-  { "id": "q26", "text": "Tu enterres un chat. Il assiste à la cérémonie." },
-  { "id": "q27", "text": "Une statue du roi arrive en trois caisses. On monte les morceaux au hasard. Personne ne se plaint." },
-  { "id": "q28", "text": "On découvre une cave sous ta cave. On découvre quelqu'un dedans. Il demande l'année et referme." },
-  { "id": "q29", "text": "Le fleuve remonte vers la source pendant trois jours. Les pêcheurs parlent de surmenage." },
-  { "id": "q30", "text": "Un prophète annonce la fin du monde pour jeudi. Vendredi, il présente ses excuses et une nouvelle date." },
-  { "id": "q31", "text": "Tu apprends que tu dois de l'argent à un monastère. Le monastère a brûlé. La dette, non." },
-  { "id": "q32", "text": "Les morts sont restés tranquilles toute l'année. Ça rend tout le monde nerveux." },
-  { "id": "q33", "text": "On te propose un mariage. Tu demandes à réfléchir. Elle ou lui aussi, visiblement." },
-  { "id": "q34", "text": "Un arbre donne des dents au lieu de prunes. On en fait quand même de la confiture." },
-  { "id": "q35", "requires": { "stats": { "sanity": { "max": 25 } } }, "text": "Les murs se rapprochent un peu. Vous convenez d'une distance raisonnable." },
-  { "id": "q36", "requires": { "stats": { "sanity": { "max": 25 } } }, "text": "Quelqu'un parle dans la pièce d'à côté. Tu n'as pas de pièce d'à côté. Il fait de bonnes remarques." },
-  { "id": "q37", "requires": { "stats": { "sanity": { "max": 25 } } }, "text": "Tu passes trois mois à compter les poutres. Il y en a neuf. L'une d'elles triche." },
-  { "id": "q38", "requires": { "stats": { "corruption": { "min": 40 } } }, "text": "Tu saignes du nez. Le sang est blanc. Il sèche en poudre et tu le balaies avec le reste." },
-  { "id": "q39", "requires": { "stats": { "corruption": { "min": 40 } } }, "text": "Les chiens ne t'aboient plus dessus. Ils se couchent quand tu passes." },
-  { "id": "q40", "requires": { "stats": { "corruption": { "min": 40 } } }, "text": "La nuit, tu te réveilles debout, face à la lune. Tes pieds sont propres. C'est le plafond qui est sale." },
-  { "id": "q41", "requires": { "stats": { "gold": { "max": 2 } } }, "text": "Tu fais une soupe avec un caillou. Le caillou te suffit. Tu gardes l'eau pour demain." },
-  { "id": "q42", "requires": { "stats": { "gold": { "min": 45 } } }, "text": "Tu as assez d'argent pour que des gens te trouvent drôle. Tu testes. C'est vrai." },
-  { "id": "q43", "requires": { "age": [45, 120] }, "text": "Tes genoux annoncent la poussière deux jours à l'avance. Des paysans viennent les consulter." },
-  { "id": "q44", "requires": { "age": [45, 120] }, "text": "Un jeune te cède sa place au coin du feu. Tu y penses jusqu'à l'automne." },
-  { "id": "q45", "requires": { "age": [14, 20] }, "text": "Tu grandis de deux pouces. Ton lit, non." },
-  { "id": "q46", "requires": { "age": [14, 20] }, "text": "Tu tombes {amoureux|amoureuse} en avril. En mai, tu te relèves." }
+  { "id": "q01", "text": "Il ne se passe rien cette année. Tu travailles, tu manges et tu dors." },
+  {
+    "id": "q02",
+    "text": "Le dégel fait remonter un corps dans ton champ. Il porte de bonnes bottes, à ta taille."
+  },
+  {
+    "id": "q03",
+    "text": "Le puits gèle en plein mois d'août. Le village boit de la bière pendant deux semaines."
+  },
+  { "id": "q04", "text": "On pend un voleur de pain sur la place. Sa femme vend ses habits le lendemain." },
+  { "id": "q05", "text": "La récolte est bonne, pour une fois. Le percepteur est au courant avant toi." },
+  {
+    "id": "q06",
+    "text": "Un morceau de lune tombe sur la maison du bailli. Il n'était pas dedans, et beaucoup le regrettent."
+  },
+  {
+    "id": "q07",
+    "text": "Ton voisin meurt en mars et revient en avril. Il ne t'a toujours pas rendu ton échelle."
+  },
+  { "id": "q08", "text": "La poussière tombe jusqu'en mai. On enterre onze enfants au village." },
+  {
+    "id": "q09",
+    "text": "Le roi est mort et son frère lui succède. Les impôts augmentent pour payer la fête."
+  },
+  {
+    "id": "q10",
+    "text": "Des pèlerins te demandent leur chemin. Tu te trompes en répondant, et tu y penses encore des mois après."
+  },
+  {
+    "id": "q11",
+    "text": "Il pleut pour la première fois depuis quatre ans. Les enfants prennent peur et rentrent en courant."
+  },
+  {
+    "id": "q12",
+    "text": "Une vache se met à prédire l'avenir. Elle annonce surtout du mauvais temps, et elle a toujours raison."
+  },
+  {
+    "id": "q13",
+    "text": "Le temple change de dieu. Les prières restent les mêmes, on remplace seulement le nom."
+  },
+  {
+    "id": "q14",
+    "text": "Les loups tuent trois moutons et le chien du berger. On retrouve le berger au printemps."
+  },
+  {
+    "id": "q15",
+    "text": "Pendant la nuit, on peint une croix blanche sur ta porte. Tu ne sauras jamais qui l'a fait."
+  },
+  { "id": "q16", "text": "L'hiver ne dure que quatre mois. Les vieux n'avaient pas vu ça depuis trente ans." },
+  {
+    "id": "q17",
+    "text": "Un musicien de passage compose une chanson sur toi. Elle est méchante, et tout le village la connaît par cœur."
+  },
+  {
+    "id": "q18",
+    "text": "À la foire, l'ours s'échappe et tue son dresseur. Le public croit que cela fait partie du spectacle et lance des pièces."
+  },
+  {
+    "id": "q19",
+    "text": "Une famille entière meurt de la Pâleur au bout de ta rue. On brûle la maison avec tous les meubles."
+  },
+  {
+    "id": "q20",
+    "text": "Tu as mal à une dent de janvier à juin. Le forgeron finit par te l'arracher, pour deux œufs."
+  },
+  {
+    "id": "q21",
+    "text": "La lune grince plus fort que d'habitude. Certaines nuits, tout le village dort dans les caves."
+  },
+  {
+    "id": "q22",
+    "text": "Un cousin que tu ne connais pas s'installe chez toi pour une semaine. Il reste huit mois."
+  },
+  {
+    "id": "q23",
+    "text": "Les rats quittent le village tous ensemble, en une nuit. On attend une catastrophe toute l'année, et elle ne vient pas."
+  },
+  {
+    "id": "q24",
+    "text": "Le prêtre interdit de siffler le dimanche. Deux hommes passent la semaine au pilori."
+  },
+  { "id": "q25", "text": "On brûle la boulangère pour sorcellerie. Depuis, le pain est mauvais." },
+  { "id": "q26", "text": "Tu recueilles un chat. Il attrape une souris par jour et la dépose dans ton lit." },
+  {
+    "id": "q27",
+    "text": "Le village reçoit une statue du roi en trois morceaux. On monte la tête à l'envers, et on décide de la laisser comme ça."
+  },
+  {
+    "id": "q28",
+    "text": "En creusant ta cave, tu tombes sur une autre cave, avec une table mise pour six. Tu rebouches le trou."
+  },
+  {
+    "id": "q29",
+    "text": "Le fleuve déborde et emporte le moulin. On retrouve le meunier trois villages plus loin."
+  },
+  {
+    "id": "q30",
+    "text": "Un prophète annonce la fin du monde pour jeudi. Le vendredi, il annonce une nouvelle date."
+  },
+  {
+    "id": "q31",
+    "text": "Un monastère te réclame une vieille dette de famille. Tu ne réponds pas, et on ne t'écrit plus."
+  },
+  {
+    "id": "q32",
+    "text": "Aucun mort ne s'est relevé cette année. Le prêtre en profite pour réparer la grille du cimetière."
+  },
+  {
+    "id": "q33",
+    "text": "On te propose un mariage. La famille trouve un meilleur parti avant que tu aies répondu."
+  },
+  {
+    "id": "q34",
+    "text": "Des soldats logent chez toi pendant trois jours. Ils repartent avec tes couvertures et ta marmite."
+  },
+  {
+    "id": "q35",
+    "requires": { "stats": { "sanity": { "max": 25 } } },
+    "text": "Toutes les nuits, tu entends des pas dans la maison. Au matin, la porte est toujours fermée de l'intérieur."
+  },
+  {
+    "id": "q36",
+    "requires": { "stats": { "sanity": { "max": 25 } } },
+    "text": "Tu passes l'hiver à parler avec un vieil homme. Au printemps, les voisins te disent que tu vis {seul|seule}."
+  },
+  {
+    "id": "q37",
+    "requires": { "stats": { "sanity": { "max": 25 } } },
+    "text": "Tu cloues tes volets et tu ne sors plus pendant des semaines. Après, tu ne sais plus de quoi tu avais peur."
+  },
+  {
+    "id": "q38",
+    "requires": { "stats": { "corruption": { "min": 40 } } },
+    "text": "Tu saignes du nez et ton sang est blanc. Tu brûles le mouchoir pour qu'on ne le voie pas."
+  },
+  {
+    "id": "q39",
+    "requires": { "stats": { "corruption": { "min": 40 } } },
+    "text": "Les chiens du village gémissent et se couchent quand tu passes. Leurs maîtres commencent à le remarquer."
+  },
+  {
+    "id": "q40",
+    "requires": { "stats": { "corruption": { "min": 40 } } },
+    "text": "Plusieurs fois dans l'année, tu te réveilles debout dans la cour, pieds nus, face à la lune."
+  },
+  {
+    "id": "q41",
+    "requires": { "stats": { "gold": { "max": 2 } } },
+    "text": "Tu vends ta table, puis tes chaises. Tu manges par terre le reste de l'année."
+  },
+  {
+    "id": "q42",
+    "requires": { "stats": { "gold": { "min": 45 } } },
+    "text": "On te sait riche. Tu reçois beaucoup de visites et trois demandes en mariage."
+  },
+  {
+    "id": "q43",
+    "requires": { "age": [45, 120] },
+    "text": "Tes genoux te font mal dès que la poussière arrive. Des paysans viennent te demander le temps qu'il fera."
+  },
+  {
+    "id": "q44",
+    "requires": { "age": [45, 120] },
+    "text": "Ton dernier ami d'enfance est mort. Vous étiez fâchés depuis dix ans, et tu ne sais plus pourquoi."
+  },
+  {
+    "id": "q45",
+    "requires": { "age": [14, 20] },
+    "text": "Tu grandis si vite que tes habits ne te vont plus. Tu passes l'hiver avec les chevilles à l'air."
+  },
+  {
+    "id": "q46",
+    "requires": { "age": [14, 20] },
+    "text": "Tu tombes {amoureux|amoureuse}. Cela dure un printemps, et tu n'en parles à personne."
+  }
 ]
