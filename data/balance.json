@@ -14,6 +14,7 @@
   "adultAge": 14,
   "eventChance": 0.4,
   "maxQuietYears": 2,
+  "sceneChance": 0.6,
   "seizeChance": 0.5,
   "upkeep": { "gold": 3, "hunger": 8, "sanity": -2, "corruption": 1, "youthRecovery": 1 },
   "oldAge": { "startAge": 40, "baseDrain": 3, "drainPerYear": 0.8, "capLossPerYear": 2 },

@@ -154,6 +154,7 @@ export function startHeirLife(previous, content, heirId, tell) {
       inherited: true,
     })),
     quietStreak: 0,
+    emptyYear: false,
     childhoodAges: [],
     current: null,
     log: [],

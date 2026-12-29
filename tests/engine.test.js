@@ -244,3 +244,22 @@ test('the cursor always stops on the side of what really happened', () => {
     }
   }
 });
+
+test('nothing at all never happens two years in a row, and a big event comes at least every third year', () => {
+  for (let seed = 1; seed <= 40; seed += 1) {
+    let life = adult({}, seed);
+    let empty = 0;
+    let small = 0;
+    while (life.phase === 'actions' && life.age < 45) {
+      life = { ...life, stats: { ...life.stats, health: 80, gold: 50, corruption: 5, sanity: 60 } };
+      const next = chooseAction(life, content, 'rest');
+      const event = next.phase === 'event' && currentEvent(next, content);
+      empty = event ? 0 : empty + 1;
+      small = event && event.stage !== 'scene' ? 0 : small + 1;
+      assert.ok(empty <= 1, `seed ${seed}, ${life.age}: two empty years`);
+      assert.ok(small <= 2, `seed ${seed}, ${life.age}: nothing big for three years`);
+      // The event is left aside: only what comes each year matters here.
+      life = { ...next, phase: 'actions', age: life.age + 1, current: null };
+    }
+  }
+});

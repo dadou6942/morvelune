@@ -98,6 +98,7 @@ export function createLife(content, character, seed) {
     seen: {},
     queue: [],
     quietStreak: 0,
+    emptyYear: false,
     usedQuiet: [],
     childhoodAges: [],
     current: null,
@@ -239,13 +240,14 @@ export function chooseAction(previous, content, actionId) {
   }
 
   const drawn = action.opens ? drawOf(life, content, action.opens) : drawEvent(life, content, 'adult');
+  // Counts the years since the last real event: small scenes do not put it off.
+  life.quietStreak = drawn && !drawn.small ? 0 : life.quietStreak + 1;
+  life.emptyYear = !drawn;
   if (drawn) {
-    life.quietStreak = 0;
     openEvent(life, content, drawn, { action: action.id, text: actionText, changes, notes, notices });
     return life;
   }
 
-  life.quietStreak += 1;
   const quiet = pickQuietLine(life, content);
   record(life, quiet);
   life.result = { ...plainResult([actionText, quiet]), action: action.id, changes, notes, notices };

@@ -30,7 +30,7 @@ Le jeu est alors sur http://localhost:8000.
 
 ## Ajouter un événement
 
-Les événements sont dans `data/events/` : enfance, âge adulte, famille, chasses aux morts, suites d'un choix ancien, et moments fixes de la vie de famille (`milestones.json` : partis à marier, naissance, école, danger pour un enfant).
+Les événements sont dans `data/events/` : enfance, âge adulte, famille, chasses aux morts, petites scènes des années simples (`scenes.json`), suites d'un choix ancien, et moments fixes de la vie de famille (`milestones.json` : partis à marier, naissance, école, danger pour un enfant).
 
 ```json
 {
