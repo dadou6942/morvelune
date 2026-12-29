@@ -1,21 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { content, newLife } from './helpers.js';
+import { adult, content, inEvent, withFamily } from './helpers.js';
 import { nextRandom } from '../js/engine/rng.js';
 import { fillText, typeset } from '../js/engine/text.js';
 import { applyEffects, chanceOf, effectiveStat, healthCap } from '../js/engine/stats.js';
 import {
-  chooseAction, chooseOption, currentEvent, listChoices, previewAction, previewUpkeep, proceed,
+  chooseAction, chooseOption, currentEvent, listActions, listChoices, previewAction, previewUpkeep, proceed,
 } from '../js/engine/life.js';
-
-function adult(overrides = {}, seed = 1) {
-  const life = newLife(overrides, seed);
-  return { ...life, phase: 'actions', age: 20, childhoodAges: [], result: null };
-}
-
-function inEvent(life, eventId, extra = {}) {
-  return { ...life, phase: 'event', current: { eventId, prelude: null, seized: null }, ...extra };
-}
 
 test('the same seed always gives the same numbers', () => {
   const a = { rng: 42 };
@@ -28,6 +19,9 @@ test('the same seed always gives the same numbers', () => {
 test('text follows gender and tokens', () => {
   assert.equal(fillText('{Mort|Morte} à {age} ans', 'male', { age: 3 }), 'Mort à 3 ans');
   assert.equal(fillText('{Mort|Morte}, petit{|e}', 'female'), 'Morte, petite');
+  assert.equal(fillText('{child:Un|Une} {child}', 'male', { child: 'Douce' }, { child: 'female' }), 'Une Douce');
+  assert.equal(fillText('la chaise {de child}, {que child}', 'male', { child: 'Isabeau' }), "la chaise d'Isabeau, qu'Isabeau");
+  assert.equal(fillText('la chaise {de child}', 'male', { child: 'Radegonde' }), 'la chaise de Radegonde');
   assert.equal(fillText('{Guardian} part avec {guardian}.', 'male', { guardian: 'le frère' }), 'Le frère part avec le frère.');
 });
 
@@ -83,7 +77,7 @@ test('an old body does not lose health by resting', () => {
 });
 
 test('the yearly preview is what the year really does', () => {
-  for (const action of content.actions) {
+  for (const action of listActions(adult(), content)) {
     const life = adult({}, 9);
     const { changes } = previewAction(life, content, action);
     const after = chooseAction(life, content, action.id);
@@ -98,15 +92,34 @@ test('the yearly preview is what the year really does', () => {
   }
 });
 
+// A life in which the event can happen: with the relatives it calls for, or as an heir.
+function playable(event, seed) {
+  const cast = event.cast ?? {};
+  const kin = withFamily(adult({}, seed), [cast.child?.age?.[0] ?? 8]);
+  const [child] = kin.family.people;
+  const { spouse, siblings } = kin.family;
+  for (const [person, spec] of [[spouse, cast.spouse], [child, cast.child], [siblings[0], cast.sibling]]) {
+    if (spec?.bond) person.bond = spec.bond.max;
+  }
+  if (cast.away) child.state = 'away';
+  if (cast.grandchild) kin.family.people.push({ ...child, id: 98, parent: child.id });
+  if (cast.late) kin.family.late = { ...kin.family.spouse, id: 99 };
+  if (event.requires?.family?.married === false || Object.keys(cast).some((role) => role.startsWith('suitor'))) kin.family.spouse = null;
+  if (event.requires?.heir) kin.home = { guardian: 'ton oncle', elder: 'ta mère', parent: 'ta mère', parentGender: 'female' };
+  return kin;
+}
+
 test('choice previews match the real outcome, for every choice of every event', () => {
   for (const event of content.events) {
     for (let seed = 1; seed <= 6; seed += 1) {
-      const life = inEvent(adult({}, seed), event.id);
+      const life = inEvent(playable(event, seed), event.id);
       life.stats.gold = 30;
       for (const option of listChoices(life, content, event)) {
         const after = chooseOption(life, content, option.index);
         const branch = option.branches.find((item) => item.kind === after.result.kind);
         assert.deepEqual(after.result.changes, branch.changes, `${event.id} / ${option.text}`);
+        assert.deepEqual(after.result.notes, branch.notes, `${event.id} / ${option.text}`);
+        assert.ok(![...after.result.lines, after.result.title].some((text) => /[{}|]/.test(text)), after.result.lines.join(' '));
         assert.equal(Boolean(after.result.fatal), branch.fatal);
         assert.equal(after.queue.length > 0, branch.sequel);
       }

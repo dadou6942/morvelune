@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { loadContent } from '../js/content.js';
-import { createLife } from '../js/engine/life.js';
+import { createLife, withEvent } from '../js/engine/life.js';
+import { makeChild } from '../js/engine/family.js';
 
 const dataFolder = new URL('../data/', import.meta.url);
 
@@ -14,4 +15,26 @@ export const someone = {
 
 export function newLife(overrides = {}, seed = 1) {
   return createLife(content, { ...someone, ...overrides }, seed);
+}
+
+export function adult(overrides = {}, seed = 1) {
+  const life = newLife(overrides, seed);
+  return { ...life, phase: 'actions', age: 20, childhoodAges: [], result: null };
+}
+
+export function inEvent(life, eventId, extra = {}) {
+  return { ...withEvent(life, content, eventId), ...extra };
+}
+
+// Someone with a spouse, one child per given age, a sister, a dead spouse and a son who left.
+export function withFamily(life, childAges = [4]) {
+  const copy = structuredClone(life);
+  const { family } = copy;
+  const someoneElse = { race: 'orc', quality: 'mule', flaw: 'clumsy' };
+  const parents = [{ ...copy.character, stats: copy.stats }, someoneElse];
+  const person = (details) => makeChild(copy, content, parents, details);
+  family.spouse = { ...person({ gender: 'female', age: 22, bond: 50 }), stats: null, income: 2 };
+  family.people = childAges.map((age) => person({ age, bond: 50 }));
+  family.siblings = [person({ gender: 'female', age: 25, bond: 20 })];
+  return copy;
 }

@@ -2,12 +2,36 @@
 // anything that does not match the current game content is refused.
 
 import { findEvent } from './events.js';
+import { findPerson, newFamily, NO_SCHOOL, TALENTS } from './family.js';
+import { newLineage } from './lineage.js';
 
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 const PHASES = ['birth', 'actions', 'event', 'outcome', 'dead'];
 
 // One function per version jump, for example `1: (life) => upgradedLife`.
-const MIGRATIONS = {};
+const MIGRATIONS = {
+  // Version 2 brought families: a life begun before can still marry and found one.
+  1: (life) => ({
+    ...life,
+    born: 300,
+    character: { school: null, ...life.character },
+    news: [],
+    home: null,
+    family: newFamily(life.character),
+    lineage: newLineage(),
+    queue: life.queue.map((item) => ({ ...item, inherited: false })),
+    result: life.result && { ...life.result, notes: [] },
+    current: life.current && {
+      ...life.current,
+      prelude: life.current.prelude && { ...life.current.prelude, notes: [] },
+      cast: {},
+      strangers: [],
+      names: [],
+      variant: 0,
+      inherited: false,
+    },
+  }),
+};
 
 export function serializeLife(life) {
   return JSON.stringify({ game: 'morvelune', version: SAVE_VERSION, life });
@@ -23,6 +47,11 @@ function isChangeList(value, content) {
     && value.every((change) => isObject(change) && hasId(content.stats, change.stat) && Number.isFinite(change.delta));
 }
 
+function isNoteList(value) {
+  return Array.isArray(value)
+    && value.every((note) => isObject(note) && isText(note.text) && (note.delta === null || Number.isFinite(note.delta)));
+}
+
 function isNoticeList(value) {
   return Array.isArray(value) && value.every((notice) => isObject(notice) && isText(notice.title) && isText(notice.text));
 }
@@ -35,18 +64,75 @@ function isResult(value, content) {
   return isObject(value)
     && isTextList(value.lines)
     && isChangeList(value.changes, content)
+    && isNoteList(value.notes)
     && isNoticeList(value.notices)
     && isFatalNote(value.fatal);
+}
+
+const isGender = (value) => ['male', 'female'].includes(value);
+const isAge = (value) => Number.isInteger(value) && value >= 0 && value < 200;
+const isSchool = (value, content) => value === null || value === NO_SCHOOL || hasId(content.schools, value);
+const isListOf = (value, isItem) => Array.isArray(value) && value.length <= 200 && value.every(isItem);
+
+function isPerson(value, content) {
+  return isObject(value)
+    && Number.isInteger(value.id)
+    && isText(value.name) && value.name.length > 0 && value.name.length <= 40
+    && isGender(value.gender)
+    && isAge(value.age)
+    && hasId(content.races, value.race)
+    && hasId(content.qualities, value.quality)
+    && hasId(content.flaws, value.flaw)
+    && isSchool(value.school, content)
+    && ['home', 'away', 'dead'].includes(value.state)
+    && Number.isFinite(value.bond) && value.bond >= 0 && value.bond <= 100
+    && Number.isFinite(value.income) && Number.isFinite(value.dowry)
+    && (value.parent === null || Number.isInteger(value.parent))
+    && (value.stats === null || (isObject(value.stats) && TALENTS.every((stat) => Number.isFinite(value.stats[stat]))))
+    && (value.partner === null || isPerson(value.partner, content));
+}
+
+function isFamily(value, content) {
+  const isOne = (person) => isPerson(person, content);
+  const isDescendant = (person) => isOne(person) && person.stats !== null;
+  return isObject(value)
+    && Number.isInteger(value.nextId)
+    && ['male', 'female', 'any'].includes(value.seeks)
+    && typeof value.wish === 'boolean'
+    && [value.spouse, value.late].every((person) => person === null || isOne(person))
+    && isListOf(value.people, isDescendant)
+    && isListOf(value.siblings, isDescendant);
+}
+
+function isAncestor(value, content) {
+  return isObject(value)
+    && isText(value.name) && isGender(value.gender) && hasId(content.races, value.race)
+    && Number.isInteger(value.born) && isAge(value.age) && isText(value.epitaph)
+    && isListOf(value.children, (child) => isObject(child) && isText(child.name) && isGender(child.gender)
+      && isAge(child.age) && isText(child.state));
+}
+
+function isLineage(value, content) {
+  return isObject(value)
+    && Array.isArray(value.ancestors) && value.ancestors.every((item) => isAncestor(item, content))
+    && value.generation === value.ancestors.length + 1
+    && isObject(value.seen) && Object.values(value.seen).every(Number.isInteger);
+}
+
+function isHome(value) {
+  return value === null
+    || (isObject(value) && [value.guardian, value.elder, value.parent].every(isText) && isGender(value.parentGender));
 }
 
 function isCharacter(value, content) {
   return isObject(value)
     && isText(value.name) && value.name.length > 0 && value.name.length <= 40
-    && ['male', 'female'].includes(value.gender)
+    && isGender(value.gender)
     && hasId(content.races, value.race)
     && hasId(content.origins, value.origin)
     && hasId(content.qualities, value.quality)
-    && hasId(content.flaws, value.flaw);
+    && hasId(content.flaws, value.flaw)
+    && isSchool(value.school, content);
 }
 
 function isCurrent(life, content) {
@@ -55,21 +141,32 @@ function isCurrent(life, content) {
   const event = findEvent(content, current.eventId);
   if (!event) return false;
   if (current.seized !== null && !event.choices[current.seized]) return false;
-  const { prelude } = current;
+  const { prelude, cast, strangers, names, variant } = current;
+  if (!isObject(cast) || !isListOf(strangers, (person) => isPerson(person, content)) || !isTextList(names)) return false;
+  // Every part of the event must be played by someone.
+  if (!Object.keys(event.cast ?? {}).every((role) => findPerson(life, cast[role]))) return false;
+  if (event.texts && !event.texts[variant]) return false;
   return prelude === null
-    || (isObject(prelude) && isText(prelude.text) && isChangeList(prelude.changes, content) && isNoticeList(prelude.notices));
+    || (isObject(prelude) && isText(prelude.text) && isChangeList(prelude.changes, content)
+      && isNoteList(prelude.notes) && isNoticeList(prelude.notices));
 }
 
 function isLife(life, content) {
   return isObject(life)
     && PHASES.includes(life.phase)
     && Number.isInteger(life.rng)
-    && Number.isInteger(life.age) && life.age >= 0
+    && isAge(life.age)
+    && Number.isInteger(life.born)
     && Number.isInteger(life.quietStreak)
     && isCharacter(life.character, content)
     && isObject(life.stats)
     && content.stats.every(({ id, min, max }) =>
       Number.isFinite(life.stats[id]) && life.stats[id] >= min && life.stats[id] <= max)
+    && isFamily(life.family, content)
+    && isLineage(life.lineage, content)
+    && isHome(life.home)
+    && Array.isArray(life.news)
+    && life.news.every((item) => isObject(item) && isText(item.text) && isChangeList(item.changes, content))
     && isObject(life.flags)
     && isObject(life.seen)
     && Array.isArray(life.queue)

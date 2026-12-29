@@ -3,6 +3,7 @@
     "id": "gravedigger",
     "name": "Famille de fossoyeurs",
     "tag": "Fossoyeurs",
+    "hereditary": true,
     "text": "Ta famille enterre les morts, et les enterre à nouveau quand ils se relèvent.",
     "guardian": "ton père",
     "elder": "ta grand-mère",
@@ -33,6 +34,7 @@
     "id": "smuggler",
     "name": "Clan de contrebandiers",
     "tag": "Contrebande",
+    "hereditary": true,
     "text": "Ta famille fait passer des marchandises interdites sur le fleuve.",
     "guardian": "ton oncle",
     "elder": "ta grand-mère",
@@ -43,10 +45,21 @@
     "id": "peasant",
     "name": "Paysans des champs blancs",
     "tag": "Paysans",
+    "hereditary": true,
     "text": "Ta famille cultive des champs couverts de poussière et mange ce qui veut bien pousser.",
     "guardian": "ton père",
     "elder": "ta grand-mère",
     "start": { "strength": 8, "health": 6, "gold": -4 },
     "birth": "Tu nais en pleine récolte de navets. Ta mère reprend le travail deux jours plus tard, avec toi sur le dos."
+  },
+  {
+    "id": "settled",
+    "name": "Famille installée",
+    "tag": "Famille installée",
+    "heirOnly": true,
+    "text": "Ta famille a un toit et un nom depuis au moins une génération.",
+    "guardian": "ton oncle",
+    "elder": "ta grand-mère",
+    "birth": "Tu nais dans la maison de tes parents, un soir de grand froid."
   }
 ]

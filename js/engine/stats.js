@@ -53,7 +53,9 @@ export function agingScale(life, content) {
   return ruleSources(life, content).reduce((scale, rule) => scale * (rule.agingScale ?? 1), 1);
 }
 
+// A check with a fixed `chance` depends on nobody's talent.
 export function chanceOf(life, content, check) {
+  if (check.chance !== undefined) return check.chance;
   const bonus = ruleSources(life, content).reduce((sum, rule) => sum + (rule.checkBonus ?? 0), 0);
   const chance = 50 + effectiveStat(life, content, check.stat) - check.difficulty + bonus;
   return clamp(Math.round(chance), CHANCE_MIN, CHANCE_MAX);

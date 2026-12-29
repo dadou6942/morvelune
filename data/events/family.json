@@ -1,0 +1,988 @@
+[
+  {
+    "id": "meet_cemetery",
+    "repeat": 6,
+    "weight": 14,
+    "title": "La mauvaise tombe",
+    "cast": { "suitor": { "bond": [55, 70], "dowry": [0, 8] } },
+    "requires": { "age": [18, 60] },
+    "text": "Au cimetière, quelqu'un pleure depuis une heure sur une tombe. Tu connaissais le mort, et ce n'est pas son nom que tu entends. Tu montres la bonne tombe, deux rangées plus loin. {suitor} te regarde, puis se met à rire.",
+    "choices": [
+      {
+        "text": "Demander sa main",
+        "shows": "suitor",
+        "check": { "stat": "will", "difficulty": 34 },
+        "success": {
+          "effects": { "sanity": 6 },
+          "family": { "marry": "suitor" },
+          "text": "Vous vous revoyez tout l'automne, toujours au cimetière. À la fin de l'hiver, {suitor} accepte. Vous choisissez un autre endroit pour la noce."
+        },
+        "failure": {
+          "effects": { "sanity": -5 },
+          "text": "{suitor} t'aime bien, mais pas à ce point. Tu rentres chez toi par le chemin le plus long."
+        }
+      },
+      {
+        "text": "Rester bons amis",
+        "outcome": {
+          "effects": { "sanity": 5 },
+          "text": "Vous vous retrouvez le dimanche pour nettoyer les tombes et dire du mal des vivants."
+        }
+      },
+      {
+        "text": "Demander à être {payé|payée} pour le renseignement",
+        "outcome": {
+          "effects": { "gold": 2, "reputation": -2 },
+          "text": "{suitor} te donne 2 pièces et change de cimetière."
+        }
+      }
+    ]
+  },
+  {
+    "id": "meet_jilted",
+    "repeat": 10,
+    "weight": 14,
+    "title": "La noce sans {suitor:fiancée|fiancé}",
+    "cast": { "suitor": { "bond": [40, 55], "dowry": [6, 14] } },
+    "requires": { "age": [18, 60] },
+    "text": "{suitor} attend devant le temple depuis trois heures, en habits de noce. L'autre ne viendra pas. Le repas est payé, le prêtre s'impatiente et les invités ont faim.",
+    "choices": [
+      {
+        "text": "Proposer de prendre la place",
+        "shows": "suitor",
+        "check": { "stat": "cunning", "difficulty": 38 },
+        "success": {
+          "effects": { "reputation": 4 },
+          "family": { "marry": "suitor" },
+          "text": "{suitor} regarde la route une dernière fois, puis te prend le bras. Le prêtre change un seul nom dans son discours. Le repas est excellent."
+        },
+        "failure": {
+          "effects": { "reputation": -6 },
+          "text": "{suitor} te donne une gifle devant deux cents invités. Quelques-uns applaudissent."
+        }
+      },
+      {
+        "text": "Manger avec les invités",
+        "outcome": {
+          "effects": { "health": 4, "sanity": 3 },
+          "text": "Ce serait dommage de jeter tout ça. Tu manges pour trois jours, et tu dis à {suitor} quelques mots gentils en partant."
+        }
+      },
+      {
+        "text": "Partir à la recherche {suitor:de la fiancée|du fiancé}",
+        "check": { "stat": "strength", "difficulty": 44 },
+        "success": {
+          "effects": { "gold": 10, "reputation": 5 },
+          "text": "Tu trouves l'autre dans une grange, à deux villages de là, et tu {suitor:la|le} ramènes sur ton épaule. La famille te paie 10 pièces. Le mariage a lieu, sans beaucoup de joie."
+        },
+        "failure": {
+          "effects": { "health": -10, "reputation": 2 },
+          "text": "Tu trouves l'autre dans une grange, avec ses quatre frères. Tu rentres avec un œil fermé.",
+          "death": {
+            "text": "Tu trouves l'autre dans une grange, avec ses quatre frères. Ils te frappent plus fort qu'ils ne le voulaient.",
+            "epitaph": "{Tué|Tuée} dans une grange, pour le mariage de quelqu'un d'autre."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "meet_infirmary",
+    "repeat": 10,
+    "weight": 14,
+    "title": "Le lit d'à côté",
+    "cast": { "suitor": { "bond": [58, 72], "income": [1, 2] } },
+    "requires": { "age": [18, 60] },
+    "text": "Tu te réveilles à l'infirmerie du temple, la jambe cassée par une charrette. Dans le lit d'à côté, {suitor} a la même jambe cassée, par la même charrette.",
+    "choices": [
+      {
+        "text": "Proposer le mariage avant la guérison",
+        "shows": "suitor",
+        "check": { "stat": "will", "difficulty": 32 },
+        "success": {
+          "effects": { "sanity": 8 },
+          "family": { "marry": "suitor" },
+          "text": "Vous avez eu deux mois pour parler de tout. Vous vous mariez dans l'infirmerie, parce que c'est chauffé. Vous boitez du même côté."
+        },
+        "failure": {
+          "effects": { "sanity": -4 },
+          "text": "{suitor} demande à changer de lit. Tu passes les trois dernières semaines à regarder le mur."
+        }
+      },
+      {
+        "text": "Porter plainte ensemble contre le charretier",
+        "outcome": {
+          "effects": { "gold": 7 },
+          "text": "Le bailli vous donne raison et vous partagez l'amende. Ensuite, vous vous perdez de vue."
+        }
+      },
+      {
+        "text": "Dormir",
+        "outcome": {
+          "effects": { "health": 7 },
+          "text": "Tu dors presque deux mois. Quand tu te lèves enfin, le lit d'à côté est vide."
+        }
+      }
+    ]
+  },
+  {
+    "id": "spouse_whispers",
+    "repeat": 15,
+    "title": "{spouse} parle en dormant",
+    "cast": { "spouse": {} },
+    "text": "Toutes les nuits, {spouse} parle en dormant, dans une langue que tu ne connais pas. Cette nuit, quelqu'un lui répond, dehors, sous la fenêtre.",
+    "choices": [
+      {
+        "text": "Ouvrir la fenêtre",
+        "check": { "stat": "will", "difficulty": 44 },
+        "success": {
+          "effects": { "will": 5 },
+          "family": { "bond": { "spouse": 6 } },
+          "text": "Un mort que tu ne connais pas attend dans la cour. Il dit {que spouse} est très agréable à écouter, puis il s'excuse et s'en va."
+        },
+        "failure": {
+          "effects": { "sanity": -10, "corruption": 4 },
+          "text": "Il n'y a personne, seulement des traces de pas dans la poussière. Elles font le tour de la maison et s'arrêtent devant ta porte."
+        }
+      },
+      {
+        "text": "{spouse:Le|La} réveiller",
+        "outcome": {
+          "effects": { "sanity": 3 },
+          "family": { "bond": { "spouse": -6 } },
+          "text": "{spouse} ne se souvient de rien et n'aime pas être {spouse:réveillé|réveillée}. Vous vous disputez jusqu'au matin, et plus rien ne répond dehors."
+        }
+      },
+      {
+        "text": "Dormir dans la grange",
+        "outcome": {
+          "effects": { "health": 4 },
+          "family": { "bond": { "spouse": -12 } },
+          "text": "Tu dors très bien, au milieu des chèvres. {spouse} n'est pas du même avis sur la question."
+        }
+      }
+    ]
+  },
+  {
+    "id": "in_laws",
+    "repeat": 20,
+    "title": "La mère {de spouse}",
+    "cast": { "spouse": { "age": [18, 50] } },
+    "text": "La mère {de spouse} vient passer une semaine chez vous. Elle arrive avec son lit, son buffet et ses douze poules.",
+    "choices": [
+      {
+        "text": "L'installer pour de bon",
+        "outcome": {
+          "effects": { "sanity": -9 },
+          "family": { "bond": { "spouse": 18 } },
+          "text": "Elle critique ta soupe, ton toit et ta façon de marcher. {spouse} te remercie tous les soirs, à voix basse."
+        }
+      },
+      {
+        "text": "Lui payer une chambre au village",
+        "needsGold": 8,
+        "outcome": {
+          "effects": { "gold": -8 },
+          "family": { "bond": { "spouse": 7 } },
+          "text": "Elle dit à tout le monde que tu l'as mise dehors, mais la chambre lui plaît. Elle ne vient plus que le dimanche."
+        }
+      },
+      {
+        "text": "Lui parler des rats",
+        "check": { "stat": "cunning", "difficulty": 42 },
+        "success": {
+          "effects": { "sanity": 4, "cunning": 2 },
+          "text": "Tu décris les rats de la maison, leur taille et leurs habitudes. Elle repart le lendemain avec ses poules. {spouse} ne se doute de rien."
+        },
+        "failure": {
+          "family": { "bond": { "spouse": -18 } },
+          "text": "Elle adore les rats. Elle répète aussi toute la conversation à {spouse}."
+        }
+      }
+    ]
+  },
+  {
+    "id": "spouse_debts",
+    "repeat": 12,
+    "title": "Les dettes {de spouse}",
+    "cast": { "spouse": {} },
+    "text": "Un homme très poli t'explique {que spouse} lui doit 14 pièces d'or. Deux hommes moins polis attendent derrière lui. {spouse} regarde ses chaussures.",
+    "choices": [
+      {
+        "text": "Payer",
+        "needsGold": 14,
+        "outcome": {
+          "effects": { "gold": -14 },
+          "family": { "bond": { "spouse": 16 } },
+          "text": "L'homme compte les pièces, te souhaite une bonne journée et s'en va. {spouse} promet de ne plus jouer aux cartes."
+        }
+      },
+      {
+        "text": "Négocier",
+        "check": { "stat": "cunning", "difficulty": 44 },
+        "success": {
+          "effects": { "gold": -6, "cunning": 2 },
+          "family": { "bond": { "spouse": 8 } },
+          "text": "Tu démontres que 14 pièces, avec les erreurs de calcul, en font 6. L'homme poli est impressionné et te propose du travail."
+        },
+        "failure": {
+          "effects": { "gold": -8, "health": -12 },
+          "text": "Les deux autres hommes entrent dans la discussion. Tu paies ce que tu as, et il te manque deux dents.",
+          "death": {
+            "text": "Les deux autres hommes entrent dans la discussion. L'un d'eux ne connaît pas sa force, et tu tombes contre le poêle.",
+            "epitaph": "{Tué|Tuée} pour les dettes {de spouse}."
+          }
+        }
+      },
+      {
+        "text": "Dire que cela ne te regarde pas",
+        "outcome": {
+          "effects": { "reputation": -3 },
+          "family": { "bond": { "spouse": -24 } },
+          "text": "Ils prennent le lit, la marmite et l'alliance {de spouse}. Vous dormez par terre, chacun de son côté."
+        }
+      }
+    ]
+  },
+  {
+    "id": "spouse_fever",
+    "repeat": 12,
+    "title": "{spouse} tombe malade",
+    "cast": { "spouse": {} },
+    "text": "{spouse} ne se lève plus depuis trois jours. C'est la fièvre grise. Dans la rue, elle a déjà vidé deux maisons.",
+    "choices": [
+      {
+        "text": "Payer le médecin",
+        "needsGold": 10,
+        "check": { "chance": 80 },
+        "success": {
+          "effects": { "gold": -10 },
+          "family": { "bond": { "spouse": 8 } },
+          "text": "Le médecin vient tous les matins pendant deux semaines. {spouse} guérit et garde une mèche de cheveux blancs."
+        },
+        "failure": {
+          "effects": { "gold": -10, "sanity": -16 },
+          "family": { "dies": "spouse" },
+          "text": "Le médecin vient tous les matins pendant deux semaines. Le quinzième jour, il ferme les yeux {de spouse} et te demande si tu as quelqu'un à prévenir."
+        }
+      },
+      {
+        "text": "{spouse:Le|La} soigner toi-même",
+        "check": { "stat": "will", "difficulty": 42 },
+        "success": {
+          "effects": { "health": -5 },
+          "family": { "bond": { "spouse": 18 } },
+          "text": "Tu fais du bouillon, tu changes les draps et tu dors par terre à côté du lit. Au bout d'un mois, {spouse} se lève et te fait du bouillon à son tour.",
+          "death": {
+            "text": "Tu soignes {spouse} pendant un mois. {spouse:Il|Elle} guérit, et toi, tu attrapes la fièvre.",
+            "epitaph": "{Mort|Morte} de la fièvre grise, en soignant {spouse}."
+          }
+        },
+        "failure": {
+          "effects": { "health": -5, "sanity": -16 },
+          "family": { "dies": "spouse" },
+          "text": "Tu fais du bouillon, tu changes les draps et tu dors par terre à côté du lit. {spouse} meurt un matin, en te tenant la main.",
+          "death": {
+            "text": "Tu soignes {spouse} jusqu'au bout, et tu attrapes la fièvre. Vous mourez à deux jours d'écart.",
+            "epitaph": "{Mort|Morte} de la fièvre grise, deux jours après {spouse}."
+          }
+        }
+      },
+      {
+        "text": "Dormir ailleurs et prier",
+        "check": { "chance": 45 },
+        "success": {
+          "family": { "bond": { "spouse": -20 } },
+          "text": "{spouse} guérit sans aide et te retrouve chez les voisins. Vous n'en parlez pas, mais vous y pensez tous les deux."
+        },
+        "failure": {
+          "effects": { "sanity": -20, "reputation": -4 },
+          "family": { "dies": "spouse" },
+          "text": "C'est la voisine qui trouve {spouse}, au matin. Elle te l'annonce sans te regarder."
+        }
+      }
+    ]
+  },
+  {
+    "id": "spouse_leaving",
+    "repeat": 3,
+    "weight": 40,
+    "title": "Les bagages {de spouse}",
+    "cast": { "spouse": { "bond": { "max": 22 } } },
+    "text": "Les bagages {de spouse} sont devant la porte depuis ce matin. « Tu n'es jamais là, et quand tu es là, tu ne dis rien », t'explique {spouse}. La charrette arrive dans une heure.",
+    "choices": [
+      {
+        "text": "Demander pardon",
+        "check": { "stat": "will", "difficulty": 40 },
+        "success": {
+          "effects": { "will": 2 },
+          "family": { "bond": { "spouse": 32 } },
+          "text": "Tu parles pendant une heure, et c'est la première fois depuis longtemps. {spouse} paie le charretier pour rien et rentre les bagages."
+        },
+        "failure": {
+          "effects": { "sanity": -12 },
+          "family": { "leaves": "spouse" },
+          "text": "Tu cherches tes mots, et tu ne les trouves pas à temps. {spouse} monte dans la charrette."
+        }
+      },
+      {
+        "text": "Promettre que tout va changer",
+        "check": { "stat": "cunning", "difficulty": 40 },
+        "success": {
+          "family": { "bond": { "spouse": 24 } },
+          "text": "Tu promets un nouveau toit, des dimanches ensemble et une vache. {spouse} décide de rester jusqu'à la vache."
+        },
+        "failure": {
+          "effects": { "sanity": -10, "reputation": -3 },
+          "family": { "leaves": "spouse" },
+          "text": "Tu as déjà promis la même chose l'an dernier. {spouse} s'en va et le raconte à tout le village."
+        }
+      },
+      {
+        "text": "Aider à porter les bagages",
+        "outcome": {
+          "effects": { "sanity": -8, "reputation": 3 },
+          "family": { "leaves": "spouse" },
+          "text": "Vous chargez la charrette ensemble, sans vous presser. Vous vous serrez la main, et {spouse} s'en va."
+        }
+      }
+    ]
+  },
+  {
+    "id": "inn_for_the_dead",
+    "title": "L'auberge des morts",
+    "cast": { "spouse": {} },
+    "text": "{spouse} a une idée. Les morts qui se relèvent ont froid et ne savent pas où aller. Il suffirait d'ouvrir une auberge pour eux. Ils ne mangent presque rien, et on les enterre souvent avec une pièce.",
+    "choices": [
+      {
+        "text": "Mettre 10 pièces dans le projet",
+        "needsGold": 10,
+        "check": { "stat": "cunning", "difficulty": 40 },
+        "success": {
+          "effects": { "gold": 16, "corruption": 4 },
+          "family": { "bond": { "spouse": 14 } },
+          "text": "L'auberge est pleine tout l'hiver, et les clients sont très calmes. Au printemps, un temple vous rachète l'affaire pour la fermer."
+        },
+        "failure": {
+          "effects": { "gold": -10, "corruption": 4 },
+          "family": { "bond": { "spouse": 4 } },
+          "text": "Les clients viennent, mais ils ne repartent pas. Il faut payer deux fossoyeurs pour vider les chambres."
+        }
+      },
+      {
+        "text": "Commencer petit, dans la grange",
+        "outcome": {
+          "effects": { "gold": 5, "corruption": 6, "reputation": -4 },
+          "family": { "bond": { "spouse": 8 } },
+          "text": "Trois ou quatre morts dorment dans la grange tout l'hiver. Ils paient d'avance. Les voisins ne vous rendent plus visite."
+        }
+      },
+      {
+        "text": "Refuser",
+        "outcome": {
+          "family": { "bond": { "spouse": -8 } },
+          "text": "{spouse} te traite de lâche et en reparle à chaque repas jusqu'à l'été."
+        }
+      }
+    ]
+  },
+  {
+    "id": "late_returns",
+    "repeat": 12,
+    "weight": 14,
+    "title": "{late} est {late:revenu|revenue}",
+    "cast": { "late": {} },
+    "text": "Tu as enterré {late} toi-même. Ce soir, {late:il est assis|elle est assise} dans la cuisine, de la terre sur les genoux, et demande où sont passées ses affaires.",
+    "choices": [
+      {
+        "text": "Parler jusqu'au matin",
+        "outcome": {
+          "effects": { "sanity": 10, "corruption": 6 },
+          "text": "Vous parlez de tout, sauf du retour au cimetière. À l'aube, la chaise est vide, et il reste de la poussière sur la table."
+        }
+      },
+      {
+        "text": "{late:Le|La} raccompagner au cimetière",
+        "check": { "stat": "will", "difficulty": 42 },
+        "success": {
+          "effects": { "will": 6 },
+          "text": "Vous marchez bras dessus, bras dessous, comme avant. {late} se recouche et te demande de bien tasser la terre."
+        },
+        "failure": {
+          "effects": { "sanity": -12 },
+          "text": "Arrivé{|e} à la grille, tu n'arrives pas à lui lâcher le bras. C'est le fossoyeur qui doit vous séparer."
+        }
+      },
+      {
+        "text": "Rendre ses affaires",
+        "outcome": {
+          "effects": { "gold": -4, "will": 3 },
+          "text": "Tu avais tout vendu. Tu passes la nuit à racheter ses habits aux voisins, un par un. {late} repart avec son meilleur manteau."
+        }
+      },
+      {
+        "text": "Annoncer que tu as quelqu'un",
+        "requires": { "family": { "married": true } },
+        "outcome": {
+          "effects": { "sanity": 5, "reputation": 2 },
+          "text": "Il y a un long silence. {late} demande seulement si cette personne cuisine bien, puis retourne se coucher au cimetière."
+        }
+      }
+    ]
+  },
+  {
+    "id": "foundling",
+    "repeat": 8,
+    "weight": 16,
+    "title": "Un enfant sur les marches",
+    "cast": { "foundling": {} },
+    "requires": { "age": [22, 62], "family": { "children": [0, 1] } },
+    "text": "Un enfant a été laissé sur les marches du temple. {foundling:Il|Elle} s'appelle {foundling} et a {foundlingAge}. Les prêtres n'ont plus un seul lit, et ils te demandent si tu as de la place chez toi.",
+    "choices": [
+      {
+        "text": "Prendre {foundling} chez toi",
+        "shows": "foundling",
+        "outcome": {
+          "effects": { "sanity": 7, "reputation": 4 },
+          "family": { "adopt": "foundling" },
+          "text": "{foundling} ne parle pas pendant une semaine, puis te demande à quelle heure on mange. Le prêtre écrit ton nom à côté du sien dans le registre."
+        }
+      },
+      {
+        "text": "Donner 5 pièces au temple",
+        "needsGold": 5,
+        "outcome": {
+          "effects": { "gold": -5, "reputation": 3 },
+          "text": "Les prêtres achètent un lit de plus. Tu passes voir {foundling} de temps en temps."
+        }
+      },
+      {
+        "text": "Dire que tu n'as pas de place",
+        "outcome": {
+          "effects": { "sanity": -4 },
+          "text": "Le prêtre regarde ta maison, puis te regarde. Il n'insiste pas."
+        }
+      }
+    ]
+  },
+  {
+    "id": "child_thief",
+    "repeat": 8,
+    "title": "Quatre pains",
+    "cast": { "child": { "age": [8, 13] } },
+    "text": "Le boulanger te ramène {child} par le col. {child:Il|Elle} a volé quatre pains. Le boulanger veut son argent, ou une punition devant tout le village.",
+    "choices": [
+      {
+        "text": "Payer les pains",
+        "needsGold": 4,
+        "outcome": {
+          "effects": { "gold": -4 },
+          "family": { "bond": { "child": 7 } },
+          "text": "Tu paies. Sur le chemin du retour, {child} t'avoue que les pains étaient pour les chiens blancs."
+        }
+      },
+      {
+        "text": "Punir {child} devant tout le monde",
+        "outcome": {
+          "effects": { "reputation": 6 },
+          "family": { "bond": { "child": -15 }, "teach": { "child": { "will": 3 } } },
+          "text": "{child} balaie la place du village tous les matins pendant un mois. Les gens te félicitent. {child} ne te parle plus."
+        }
+      },
+      {
+        "text": "Te plaindre du pain",
+        "check": { "stat": "cunning", "difficulty": 40 },
+        "success": {
+          "effects": { "reputation": 3 },
+          "family": { "bond": { "child": 10 }, "teach": { "child": { "cunning": 4 } } },
+          "text": "Tu ouvres un pain devant les clients et tu montres la sciure à l'intérieur. Le boulanger ramasse ses pains et s'en va très vite. {child} a tout retenu."
+        },
+        "failure": {
+          "effects": { "reputation": -7 },
+          "text": "Tu goûtes le pain pour le critiquer, et il est très bon. Tout le monde t'a {vu|vue} en reprendre."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cellar_friend",
+    "repeat": 12,
+    "title": "L'ami de la cave",
+    "cast": { "child": { "age": [4, 9] } },
+    "text": "{child} a un nouvel ami. Il habite dans la cave, il a toujours froid, et il demande souvent si tu dors.",
+    "choices": [
+      {
+        "text": "Descendre voir",
+        "check": { "stat": "will", "difficulty": 42 },
+        "success": {
+          "effects": { "will": 5 },
+          "family": { "bond": { "child": 4 } },
+          "text": "Un vieux mort est assis derrière les tonneaux. Il s'est trompé de maison en sortant du cimetière. Tu le raccompagnes, et {child} lui dit au revoir."
+        },
+        "failure": {
+          "effects": { "sanity": -11 },
+          "text": "La bougie s'éteint au milieu de l'escalier. Une voix te demande si tu dors. Tu remontes très vite, et tu pousses l'armoire devant la porte."
+        }
+      },
+      {
+        "text": "Laisser une couverture dans l'escalier",
+        "outcome": {
+          "effects": { "corruption": 4 },
+          "family": { "bond": { "child": 10 } },
+          "text": "Au matin, la couverture a disparu. {child} te dit merci de sa part."
+        }
+      },
+      {
+        "text": "Murer la cave",
+        "needsGold": 5,
+        "outcome": {
+          "effects": { "gold": -5, "sanity": 4 },
+          "family": { "bond": { "child": -10 } },
+          "text": "Le maçon ferme la porte en une journée. {child} pleure pendant une semaine. La nuit, on frappe parfois contre les briques."
+        }
+      }
+    ]
+  },
+  {
+    "id": "moon_question",
+    "repeat": 12,
+    "title": "La question {de child}",
+    "cast": { "child": { "age": [5, 10] } },
+    "text": "« Qui a tué la lune ? » demande {child} pendant le repas. Dans ce pays, on ne pose pas cette question à table. Tout le monde arrête de manger.",
+    "choices": [
+      {
+        "text": "Répondre que tu ne sais pas",
+        "outcome": {
+          "effects": { "sanity": 2 },
+          "family": { "bond": { "child": 6 } },
+          "text": "« Alors il faudrait chercher », dit {child}. Tu réponds qu'on verra demain, et tu y penses toute la nuit."
+        }
+      },
+      {
+        "text": "Inventer une histoire",
+        "check": { "stat": "cunning", "difficulty": 40 },
+        "success": {
+          "family": { "bond": { "child": 12 }, "teach": { "child": { "cunning": 4 } } },
+          "text": "Tu racontes que la lune s'est cognée contre une montagne. {child} trouve trois erreurs dans l'histoire et en demande une autre."
+        },
+        "failure": {
+          "effects": { "sanity": -5 },
+          "family": { "bond": { "child": 5 } },
+          "text": "Ton histoire fait tellement peur {que child} dort dans ton lit jusqu'au printemps. Tu ne dors pas beaucoup non plus."
+        }
+      },
+      {
+        "text": "Interdire la question",
+        "outcome": {
+          "family": { "bond": { "child": -9 }, "teach": { "child": { "will": 4 } } },
+          "text": "{child} se tait et finit sa soupe. Le lendemain, {child:il|elle} pose la question au prêtre."
+        }
+      }
+    ]
+  },
+  {
+    "id": "child_recruited",
+    "repeat": 8,
+    "title": "Le recruteur veut {child}",
+    "cast": { "child": { "age": [16, 32] } },
+    "text": "Le nom {de child} est sur la liste du recruteur. L'armée part dans trois jours faire la guerre à la lune. L'an dernier, la moitié des soldats n'est pas revenue.",
+    "choices": [
+      {
+        "text": "Payer pour effacer son nom",
+        "needsGold": 12,
+        "outcome": {
+          "effects": { "gold": -12 },
+          "family": { "bond": { "child": 14 } },
+          "text": "Le recruteur gratte le nom {de child} et écrit celui d'un mort de l'hiver. « Il sera moins difficile », dit-il."
+        }
+      },
+      {
+        "text": "{child:Le|La} cacher",
+        "check": { "stat": "cunning", "difficulty": 42 },
+        "success": {
+          "family": { "bond": { "child": 12 } },
+          "text": "{child} passe un mois sous le plancher de la grange, avec du fromage et un livre. L'armée part sans {child:lui|elle}."
+        },
+        "failure": {
+          "effects": { "gold": -10, "reputation": -8 },
+          "family": { "bond": { "child": 4 } },
+          "text": "Les soldats trouvent {child} en une heure, à cause de l'odeur du fromage. Tu paies une grosse amende pour qu'ils l'oublient."
+        }
+      },
+      {
+        "text": "{child:Le|La} laisser partir",
+        "check": { "chance": 60 },
+        "success": {
+          "effects": { "reputation": 5 },
+          "family": { "bond": { "child": -5 }, "teach": { "child": { "strength": 8 } } },
+          "text": "{child} revient au bout d'un an, {child:maigre et endurci|maigre et endurcie}, avec un casque trop grand. {child:Il|Elle} ne veut pas en parler."
+        },
+        "failure": {
+          "effects": { "sanity": -20 },
+          "family": { "dies": "child" },
+          "text": "Au printemps, un soldat te rapporte le casque {de child}. {child:Il est mort|Elle est morte} de froid sur la montagne, avec tous les autres."
+        }
+      }
+    ]
+  },
+  {
+    "id": "child_in_love",
+    "repeat": 4,
+    "weight": 12,
+    "title": "{child} veut se marier",
+    "cast": { "child": { "age": [18, 40], "single": true } },
+    "text": "{child} est {child:amoureux|amoureuse}, et tu ne supportes pas la personne choisie. Elle rit trop fort et n'a pas un sou. La noce est prévue au printemps, avec ou sans toi.",
+    "choices": [
+      {
+        "text": "Payer la noce",
+        "needsGold": 8,
+        "outcome": {
+          "effects": { "gold": -8, "reputation": 3 },
+          "family": { "weds": "child", "bond": { "child": 18 } },
+          "text": "Tu paies le vin, le mouton et les musiciens. À la fin de la soirée, tu ris presque aussi fort que ta nouvelle famille."
+        }
+      },
+      {
+        "text": "Donner ta bénédiction, et rien d'autre",
+        "outcome": {
+          "family": { "weds": "child", "bond": { "child": 3 } },
+          "text": "Les invités apportent chacun leur soupe. C'est une petite noce, un peu froide, et {child} a l'air {child:heureux|heureuse}."
+        }
+      },
+      {
+        "text": "Interdire ce mariage",
+        "outcome": {
+          "effects": { "reputation": -2 },
+          "family": { "bond": { "child": -26 } },
+          "text": "{child} obéit et ne te le pardonne pas. L'autre personne épouse le meunier l'année suivante."
+        }
+      }
+    ]
+  },
+  {
+    "id": "child_claims_share",
+    "repeat": 5,
+    "weight": 32,
+    "title": "{child} réclame sa part",
+    "cast": { "child": { "age": [18, 70], "bond": { "max": 30 } } },
+    "text": "{child} veut sa part d'héritage tout de suite, avant que tu dépenses tout. {child:Il est venu|Elle est venue} avec un notaire et une balance.",
+    "choices": [
+      {
+        "text": "Payer",
+        "needsGold": 15,
+        "outcome": {
+          "effects": { "gold": -15 },
+          "family": { "bond": { "child": 28 } },
+          "text": "Le notaire pèse chaque pièce. {child} avait prévu une dispute et ne sait plus quoi dire. Vous mangez ensemble pour la première fois depuis longtemps."
+        }
+      },
+      {
+        "text": "En parler toute la nuit",
+        "check": { "stat": "will", "difficulty": 44 },
+        "success": {
+          "family": { "bond": { "child": 24 } },
+          "text": "Vous criez jusqu'à minuit, puis vous parlez vraiment. À l'aube, le notaire dort sur la table et {child} range la balance."
+        },
+        "failure": {
+          "effects": { "sanity": -9 },
+          "family": { "leaves": "child" },
+          "text": "Vous criez jusqu'à l'aube. {child} part en claquant la porte, et le notaire te fait payer sa nuit."
+        }
+      },
+      {
+        "text": "Montrer la porte",
+        "outcome": {
+          "effects": { "sanity": -6, "reputation": -3 },
+          "family": { "leaves": "child" },
+          "text": "{child} s'en va sans se retourner. Tout le village a entendu ce que vous vous êtes dit."
+        }
+      }
+    ]
+  },
+  {
+    "id": "away_returns",
+    "repeat": 4,
+    "weight": 18,
+    "title": "{away} frappe à la porte",
+    "cast": { "away": {} },
+    "text": "{away} est {away:parti|partie} {away:fâché|fâchée} il y a longtemps. Ce soir, {away:il|elle} attend devant ta porte, sous la pluie, avec un seul sac.",
+    "choices": [
+      {
+        "text": "Ouvrir",
+        "outcome": {
+          "effects": { "sanity": 8, "gold": -3 },
+          "family": { "returns": "away", "bond": { "away": 24 } },
+          "text": "Tu mets une assiette de plus sur la table. {away} mange trois fois et s'endort sur sa chaise. Vous parlerez demain."
+        }
+      },
+      {
+        "text": "Exiger des excuses",
+        "check": { "chance": 50 },
+        "success": {
+          "effects": { "will": 2 },
+          "family": { "returns": "away", "bond": { "away": 10 } },
+          "text": "{away} s'excuse, de mauvaise humeur et les cheveux trempés. Tu ouvres la porte en grand."
+        },
+        "failure": {
+          "effects": { "sanity": -9 },
+          "text": "{away} remet son sac sur l'épaule et repart sous la pluie. Tu restes un long moment derrière la porte."
+        }
+      },
+      {
+        "text": "Faire semblant de dormir",
+        "outcome": {
+          "effects": { "sanity": -8 },
+          "text": "On frappe quatre fois, puis plus rien. Au matin, il y a des traces de pas jusqu'à la route."
+        }
+      }
+    ]
+  },
+  {
+    "id": "grandchild_summer",
+    "repeat": 8,
+    "title": "{grandchild} passe l'été chez toi",
+    "cast": { "grandchild": { "age": [4, 12] } },
+    "requires": { "age": [36, 120] },
+    "text": "{grandchild} a {grandchildAge} et vient passer l'été chez toi. {grandchild:Il|Elle} a trois questions par minute et ne dort jamais.",
+    "choices": [
+      {
+        "text": "Lui apprendre à pêcher",
+        "outcome": {
+          "effects": { "sanity": 11 },
+          "text": "Vous passez l'été assis au bord du fleuve. Vous attrapez une botte, deux poissons et un bras."
+        }
+      },
+      {
+        "text": "Lui raconter ta vie",
+        "outcome": {
+          "effects": { "sanity": 5 },
+          "family": { "teach": { "grandchild": { "will": 5 } } },
+          "text": "Tu ne caches rien. {grandchild} rentre à la maison avec beaucoup de vocabulaire, et ses parents t'écrivent une longue lettre."
+        }
+      },
+      {
+        "text": "Lui faire ranger la grange",
+        "outcome": {
+          "effects": { "gold": 4 },
+          "family": { "teach": { "grandchild": { "strength": 5 } } },
+          "text": "{grandchild} soulève des caisses tout l'été. Vous retrouvez 4 pièces dans une vieille chaussure."
+        }
+      }
+    ]
+  },
+  {
+    "id": "sibling_claim",
+    "repeat": 6,
+    "weight": 32,
+    "title": "{sibling} veut la maison",
+    "cast": { "sibling": { "age": [16, 80], "bond": { "max": 34 } } },
+    "requires": { "age": [16, 120] },
+    "text": "{sibling:Ton frère|Ta sœur} {sibling} dit partout que la maison devait lui revenir. Ce matin, {sibling:il|elle} a installé son lit dans ta chambre.",
+    "choices": [
+      {
+        "text": "Partager l'or",
+        "needsGold": 12,
+        "outcome": {
+          "effects": { "gold": -12 },
+          "family": { "bond": { "sibling": 36 } },
+          "text": "Tu comptes 12 pièces sur la table. {sibling} reprend son lit et t'invite à dîner le dimanche suivant."
+        }
+      },
+      {
+        "text": "Aller devant le bailli",
+        "check": { "stat": "cunning", "difficulty": 44 },
+        "success": {
+          "effects": { "reputation": 4, "cunning": 2 },
+          "family": { "bond": { "sibling": 12 } },
+          "text": "Le bailli lit le testament deux fois et te donne raison. {sibling} finit par l'admettre et te laisse même le lit."
+        },
+        "failure": {
+          "effects": { "gold": -12, "reputation": -3 },
+          "family": { "bond": { "sibling": 10 } },
+          "text": "Le bailli trouve une faute d'orthographe dans le testament. Tu dois payer {sibling} pour garder la maison."
+        }
+      },
+      {
+        "text": "{sibling:Le|La} jeter dehors",
+        "check": { "stat": "strength", "difficulty": 42 },
+        "success": {
+          "effects": { "reputation": -3, "strength": 2 },
+          "family": { "bond": { "sibling": -10 } },
+          "text": "Tu portes le lit dehors, avec {sibling} dedans. Tout le village regarde."
+        },
+        "failure": {
+          "effects": { "health": -14 },
+          "family": { "bond": { "sibling": 8 } },
+          "text": "{sibling} se bat mieux que dans ton souvenir. Vous roulez dans l'escalier, et c'est toi qui amortis la chute.",
+          "death": {
+            "text": "Vous roulez tous les deux dans l'escalier, et ta nuque heurte la dernière marche.",
+            "epitaph": "{Mort|Morte} en se battant pour une maison."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sibling_ruined",
+    "repeat": 12,
+    "title": "Les chiens {de sibling}",
+    "cast": { "sibling": { "age": [18, 75] } },
+    "requires": { "age": [16, 120] },
+    "text": "{sibling:Ton frère|Ta sœur} {sibling} a mis tout son argent dans un élevage de chiens blancs. Les chiens ne meurent pas, mais personne ne les achète. {sibling:Il|Elle} te demande 10 pièces.",
+    "choices": [
+      {
+        "text": "Prêter l'argent",
+        "needsGold": 10,
+        "check": { "chance": 40 },
+        "success": {
+          "effects": { "gold": 6 },
+          "family": { "bond": { "sibling": 25 } },
+          "text": "Un seigneur achète tous les chiens pour garder son cimetière. {sibling} te rembourse et ajoute 6 pièces."
+        },
+        "failure": {
+          "effects": { "gold": -10 },
+          "family": { "bond": { "sibling": 15 } },
+          "text": "Tu ne revois pas tes 10 pièces. Pour te remercier, {sibling} t'offre un chien."
+        }
+      },
+      {
+        "text": "{sibling:Le|La} loger quelques mois",
+        "outcome": {
+          "effects": { "sanity": -6 },
+          "family": { "bond": { "sibling": 20 } },
+          "text": "{sibling} arrive avec onze chiens. Ils ne mangent rien et ne font pas de bruit, mais ils te regardent dormir."
+        }
+      },
+      {
+        "text": "Refuser",
+        "outcome": {
+          "effects": { "cunning": 2 },
+          "family": { "bond": { "sibling": -16 } },
+          "text": "{sibling} te rappelle tout ce qu'on t'a donné à sa place depuis l'enfance. La liste est longue et assez précise."
+        }
+      }
+    ]
+  },
+  {
+    "id": "parent_haunts",
+    "repeat": 15,
+    "weight": 14,
+    "title": "{Parent} n'est pas d'accord",
+    "requires": { "heir": true, "age": [16, 120] },
+    "text": "Depuis une semaine, {parent} revient la nuit et remet les meubles à leur ancienne place. Ce soir, {parent:il est assis|elle est assise} dans son fauteuil et attend tes explications.",
+    "choices": [
+      {
+        "text": "Tout remettre comme avant",
+        "outcome": {
+          "effects": { "sanity": 6, "will": -2 },
+          "text": "Tu remets la table, le buffet et le tapis à leur place. {Parent} fait le tour de la maison, hoche la tête et retourne au cimetière."
+        }
+      },
+      {
+        "text": "Lui tenir tête",
+        "check": { "stat": "will", "difficulty": 44 },
+        "success": {
+          "effects": { "will": 6 },
+          "text": "Tu dis que c'est ta maison, maintenant. {Parent} te regarde longtemps. Tu crois voir un sourire, et le fauteuil est vide."
+        },
+        "failure": {
+          "effects": { "sanity": -11 },
+          "text": "{Parent} se lève, et tu as de nouveau six ans. Tu t'excuses et tu vas te coucher sans manger."
+        }
+      },
+      {
+        "text": "Demander où est caché l'or",
+        "check": { "stat": "cunning", "difficulty": 46 },
+        "success": {
+          "effects": { "gold": 15 },
+          "text": "{Parent} montre une pierre de la cheminée avant de comprendre la question. Tu trouves 15 pièces derrière."
+        },
+        "failure": {
+          "effects": { "reputation": -3, "corruption": 4 },
+          "text": "{Parent} hurle si fort que tout le village se réveille. Il tombe de la poussière du plafond jusqu'au matin."
+        }
+      }
+    ]
+  },
+  {
+    "id": "parent_debts",
+    "weight": 12,
+    "title": "Un papier signé",
+    "requires": { "heir": true, "age": [16, 120] },
+    "text": "Trois personnes se présentent avec un papier signé par {parent}. Ce sont des dettes de jeu, et il y en a pour 12 pièces.",
+    "choices": [
+      {
+        "text": "Payer",
+        "needsGold": 12,
+        "outcome": {
+          "effects": { "gold": -12, "reputation": 7 },
+          "text": "Tu paies sans discuter. Ils n'avaient pas l'habitude, avec {parent}, et ils le racontent partout."
+        }
+      },
+      {
+        "text": "Contester la signature",
+        "check": { "stat": "cunning", "difficulty": 42 },
+        "success": {
+          "effects": { "cunning": 3 },
+          "text": "Tu expliques que {parent} ne savait pas écrire. C'est faux, mais tu es très {convaincant|convaincante}. Ils repartent en s'excusant."
+        },
+        "failure": {
+          "effects": { "gold": -8, "reputation": -5 },
+          "text": "Ils ont apporté quatre autres papiers pour comparer. Tu paies ce que tu peux, devant témoins."
+        }
+      },
+      {
+        "text": "Les envoyer au cimetière",
+        "check": { "stat": "will", "difficulty": 44 },
+        "success": {
+          "effects": { "will": 3 },
+          "text": "Tu dis que les morts paient eux-mêmes leurs dettes, et tu leur prêtes une pelle. Ils partent en riant jaune et ne reviennent pas."
+        },
+        "failure": {
+          "effects": { "health": -10 },
+          "text": "Ils n'ont pas envie de creuser. Ils te cassent le nez et emportent la marmite.",
+          "death": {
+            "text": "Ils n'ont pas envie de creuser. L'un d'eux te frappe avec la pelle, et tu ne te relèves pas.",
+            "epitaph": "{Mort|Morte} pour des dettes de jeu qui n'étaient pas les siennes."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "compared",
+    "repeat": 12,
+    "title": "On te compare",
+    "requires": { "heir": true, "age": [15, 60] },
+    "text": "À la taverne, les vieux du village te comparent à {parent}. Ils parlent assez fort pour que tu entendes, et ce n'est pas à ton avantage.",
+    "choices": [
+      {
+        "text": "Payer une tournée",
+        "needsGold": 4,
+        "outcome": {
+          "effects": { "gold": -4, "reputation": 6 },
+          "text": "Au troisième verre, ils te trouvent beaucoup de qualités. Au cinquième, ils ont oublié {parent}."
+        }
+      },
+      {
+        "text": "Raconter la vérité sur {parent}",
+        "outcome": {
+          "effects": { "sanity": 8, "reputation": -5 },
+          "text": "Tu racontes tout, sans rien arranger. Le silence dure longtemps. Tu rentres chez toi le cœur léger."
+        }
+      },
+      {
+        "text": "Les défier au bras de fer",
+        "check": { "stat": "strength", "difficulty": 40 },
+        "success": {
+          "effects": { "reputation": 8, "strength": 2 },
+          "text": "Tu en bats sept de suite. Le huitième déclare qu'il a toujours cru en toi."
+        },
+        "failure": {
+          "effects": { "reputation": -5 },
+          "text": "Tu perds contre un homme de soixante-douze ans. Il dit que {parent} tenait plus longtemps."
+        }
+      }
+    ]
+  }
+]

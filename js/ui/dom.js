@@ -23,13 +23,15 @@ export function signed(value) {
 }
 
 // "Or −6", coloured by whether it is good news.
-export function changeList(content, changes, { empty = 'aucun effet' } = {}) {
-  if (!changes.length) return h('span', { class: 'changes' }, h('span', { class: 'change' }, empty));
+// `notes` are what happens to relatives, already in words.
+export function changeList(content, changes, { empty = 'aucun effet', notes = [] } = {}) {
+  if (!changes.length && !notes.length) return h('span', { class: 'changes' }, h('span', { class: 'change' }, empty));
   return h('span', { class: 'changes' }, changes.map(({ stat, delta }) => {
     const info = content.stats.find((item) => item.id === stat);
     const good = (delta > 0) === (info.good === 'up');
     return h('span', { class: `change ${good ? 'is-good' : 'is-bad'}` }, `${info.name} ${signed(delta)} `);
-  }));
+  }), notes.map(({ text, delta, good }) =>
+    h('span', { class: `change is-note ${good ? 'is-good' : 'is-bad'}` }, `${text}${delta === null ? '' : ` ${signed(delta)}`} `)));
 }
 
 export function gauge(value, max = 100, className = '') {

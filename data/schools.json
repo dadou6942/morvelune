@@ -1,0 +1,5 @@
+[
+  { "id": "arms", "name": "École d'armes", "tag": "École d'armes", "stat": "strength" },
+  { "id": "trade", "name": "Commerce", "tag": "Commerce", "stat": "cunning" },
+  { "id": "temple", "name": "École du temple", "tag": "Temple", "stat": "will" }
+]

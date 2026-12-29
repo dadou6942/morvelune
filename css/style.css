@@ -237,6 +237,8 @@ button { cursor: pointer; }
 .upkeep.is-hungry { color: var(--blood); font-weight: 700; }
 .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 .action-grid .choice { display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 100%; }
+.change.is-note { white-space: normal; }
+.is-bad { color: var(--blood); }
 .action-grid .change { display: block; margin: 0; font-size: 1.0625rem; line-height: 1.3; }
 .story .choice-list + .button, .story .button { margin-top: 1.2rem; }
 
@@ -246,17 +248,33 @@ button { cursor: pointer; }
 .vital-line { display: flex; justify-content: space-between; margin-bottom: 0.2rem; }
 .vital-line b { font-variant-numeric: lining-nums tabular-nums; }
 .vital.is-low b { color: var(--blood); }
-.tabs { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0.25rem -0.5rem 0; }
-.tab { min-height: 2.9rem; border: 0; background: none; color: var(--ash); font-size: 1.0625rem; }
+.tabs { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; margin: 0.25rem -0.5rem 0; }
+.tab { min-height: 2.9rem; padding: 0 0.5rem; border: 0; background: none; color: var(--ash); font-size: 1.0625rem; }
 .tab[aria-current="true"] { color: var(--dust); font-weight: 700; text-decoration: underline 3px; text-underline-offset: 0.35em; }
 
-.life[data-panel="life"] :is(.sheet, .chronicle, .menu),
-.life[data-panel="sheet"] :is(.scene, .story, .chronicle, .menu),
-.life[data-panel="chronicle"] :is(.scene, .story, .sheet, .menu),
-.life[data-panel="menu"] :is(.scene, .story, .sheet, .chronicle) { display: none; }
+.aside { display: contents; }
+.life[data-panel="life"] :is(.family, .sheet, .chronicle, .menu),
+.life[data-panel="family"] :is(.scene, .story, .sheet, .chronicle, .menu),
+.life[data-panel="sheet"] :is(.scene, .story, .family, .chronicle, .menu),
+.life[data-panel="chronicle"] :is(.scene, .story, .family, .sheet, .menu),
+.life[data-panel="menu"] :is(.scene, .story, .family, .sheet, .chronicle) { display: none; }
 .life:not([data-panel="life"]) .panel { padding-top: 1.1rem; }
 
-.sheet > * + *, .menu > * + *, .chronicle > * + * { margin-top: 1.1rem; }
+.family > * + *, .sheet > * + *, .menu > * + *, .chronicle > * + * { margin-top: 1.1rem; }
+.news { padding-left: 0.8rem; border-left: 3px solid var(--coin); }
+.news p + p { margin-top: 0.5rem; }
+h4 { margin: 0; font-size: 1.125rem; line-height: 1.3; }
+.family section > * + * { margin-top: 0.7rem; }
+.relative .stat-line { margin-top: 0.4rem; font-weight: 400; }
+.relative + .relative { margin-top: 1.1rem; }
+.triple { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+.triple .radio span { padding-inline: 0.3rem; }
+.ancestors summary { min-height: 2.75rem; padding-block: 0.6rem; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+.lineage { margin: 0; padding: 0; list-style: none; }
+.lineage li + li { margin-top: 0.8rem; }
+.lineage-end { margin-top: 1.4rem; }
+.lineage-end h3 { font-size: 2rem; }
+.lineage-end .lineage { margin-top: 1rem; }
 .identity > * + * { margin-top: 0.5rem; }
 .stat { font-size: 1.125rem; }
 .stat + .stat { margin-top: 0.9rem; }
@@ -295,7 +313,9 @@ button { cursor: pointer; }
   }
   .life-main .scene { grid-area: 1 / 2; height: clamp(9rem, 26vh, 16rem); }
   .life .panel { overflow-y: auto; padding: 1.1rem 1.75rem 2rem; }
-  .life[data-panel] .chronicle { display: block; grid-area: 1 / 1 / 3 / 2; background: #1b252e; }
+  .life[data-panel] .aside { display: block; grid-area: 1 / 1 / 3 / 2; overflow-y: auto; background: #1b252e; }
+  .life[data-panel] :is(.family, .chronicle) { display: block; overflow: visible; }
+  .life[data-panel] .chronicle { padding-top: 0; }
   .life[data-panel] .sheet { display: block; grid-area: 1 / 3 / 3 / 4; background: #1b252e; }
   .life[data-panel] :is(.story, .menu) { grid-area: 2 / 2; }
   .life:not([data-panel="menu"]) :is(.scene, .story) { display: block; }

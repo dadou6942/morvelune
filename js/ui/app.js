@@ -1,12 +1,14 @@
 // Moves between the title, the creation of a character and the life itself,
 // and keeps the saved life up to date.
 
-import { chooseAction, chooseOption, createLife, proceed } from '../engine/life.js';
+import { chooseAction, chooseOption, createLife, proceed, setWish, succeed } from '../engine/life.js';
+import { heirsOf } from '../engine/lineage.js';
 import { parseSave, serializeLife } from '../engine/save.js';
 import { readSaved, writeSaved } from '../storage.js';
 import { confirmDialog, h, toast } from './dom.js';
 import { createCreationScreen } from './creation.js';
-import { createLifeScreen, credits, sceneFor, years } from './life-screen.js';
+import { generationOf, years } from './family-panel.js';
+import { createLifeScreen, sceneFor } from './life-screen.js';
 import { MoonScene } from './moon.js';
 
 const IMPORT_ERRORS = {
@@ -29,6 +31,8 @@ export function startApp(root, content) {
       onAction: (id) => commit(chooseAction(life, content, id)),
       onOption: (index) => commit(chooseOption(life, content, index)),
       onContinue: () => commit(proceed(life, content)),
+      onHeir: (id) => commit(succeed(life, content, id)),
+      onWish: (wishes) => commit(setWish(life, wishes), { panel: 'family' }),
       onExport: exportLife,
       onImport: importLife,
       onNewLife: startCreation,
@@ -36,28 +40,29 @@ export function startApp(root, content) {
     },
   });
 
-  function commit(next) {
+  function commit(next, options) {
     if (next === life) return;
     life = next;
     if (!writeSaved(serializeLife(life)) && !storageWarned) {
       storageWarned = true;
       toast('Ce navigateur refuse d’enregistrer la partie. Exporte ta vie depuis le menu avant de fermer la page.');
     }
-    showLife();
+    showLife(options);
   }
 
-  function showLife() {
+  function showLife({ panel = 'life' } = {}) {
     if (!lifeScreen.element.isConnected) {
       lifeScreen.element.querySelector('.life-main').prepend(canvas);
       root.replaceChildren(lifeScreen.element);
     }
-    lifeScreen.update(life);
+    lifeScreen.update(life, panel);
   }
 
   function describeLife() {
     const { name } = life.character;
-    return life.phase === 'dead' ? `${name}, a tenu ${years(life.age)}`
+    const line = life.phase === 'dead' ? `${name}, a tenu ${years(life.age)}`
       : life.age === 0 ? `${name}, vient de naître` : `${name}, ${years(life.age)}`;
+    return life.lineage.generation > 1 ? `${line}, ${generationOf(life)}` : line;
   }
 
   function showTitle({ broken = false } = {}) {
@@ -69,18 +74,22 @@ export function startApp(root, content) {
         h('p', { class: 'title-line' }, 'La lune est morte il y a trois cents ans. Depuis, sa poussière tombe sur le royaume.'),
         broken === true && h('p', { class: 'title-line' }, 'La vie enregistrée dans ce navigateur est abîmée. Une nouvelle vie la remplacera.'),
         h('div', { class: 'title-buttons' },
-          life && h('button', { class: 'button is-main', onclick: showLife },
-            life.phase === 'dead' ? 'Relire cette vie' : 'Reprendre cette vie', h('small', {}, describeLife())),
+          life && h('button', { class: 'button is-main', onclick: () => showLife() },
+            life.phase !== 'dead' ? 'Reprendre cette vie' : isOver() ? 'Relire cette vie' : 'Choisir un héritier', h('small', {}, describeLife())),
           h('button', { class: `button ${life ? '' : 'is-main'}`, onclick: startCreation }, 'Commencer une nouvelle vie'),
           h('button', { class: 'button', onclick: importLife }, 'Importer une vie')))));
     scene.show(life ? { ...sceneFor(life, content), figure: null } : { decay: 0.5, pallor: 20, figure: null });
   }
 
+  // A dead character with descendants still has a story to go on with.
+  const isOver = () => life.phase === 'dead' && !heirsOf(life).length;
+
   async function mayReplaceLife(title, confirm) {
-    if (!life || life.phase === 'dead') return true;
+    if (!life || isOver()) return true;
+    const lost = life.phase === 'dead' || life.lineage.generation > 1 ? 'Toute la lignée sera perdue' : 'Cette vie sera perdue';
     return confirmDialog({
       title,
-      text: `${describeLife()}. Cette vie sera perdue. Pour la garder, exporte-la d’abord depuis le menu.`,
+      text: `${describeLife()}. ${lost}. Pour la garder, exporte-la d’abord depuis le menu.`,
       confirm,
     });
   }
@@ -120,7 +129,7 @@ export function startApp(root, content) {
   document.addEventListener('keydown', (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
     if (event.target instanceof HTMLInputElement || document.querySelector('dialog[open]')) return;
-    if (/^[1-6]$/.test(event.key) && lifeScreen.element.isConnected) {
+    if (/^[1-9]$/.test(event.key) && lifeScreen.element.isConnected) {
       lifeScreen.element.dispatchEvent(new CustomEvent('app-key', { detail: Number(event.key) }));
     }
   });

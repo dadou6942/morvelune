@@ -65,7 +65,7 @@
         "requires": { "origin": ["gravedigger"] },
         "outcome": {
           "effects": { "will": 5, "strength": 4 },
-          "text": "Chez les fossoyeurs, cela arrive une fois par génération. Tu prends la pelle et tu raccompagnes ta grand-mère au cimetière. Elle te félicite pour la profondeur du trou."
+          "text": "Chez les fossoyeurs, cela arrive une fois par génération. Tu prends la pelle et tu raccompagnes {elder} au cimetière. Elle te félicite pour la profondeur du trou."
         }
       }
     ]
@@ -211,7 +211,7 @@
       },
       {
         "text": "Réciter la liste par cœur",
-        "requires": { "origin": ["orphan"] },
+        "requires": { "origin": ["orphan", "temple"] },
         "outcome": {
           "effects": { "will": 4, "cunning": 5, "reputation": 3 },
           "text": "Au temple, on te la fait recopier à chaque punition. Tu la récites sans une faute. Le moine est impressionné, et un peu inquiet."

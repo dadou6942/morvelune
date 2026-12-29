@@ -22,6 +22,7 @@ export function statRows(content, stats, extra = () => null) {
 
 export function createCreationScreen({ content, onDone, onLeave }) {
   const root = h('main', { class: 'creation' });
+  const origins = content.origins.filter((origin) => !origin.heirOnly);
   const draft = { name: '', gender: pick(['male', 'female']) };
   const randomName = () => `${pick(content.names[draft.gender])} ${pick(content.names.surnames)}`;
   draft.name = randomName();
@@ -30,7 +31,7 @@ export function createCreationScreen({ content, onDone, onLeave }) {
   const steps = [
     { title: 'Qui va naître ?', render: identityStep },
     { title: 'De quel peuple ?', render: () => pickStep('race', content.races) },
-    { title: 'Dans quelle famille ?', render: () => pickStep('origin', content.origins) },
+    { title: 'Dans quelle famille ?', render: () => pickStep('origin', origins) },
     { title: 'Avec quelle qualité ?', render: () => pickStep('quality', content.qualities) },
     { title: 'Et quel défaut ?', render: () => pickStep('flaw', content.flaws) },
     { title: null, render: summaryStep },
@@ -68,7 +69,7 @@ export function createCreationScreen({ content, onDone, onLeave }) {
         class: 'button', type: 'button',
         onclick: () => {
           draft.race = pick(content.races).id;
-          draft.origin = pick(content.origins).id;
+          draft.origin = pick(origins).id;
           draft.quality = pick(content.qualities).id;
           draft.flaw = pick(content.flaws).id;
           go(steps.length - 1);

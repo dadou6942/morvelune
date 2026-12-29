@@ -3,6 +3,7 @@
 //
 // Phases: birth -> (event -> outcome)* for childhood
 //         -> actions -> [event -> outcome] each adult year -> dead
+// A dead life with descendants goes on through `succeed`, which starts the heir's.
 
 import { nextRandom, randomInt, pick } from './rng.js';
 import { fillText } from './text.js';
@@ -17,25 +18,46 @@ import {
   yearlyRule,
 } from './stats.js';
 import { drawEvent, findEvent, meetsConditions } from './events.js';
+import {
+  applyFamily, canCast, castParts, familyGold, findPerson, newFamily, passFamilyYear, proposeNames,
+} from './family.js';
+import { newLineage, startHeirLife } from './lineage.js';
 
 const byId = (list, id) => list.find((item) => item.id === id);
 
-export function storyTokens(life, content) {
+// Names, ages and genders that a text may use. `cast` says who plays each part.
+function storyContext(life, content, cast) {
   const origin = byId(content.origins, life.character.origin);
-  return {
-    name: life.character.name,
-    age: life.age,
-    guardian: origin.guardian,
-    elder: origin.elder,
-  };
+  const home = life.home ?? { guardian: origin.guardian, elder: origin.elder };
+  const tokens = { name: life.character.name, age: life.age, guardian: home.guardian, elder: home.elder };
+  const genders = {};
+  if (home.parent) {
+    tokens.parent = home.parent;
+    genders.parent = home.parentGender;
+  }
+  for (const [role, id] of Object.entries(cast)) {
+    const person = findPerson(life, id);
+    if (!person) continue;
+    tokens[role] = person.name;
+    tokens[`${role}Age`] = person.age === 1 ? '1 an' : `${person.age} ans`;
+    genders[role] = person.gender;
+    if (person.partner) tokens[`${role}Partner`] = person.partner.name;
+  }
+  (life.current?.names ?? []).forEach((name, index) => { tokens[`name${index + 1}`] = name; });
+  return { tokens, genders };
 }
 
-function tell(life, content, text) {
-  return fillText(text, life.character.gender, storyTokens(life, content));
+export function tell(life, content, text, cast = life.current?.cast ?? {}) {
+  const { tokens, genders } = storyContext(life, content, cast);
+  return fillText(text, life.character.gender, tokens, genders);
 }
 
 function record(life, text, title = null) {
   life.log.push({ age: life.age, title, text });
+}
+
+function plainResult(lines) {
+  return { title: null, lines, changes: [], notes: [], notices: [], fatal: null };
 }
 
 export function startingStats(content, character) {
@@ -58,7 +80,8 @@ export function createLife(content, character, seed) {
     rng: seed >>> 0,
     phase: 'birth',
     age: 0,
-    character: { ...character },
+    born: content.balance.firstYear,
+    character: { school: null, ...character },
     stats: startingStats(content, character),
     flags: {},
     seen: {},
@@ -69,21 +92,25 @@ export function createLife(content, character, seed) {
     current: null,
     result: null,
     log: [],
+    news: [],
     death: null,
+    home: null,
+    family: newFamily(character),
+    lineage: newLineage(),
   };
   life.childhoodAges = content.balance.childhoodSlots.map(([from, to]) => randomInt(life, from, to));
   const birth = [
     byId(content.origins, character.origin).birth,
     byId(content.races, character.race).birth,
   ].map((text) => tell(life, content, text));
-  life.result = { title: null, lines: birth, changes: [], notices: [], fatal: null };
+  life.result = plainResult(birth);
   record(life, birth.join(' '), content.narration.birthTitle);
   return life;
 }
 
 // ---------------------------------------------------------------- the year
 
-// Bread, dust, sorrow and age. Returns what changed, and what killed, if anything did.
+// Bread, family, dust, sorrow and age. Returns what changed, and what killed, if anything did.
 function runUpkeep(life, content) {
   const { upkeep, oldAge } = content.balance;
   const changes = [];
@@ -93,8 +120,8 @@ function runUpkeep(life, content) {
     if (!cause && isFatal(life)) cause = life.stats.corruption >= 100 ? 'pallor' : causeIfFatal;
   };
 
-  const cost = Math.max(0, upkeep.gold - yearlyRule(life, content, 'gold'));
-  const hungry = life.stats.gold < cost;
+  const cost = Math.max(0, upkeep.gold - yearlyRule(life, content, 'gold')) - familyGold(life, content);
+  const hungry = cost > 0 && life.stats.gold < cost;
   step({ gold: -cost }, 'hunger');
   if (hungry) step({ health: -upkeep.hunger }, 'hunger');
 
@@ -112,16 +139,37 @@ function runUpkeep(life, content) {
   return { changes: mergeChanges(content, changes), hungry, cause };
 }
 
+// A copy to try things on. Previews never read the past, which is most of a life's weight.
+function sketch(life) {
+  return structuredClone({ ...life, log: [], lineage: null, result: null });
+}
+
 export function previewUpkeep(life, content) {
-  const { changes, hungry } = runUpkeep(structuredClone(life), content);
+  const { changes, hungry } = runUpkeep(sketch(life), content);
   return { changes, hungry };
 }
 
+export function listActions(life, content) {
+  return content.actions.filter((action) => meetsConditions(life, content, action.requires));
+}
+
 export function previewAction(life, content, action) {
-  const copy = structuredClone(life);
+  const copy = sketch(life);
   const changes = applyEffects(copy, content, action.effects, action);
+  const { notes } = applyFamily(copy, content, action.family);
   const fatal = isFatal(copy) || runUpkeep(copy, content).cause !== null;
-  return { changes, fatal };
+  return { changes, notes, fatal };
+}
+
+// Time passes for the family too. What the character hears of becomes this year's news.
+function turnYear(life, content) {
+  life.age += 1;
+  life.news = passFamilyYear(life, content).map(({ kind, cast }) => {
+    const { texts, effects } = content.familyStories.news[kind];
+    const text = tell(life, content, pick(life, texts), cast);
+    record(life, text);
+    return { text, changes: applyEffects(life, content, effects) };
+  });
 }
 
 function stageNotice(life, content, stageBefore) {
@@ -134,28 +182,30 @@ function stageNotice(life, content, stageBefore) {
 
 function pickQuietLine(life, content) {
   const open = content.quietYears.filter(
-    (line) => !life.usedQuiet.includes(line.id) && meetsConditions(life, content, line.requires),
+    (line) => !life.usedQuiet.includes(line.id) && meetsConditions(life, content, line.requires)
+      && canCast(life, content, line.cast),
   );
   if (!open.length) {
     life.usedQuiet = [];
     return pickQuietLine(life, content);
   }
   // Lines tied to the character's situation are rarer, so they go first half of the time.
-  const special = open.filter((line) => line.requires);
+  const special = open.filter((line) => line.requires || line.cast);
   const line = special.length && nextRandom(life) < 0.5 ? pick(life, special) : pick(life, open);
   life.usedQuiet.push(line.id);
-  return tell(life, content, line.text);
+  return tell(life, content, line.text, castParts(life, content, line.cast).cast);
 }
 
 export function chooseAction(previous, content, actionId) {
   if (previous.phase !== 'actions') return previous;
-  const action = byId(content.actions, actionId);
+  const action = byId(listActions(previous, content), actionId);
   if (!action) return previous;
 
   const life = structuredClone(previous);
   const stageBefore = pallorStage(life, content);
   const actionText = tell(life, content, pick(life, action.texts));
   const actionChanges = applyEffects(life, content, action.effects, action);
+  const { notes } = applyFamily(life, content, action.family);
   const fatalAction = isFatal(life);
   const year = runUpkeep(life, content);
   const changes = mergeChanges(content, actionChanges, year.changes);
@@ -171,6 +221,7 @@ export function chooseAction(previous, content, actionId) {
       title: death.title,
       lines: [actionText, text],
       changes,
+      notes,
       notices,
       fatal: { epitaph: tell(life, content, pick(life, death.epitaphs)), pallor: cause === 'pallor' },
     };
@@ -178,38 +229,70 @@ export function chooseAction(previous, content, actionId) {
     return life;
   }
 
-  const event = drawEvent(life, content, 'adult');
-  if (event) {
+  const drawn = action.opens ? { event: findEvent(content, action.opens) } : drawEvent(life, content, 'adult');
+  if (drawn) {
     life.quietStreak = 0;
-    openEvent(life, content, event, { text: actionText, changes, notices });
+    openEvent(life, content, drawn, { text: actionText, changes, notes, notices });
     return life;
   }
 
   life.quietStreak += 1;
   const quiet = pickQuietLine(life, content);
   record(life, quiet);
-  life.result = { title: null, lines: [actionText, quiet], changes, notices, fatal: null };
-  life.age += 1;
+  life.result = { ...plainResult([actionText, quiet]), changes, notes, notices };
+  turnYear(life, content);
   return life;
 }
 
 // ---------------------------------------------------------------- events
 
-function openEvent(life, content, event, prelude = null) {
+function openEvent(life, content, { event, cast: given = {}, inherited = false }, prelude = null) {
   life.phase = 'event';
   life.seen[event.id] = life.age;
   life.result = null;
-  life.current = { eventId: event.id, prelude, seized: null };
+  life.current = { eventId: event.id, prelude, seized: null, cast: {}, strangers: [], names: [], variant: 0, inherited };
+  Object.assign(life.current, castParts(life, content, event.cast, given));
+  if (event.texts) life.current.variant = randomInt(life, 0, event.texts.length - 1);
+  const newborn = findPerson(life, life.current.cast.newborn);
+  if (newborn) life.current.names = proposeNames(life, content, newborn.gender);
   if (effectiveStat(life, content, 'sanity') <= 0 && nextRandom(life) < content.balance.seizeChance) {
     const open = listChoices(life, content, event).filter((choice) => choice.enabled);
     life.current.seized = pick(life, open).index;
   }
 }
 
-function previewBranch(life, content, outcome) {
+// Opens a given event on a copy of the life, for the tests and the tools.
+export function withEvent(life, content, eventId, options = {}) {
   const copy = structuredClone(life);
-  const changes = applyEffects(copy, content, outcome.effects);
-  return { changes, fatal: isFatal(copy), sequel: Boolean(outcome.schedule) };
+  openEvent(copy, content, { event: findEvent(content, eventId), ...options });
+  return copy;
+}
+
+export function eventText(life, content) {
+  const event = currentEvent(life, content);
+  const { inherited, variant } = life.current;
+  return tell(life, content, (inherited && event.heirText) || event.text || event.texts[variant]);
+}
+
+// Everything an outcome does, on a copy for the preview or for real.
+function applyOutcome(life, content, outcome) {
+  const own = applyEffects(life, content, outcome.effects);
+  const { changes, notes } = applyFamily(life, content, outcome.family, life.current?.cast);
+  return { changes: mergeChanges(content, own, changes), notes };
+}
+
+function previewBranch(life, content, outcome) {
+  const copy = sketch(life);
+  const { changes, notes } = applyOutcome(copy, content, outcome);
+  return { changes, notes, fatal: isFatal(copy), sequel: Boolean(outcome.schedule) };
+}
+
+// What opens a reserved choice to this character: a race, an origin or a school.
+function specialOf(life, { race = [], origin = [] } = {}) {
+  const { character } = life;
+  return race.find((id) => id === character.race)
+    ?? origin.find((id) => id === character.origin || id === character.school)
+    ?? null;
 }
 
 export function listChoices(life, content, event) {
@@ -221,14 +304,15 @@ export function listChoices(life, content, event) {
       const option = {
         index,
         text: tell(life, content, choice.text),
-        special: choice.requires?.race?.[0] ?? choice.requires?.origin?.[0] ?? null,
+        special: specialOf(life, choice.requires),
+        person: findPerson(life, life.current?.cast[choice.shows]),
         needsGold: missingGold ? choice.needsGold : 0,
         enabled: missingGold === 0,
         check: null,
         branches: [],
       };
       if (choice.check) {
-        option.check = { stat: choice.check.stat, chance: chanceOf(life, content, choice.check) };
+        option.check = { stat: choice.check.stat ?? null, chance: chanceOf(life, content, choice.check) };
         option.branches = [
           { kind: 'success', ...previewBranch(life, content, choice.success) },
           { kind: 'failure', ...previewBranch(life, content, choice.failure) },
@@ -259,7 +343,7 @@ export function chooseOption(previous, content, index) {
   if (option.check) kind = nextRandom(life) * 100 < option.check.chance ? 'success' : 'failure';
   const outcome = kind === 'certain' ? choice.outcome : choice[kind];
 
-  const changes = applyEffects(life, content, outcome.effects);
+  const { changes, notes } = applyOutcome(life, content, outcome);
   for (const flag of outcome.setFlags ?? []) life.flags[flag] = true;
   if (outcome.schedule) {
     const { event: eventId, years } = outcome.schedule;
@@ -286,6 +370,7 @@ export function chooseOption(previous, content, index) {
     check: option.check,
     lines,
     changes,
+    notes,
     notices: stageNotice(life, content, stageBefore),
     fatal,
   };
@@ -304,16 +389,24 @@ function beginAdultYear(life, result = null) {
 
 function nextChildhoodStep(life, content) {
   const nextAge = life.childhoodAges.shift();
+  const news = [];
+  const growTo = (age) => {
+    while (life.age < age) {
+      turnYear(life, content);
+      news.push(...life.news);
+    }
+    life.news = news;
+  };
   if (nextAge !== undefined) {
-    life.age = nextAge;
-    const event = drawEvent(life, content, 'childhood');
-    if (event) return openEvent(life, content, event);
+    growTo(nextAge);
+    const drawn = drawEvent(life, content, 'childhood');
+    if (drawn) return openEvent(life, content, drawn);
     return nextChildhoodStep(life, content);
   }
-  life.age = content.balance.adultAge;
+  growTo(content.balance.adultAge);
   const text = tell(life, content, content.narration.adulthood);
   record(life, text);
-  return beginAdultYear(life, { title: null, lines: [text], changes: [], notices: [], fatal: null });
+  return beginAdultYear(life, plainResult([text]));
 }
 
 function die(life, content) {
@@ -341,8 +434,23 @@ export function proceed(previous, content) {
   } else if (life.age < content.balance.adultAge) {
     nextChildhoodStep(life, content);
   } else {
-    life.age += 1;
+    turnYear(life, content);
     beginAdultYear(life);
   }
+  return life;
+}
+
+// ---------------------------------------------------------------- after death
+
+export function succeed(previous, content, heirId) {
+  if (previous.phase !== 'dead') return previous;
+  return startHeirLife(previous, content, heirId, tell);
+}
+
+// Standing wishes of the character, which cost no time: having children, whom to look for.
+export function setWish(previous, wishes) {
+  if (previous.phase === 'dead') return previous;
+  const life = structuredClone(previous);
+  Object.assign(life.family, wishes);
   return life;
 }
