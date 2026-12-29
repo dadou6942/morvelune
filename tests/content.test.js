@@ -85,7 +85,7 @@ test('every event is complete', () => {
         assert.ok(chance === undefined ? statIds.has(stat) && Number.isInteger(difficulty) : chance >= 5 && chance <= 95, where);
       }
       for (const outcome of outcomesOf(choice)) {
-        assert.ok(outcome?.text, where);
+        assert.ok(outcome?.text || outcome?.texts.length > 1, where);
         assertEffects(outcome.effects, where);
         const canKill = (outcome.effects?.health ?? 0) < 0;
         assert.equal(Boolean(outcome.death?.text && outcome.death?.epitaph), canKill, `${where}: death text`);

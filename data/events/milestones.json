@@ -17,7 +17,11 @@
         "outcome": {
           "effects": { "sanity": 2 },
           "family": { "marry": "suitorA" },
-          "text": "Les familles discutent de la dot pendant six heures. Vous, vous échangez trois mots. Le soir de la noce, {suitorA} s'installe chez toi avec ses coffres."
+          "texts": [
+            "Les familles discutent de la dot pendant six heures. Vous, vous échangez trois mots. Le soir de la noce, {suitorA} s'installe chez toi avec ses coffres.",
+            "Le notaire compte la dot deux fois. {suitorA} le regarde faire, puis te demande où est sa chambre.",
+            "La noce est longue et très chère, et c'est sa famille qui paie. {suitorA} danse avec tout le monde, et avec toi en dernier."
+          ]
         }
       },
       {
@@ -26,7 +30,11 @@
         "outcome": {
           "effects": { "sanity": 4 },
           "family": { "marry": "suitorB" },
-          "text": "La noce est petite. {suitorB} arrive chez toi avec ses outils et te demande ce qu'il y a à réparer. Le lendemain matin, vous êtes déjà au travail."
+          "texts": [
+            "La noce est petite. {suitorB} arrive chez toi avec ses outils et te demande ce qu'il y a à réparer. Le lendemain matin, vous êtes déjà au travail.",
+            "Vous vous mariez un matin, entre deux journées de travail. {suitorB} garde ses bottes pour la cérémonie. Le toit est réparé avant la fin du mois.",
+            "{suitorB} parle peu et travaille beaucoup. Pendant le repas de noce, vous découvrez que vous détestez les navets tous les deux. C'est un début."
+          ]
         }
       },
       {
@@ -35,7 +43,11 @@
         "outcome": {
           "effects": { "sanity": 8 },
           "family": { "marry": "suitorC" },
-          "text": "Vous riez des mêmes choses depuis le premier jour. {suitorC} n'apporte qu'un manteau et une vieille chèvre. Tes voisins trouvent que tu fais une bêtise."
+          "texts": [
+            "Vous riez des mêmes choses depuis le premier jour. {suitorC} n'apporte qu'un manteau et une vieille chèvre. Tes voisins trouvent que tu fais une bêtise.",
+            "Le prêtre doit vous demander deux fois d'arrêter de rire. {suitorC} n'a pas un sou, et tu ne regrettes rien.",
+            "Vous dansez jusqu'au matin avec trois musiciens ivres. {suitorC} s'installe chez toi avec un chat et une seule chaise."
+          ]
         }
       },
       {
@@ -69,7 +81,11 @@
         "outcome": {
           "effects": { "sanity": 8, "gold": -2 },
           "family": { "birth": 0 },
-          "text": "Tu dis son nom tout haut pour l'essayer. {newborn} ne réagit pas et s'endort."
+          "texts": [
+            "Tu dis son nom tout haut pour l'essayer. {newborn} ne réagit pas et s'endort.",
+            "{newborn} crie pendant six semaines. La septième, toute la rue dort enfin.",
+            "Tu montres {newborn} à tous les voisins. Ils trouvent une ressemblance avec toi. À cet âge, {newborn:il|elle} ressemble surtout à un navet."
+          ]
         }
       },
       {
@@ -77,7 +93,11 @@
         "outcome": {
           "effects": { "sanity": 8, "gold": -2 },
           "family": { "birth": 1 },
-          "text": "Le prêtre écrit le nom {de newborn} dans le registre. Il fait une faute, et tu lui fais recommencer la page."
+          "texts": [
+            "Le prêtre écrit le nom {de newborn} dans le registre. Il fait une faute, et tu lui fais recommencer la page.",
+            "Tu graves le nom {de newborn} sur le berceau. Le bois est dur, et la dernière lettre est de travers.",
+            "{newborn} te serre le doigt très fort. Tu restes {assis|assise} dans le noir sans bouger, jusqu'à ne plus sentir ta jambe."
+          ]
         }
       },
       {
@@ -86,7 +106,10 @@
         "outcome": {
           "effects": { "sanity": 8, "gold": -2, "will": 2 },
           "family": { "birth": 2 },
-          "text": "Tu parles longtemps à {newborn} de la personne qui portait ce nom avant. Tu ne racontes que les bons côtés."
+          "texts": [
+            "Tu parles longtemps à {newborn} de la personne qui portait ce nom avant. Tu ne racontes que les bons côtés.",
+            "Un vieux voisin pleure quand il entend le nom. Il a bien connu la personne qui le portait avant."
+          ]
         }
       }
     ]
@@ -109,7 +132,10 @@
         "outcome": {
           "effects": { "gold": -4 },
           "family": { "school": { "child": "arms" } },
-          "text": "Une ancienne sergente lui apprend à tenir une épée, à tomber et à se relever. {child} rentre tous les soirs avec des bleus et te les montre avec fierté."
+          "texts": [
+            "Une ancienne sergente lui apprend à tenir une épée, à tomber et à se relever. {child} rentre tous les soirs avec des bleus et te les montre avec fierté.",
+            "{child} s'entraîne avec une épée en bois contre les autres élèves, puis contre un arbre. {child:Il|Elle} gagne surtout contre l'arbre."
+          ]
         }
       },
       {
@@ -118,14 +144,20 @@
         "outcome": {
           "effects": { "gold": -4 },
           "family": { "school": { "child": "trade" } },
-          "text": "Tu places {child} chez une marchande de tissus. En quelques mois, {child:il|elle} sait compter, peser et mentir poliment."
+          "texts": [
+            "Tu places {child} chez une marchande de tissus. En quelques mois, {child:il|elle} sait compter, peser et mentir poliment.",
+            "{child} tient les comptes d'un marchand de sel. Le premier mois, {child:il|elle} trouve une erreur. Le deuxième mois, {child:il|elle} comprend que l'erreur était volontaire."
+          ]
         }
       },
       {
         "text": "Le temple",
         "outcome": {
           "family": { "school": { "child": "temple" }, "bond": { "child": -8 } },
-          "text": "Les prêtres prennent les enfants gratuitement. {child} apprend à lire, à prier et à laver les morts. Vous ne vous voyez plus que le dimanche."
+          "texts": [
+            "Les prêtres prennent les enfants gratuitement. {child} apprend à lire, à prier et à laver les morts. Vous ne vous voyez plus que le dimanche.",
+            "{child} se lève avant l'aube pour balayer la poussière du temple. {child:Il|Elle} connaît bientôt tous les noms du cimetière, et vous ne vous voyez plus que le dimanche."
+          ]
         }
       },
       {
@@ -133,7 +165,10 @@
         "outcome": {
           "effects": { "sanity": 3 },
           "family": { "school": { "child": "home" }, "bond": { "child": 14 } },
-          "text": "{child} te suit partout et apprend ce que tu sais faire. Le prêtre trouve que c'est du gâchis."
+          "texts": [
+            "{child} te suit partout et apprend ce que tu sais faire. Le prêtre trouve que c'est du gâchis.",
+            "{child} porte l'eau, coupe le petit bois et te pose des questions toute la journée. Tu connais la moitié des réponses."
+          ]
         }
       }
     ]
@@ -221,7 +256,7 @@
         "failure": {
           "effects": { "sanity": -20, "health": -10 },
           "family": { "dies": "child" },
-          "text": "Tu plonges trois fois et tu ne trouves que de l'eau noire. L'étang rend {child} au printemps.",
+          "text": "Tu plonges trois fois et tu ne trouves que de l'eau noire. {child} s'est {child:noyé|noyée}. On retrouve son corps au printemps, quand la glace fond.",
           "death": {
             "text": "Tu plonges trois fois. La troisième fois, tu ne retrouves pas le trou. On vous enterre au printemps, côte à côte.",
             "epitaph": "{Mort|Morte} sous la glace, avec son enfant."
@@ -238,7 +273,7 @@
         "failure": {
           "effects": { "sanity": -20 },
           "family": { "dies": "child" },
-          "text": "La branche est trop courte. Une main sort de l'eau, puis disparaît. Quand les voisins arrivent avec une corde, il est trop tard."
+          "text": "La branche est trop courte. Une main sort de l'eau, puis disparaît. Quand les voisins arrivent avec une corde, {child} est {child:mort|morte}."
         }
       },
       {
@@ -252,7 +287,7 @@
         "failure": {
           "effects": { "sanity": -20 },
           "family": { "dies": "child" },
-          "text": "La fille du tonnelier plonge deux fois. Elle remonte bleue de froid, les mains vides. Elle refuse ton argent."
+          "text": "La fille du tonnelier plonge deux fois sans rien trouver. La troisième fois, elle ramène {child}, mais {child:il est mort|elle est morte}. Elle refuse ton argent."
         }
       }
     ]
@@ -276,7 +311,7 @@
         "failure": {
           "effects": { "sanity": -20, "corruption": 8 },
           "family": { "dies": "child" },
-          "text": "Tu marches toute la nuit en criant son nom. Au matin, tu trouves son bâton. {child} est un peu plus loin, sous une couche blanche."
+          "text": "Tu marches toute la nuit en criant son nom. Au matin, tu trouves {child} sous la poussière, {child:mort|morte} de froid."
         }
       },
       {
@@ -290,7 +325,7 @@
         "failure": {
           "effects": { "sanity": -20 },
           "family": { "dies": "child" },
-          "text": "Tout le village apporte du bois, et la cloche sonne jusqu'au matin. Personne n'arrive. On retrouve {child} deux jours plus tard."
+          "text": "Tout le village apporte du bois, et la cloche sonne jusqu'au matin. {child} n'arrive pas. On retrouve son corps deux jours plus tard."
         }
       },
       {
@@ -303,7 +338,7 @@
         "failure": {
           "effects": { "sanity": -25 },
           "family": { "dies": "child" },
-          "text": "La tempête dure deux jours. Quand elle s'arrête, tu retrouves {child} à cent pas de la maison."
+          "text": "La tempête dure deux jours. Quand elle s'arrête, tu retrouves {child} à cent pas de la maison, {child:mort|morte} de froid."
         }
       }
     ]
@@ -327,7 +362,7 @@
         "failure": {
           "effects": { "sanity": -20, "corruption": 8 },
           "family": { "dies": "child" },
-          "text": "En haut de la colline, des dizaines de malades regardent la lune. Tu perds {child} de vue au milieu d'eux. Au lever du jour, il n'y a plus que toi."
+          "text": "En haut de la colline, des dizaines de malades regardent la lune. Tu perds {child} de vue au milieu d'eux. Au lever du jour, ils sont tous partis, et tu ne revois jamais {child}."
         }
       },
       {

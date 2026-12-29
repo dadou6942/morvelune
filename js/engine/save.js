@@ -145,7 +145,7 @@ function isCurrent(life, content) {
   if (!isObject(cast) || !isListOf(strangers, (person) => isPerson(person, content)) || !isTextList(names)) return false;
   // Every part of the event must be played by someone.
   if (!Object.keys(event.cast ?? {}).every((role) => findPerson(life, cast[role]))) return false;
-  if (event.texts && !event.texts[variant]) return false;
+  if (!Number.isInteger(variant) || variant < 0) return false;
   return prelude === null
     || (isObject(prelude) && isText(prelude.text) && isChangeList(prelude.changes, content)
       && isNoteList(prelude.notes) && isNoticeList(prelude.notices));

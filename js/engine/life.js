@@ -252,7 +252,7 @@ function openEvent(life, content, { event, cast: given = {}, inherited = false }
   life.result = null;
   life.current = { eventId: event.id, prelude, seized: null, cast: {}, strangers: [], names: [], variant: 0, inherited };
   Object.assign(life.current, castParts(life, content, event.cast, given));
-  if (event.texts) life.current.variant = randomInt(life, 0, event.texts.length - 1);
+  life.current.variant = randomInt(life, 0, 11);
   const newborn = findPerson(life, life.current.cast.newborn);
   if (newborn) life.current.names = proposeNames(life, content, newborn.gender);
   if (effectiveStat(life, content, 'sanity') <= 0 && nextRandom(life) < content.balance.seizeChance) {
@@ -268,10 +268,13 @@ export function withEvent(life, content, eventId, options = {}) {
   return copy;
 }
 
+// Things that come back often have several wordings.
+const wording = ({ text, texts }, variant) => text ?? texts[variant % texts.length];
+
 export function eventText(life, content) {
   const event = currentEvent(life, content);
   const { inherited, variant } = life.current;
-  return tell(life, content, (inherited && event.heirText) || event.text || event.texts[variant]);
+  return tell(life, content, (inherited && event.heirText) || wording(event, variant));
 }
 
 // Everything an outcome does, on a copy for the preview or for real.
@@ -281,8 +284,9 @@ function applyOutcome(life, content, outcome) {
   return { changes: mergeChanges(content, own, changes), notes };
 }
 
-function previewBranch(life, content, outcome) {
+function previewBranch(life, content, outcome, needsGold = 0) {
   const copy = sketch(life);
+  copy.stats.gold = Math.max(copy.stats.gold, needsGold); // a choice still too expensive shows its full price
   const { changes, notes } = applyOutcome(copy, content, outcome);
   return { changes, notes, fatal: isFatal(copy), sequel: Boolean(outcome.schedule) };
 }
@@ -314,11 +318,11 @@ export function listChoices(life, content, event) {
       if (choice.check) {
         option.check = { stat: choice.check.stat ?? null, chance: chanceOf(life, content, choice.check) };
         option.branches = [
-          { kind: 'success', ...previewBranch(life, content, choice.success) },
-          { kind: 'failure', ...previewBranch(life, content, choice.failure) },
+          { kind: 'success', ...previewBranch(life, content, choice.success, choice.needsGold) },
+          { kind: 'failure', ...previewBranch(life, content, choice.failure, choice.needsGold) },
         ];
       } else {
-        option.branches = [{ kind: 'certain', ...previewBranch(life, content, choice.outcome) }];
+        option.branches = [{ kind: 'certain', ...previewBranch(life, content, choice.outcome, choice.needsGold) }];
       }
       return option;
     });
@@ -333,7 +337,7 @@ export function chooseOption(previous, content, index) {
   const event = currentEvent(previous, content);
   const option = listChoices(previous, content, event).find((item) => item.index === index);
   if (!option?.enabled) return previous;
-  const { seized } = previous.current;
+  const { seized, variant } = previous.current;
   if (seized !== null && seized !== index) return previous;
 
   const life = structuredClone(previous);
@@ -353,7 +357,7 @@ export function chooseOption(previous, content, index) {
   // A choice that kills has its own words: they replace the usual ones.
   const pallor = life.stats.corruption >= 100;
   const killed = !pallor && isFatal(life);
-  const lines = [tell(life, content, killed ? outcome.death.text : outcome.text)];
+  const lines = [tell(life, content, killed ? outcome.death.text : wording(outcome, variant))];
   record(life, `${option.text}. ${lines[0]}`, tell(life, content, event.title));
   let fatal = null;
   if (killed) fatal = { epitaph: tell(life, content, outcome.death.epitaph), pallor };

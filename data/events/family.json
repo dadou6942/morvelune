@@ -298,7 +298,7 @@
         "failure": {
           "effects": { "sanity": -20, "reputation": -4 },
           "family": { "dies": "spouse" },
-          "text": "C'est la voisine qui trouve {spouse}, au matin. Elle te l'annonce sans te regarder."
+          "text": "{spouse} meurt pendant la nuit. C'est la voisine qui te l'annonce, sans te regarder."
         }
       }
     ]
@@ -437,7 +437,7 @@
     "title": "Un enfant sur les marches",
     "cast": { "foundling": {} },
     "requires": { "age": [22, 62], "family": { "children": [0, 1] } },
-    "text": "Un enfant a été laissé sur les marches du temple. {foundling:Il|Elle} s'appelle {foundling} et a {foundlingAge}. Les prêtres n'ont plus un seul lit, et ils te demandent si tu as de la place chez toi.",
+    "text": "{foundling:Un petit garçon a été laissé|Une petite fille a été laissée} sur les marches du temple. {foundling:Il|Elle} s'appelle {foundling} et a {foundlingAge}. Les prêtres n'ont plus un seul lit, et ils te demandent si tu as de la place chez toi.",
     "choices": [
       {
         "text": "Prendre {foundling} chez toi",
@@ -702,7 +702,7 @@
   {
     "id": "away_returns",
     "repeat": 4,
-    "weight": 18,
+    "weight": 60,
     "title": "{away} frappe à la porte",
     "cast": { "away": {} },
     "text": "{away} est {away:parti|partie} {away:fâché|fâchée} il y a longtemps. Ce soir, {away:il|elle} attend devant ta porte, sous la pluie, avec un seul sac.",
@@ -887,7 +887,7 @@
         },
         "failure": {
           "effects": { "sanity": -11 },
-          "text": "{Parent} se lève, et tu as de nouveau six ans. Tu t'excuses et tu vas te coucher sans manger."
+          "text": "{Parent} se lève sans rien dire, et tu te sens redevenir un enfant. Tu t'excuses et tu vas te coucher sans manger."
         }
       },
       {
