@@ -3,6 +3,7 @@
 
 import { pick, randomInt } from './rng.js';
 import { clamp, healthCap } from './stats.js';
+import { inheritGear } from './gear.js';
 import { childrenOf, findPerson, livingChildren, newFamily, TALENTS } from './family.js';
 
 const byId = (list, id) => list.find((item) => item.id === id);
@@ -159,6 +160,9 @@ export function startHeirLife(previous, content, heirId, tell) {
     news: [],
     death: null,
     home: homeOf(dead, heir),
+    gear: inheritGear(dead.gear, heir),
+    battles: { fought: 0, won: 0 },
+    fight: null,
     family: familyOf(dead, content, heir),
     lineage: {
       generation: generation + 1,

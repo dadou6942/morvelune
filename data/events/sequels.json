@@ -199,5 +199,86 @@
         }
       }
     ]
+  },
+  {
+    "id": "avenger",
+    "title": "La fille du mort",
+    "text": "Quelqu'un donne un grand coup de hache dans ta porte. C'est une jeune femme. Il y a des années, tu as tué son père alors qu'il se rendait. Elle était petite, et on lui a dit ton nom.",
+    "heirText": "Quelqu'un donne un grand coup de hache dans ta porte. C'est une jeune femme. Il y a des années, {parent} a tué son père alors qu'il se rendait. Elle sait que {parent} est {parent:mort|morte}. Elle est venue quand même.",
+    "choices": [
+      {
+        "text": "Te battre",
+        "outcome": {
+          "text": "Tu sors dans la cour. Elle ne dit rien et elle serre sa hache.",
+          "fight": {
+            "foe": "avenger",
+            "win": {
+              "effects": { "will": 2 },
+              "text": "Le soir, tu bouches le trou que sa hache a fait dans ta porte."
+            },
+            "fled": {
+              "effects": { "reputation": -4, "gold": -6 },
+              "text": "Tu passes par l'étable et tu dors dans les bois. Elle casse tes meubles, attend deux jours et s'en va."
+            }
+          }
+        }
+      },
+      {
+        "text": "Lui demander pardon",
+        "check": { "stat": "will", "difficulty": 54 },
+        "success": {
+          "effects": { "sanity": 8, "reputation": 3, "will": 3 },
+          "text": "Tu te mets à genoux et tu dis tout, sans chercher d'excuse. Elle pleure de colère. Au matin, elle est partie, et elle a laissé la hache."
+        },
+        "failure": {
+          "text": "Elle t'écoute jusqu'au bout. Puis elle dit que son père aussi était à genoux.",
+          "fight": {
+            "foe": "avenger",
+            "momentum": -10,
+            "win": {
+              "effects": { "will": 2 },
+              "text": "Le soir, tu bouches le trou que sa hache a fait dans ta porte."
+            }
+          }
+        }
+      },
+      {
+        "text": "Lui donner 15 pièces pour sa famille",
+        "needsGold": 15,
+        "outcome": {
+          "effects": { "gold": -15, "sanity": -4 },
+          "text": "Elle regarde l'argent longtemps. Elle a deux frères à nourrir. Elle le prend et te dit qu'elle aurait préféré te tuer."
+        }
+      }
+    ]
+  },
+  {
+    "id": "spared_returns",
+    "title": "L'homme que tu as épargné",
+    "text": "Un homme en manteau propre frappe à ta porte. Il y a des années, il t'a {attaqué|attaquée}, tu l'as battu et tu l'as laissé partir. Il est devenu percepteur. Il voudrait te remercier.",
+    "heirText": "Un homme en manteau propre frappe à ta porte. Il y a des années, il a attaqué {parent}, qui l'a battu et l'a laissé partir. Il est devenu percepteur. Il voudrait remercier la famille.",
+    "choices": [
+      {
+        "text": "Accepter son argent",
+        "outcome": {
+          "effects": { "gold": 12 },
+          "text": "Il te donne 12 pièces dans une bourse du royaume. Tu ne demandes pas à qui elles étaient."
+        }
+      },
+      {
+        "text": "Lui demander d'oublier le village cette année",
+        "outcome": {
+          "effects": { "reputation": 14 },
+          "text": "Aucun percepteur ne vient cet hiver-là. Quand les voisins apprennent pourquoi, ils t'apportent des œufs et du bois."
+        }
+      },
+      {
+        "text": "L'inviter à table",
+        "outcome": {
+          "effects": { "sanity": 9, "gold": -1 },
+          "text": "Il parle de sa femme et de ses deux enfants. Sans toi, dit-il, aucun des trois ne mangerait ce soir. Vous restez à table jusque tard."
+        }
+      }
+    ]
   }
 ]

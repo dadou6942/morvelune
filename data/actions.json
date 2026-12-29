@@ -102,5 +102,21 @@
       "Tu passes l'hiver à la maison. Vous jouez aux osselets et vous vous disputez pour les couvertures.",
       "Tu soignes les rhumes, tu recouds les manteaux et tu écoutes les plaintes de chacun."
     ]
+  },
+  {
+    "id": "hunt",
+    "name": "Chasser les morts",
+    "requires": { "age": [16, 120] },
+    "effects": { "strength": 2 },
+    "trained": ["strength"],
+    "opens": "hunt",
+    "hint": "Tu vois l'ennemi avant de décider",
+    "texts": [
+      "Tu demandes aux prêtres quels morts posent problème. Ils ont une liste.",
+      "Tu dors dans les cimetières et tu écoutes ce qui bouge.",
+      "Tu vas de village en village et tu demandes qui ne reste pas enterré.",
+      "Tu suis les traces de pas qui partent des tombes.",
+      "Tu accroches une affiche à la taverne : « Je m'occupe des morts. » On vient vite te voir."
+    ]
   }
 ]

@@ -1,0 +1,374 @@
+[
+  {
+    "id": "hunt_baudry",
+    "stage": "hunt",
+    "title": "Le vieux Baudry",
+    "weight": 12,
+    "text": "Le vieux Baudry est mort mardi. Depuis jeudi, il est assis à sa place à la taverne et il pousse les clients qui s'approchent. Sa femme t'offre 5 pièces pour le ramener au cimetière.",
+    "choices": [
+      {
+        "text": "Le sortir de force",
+        "outcome": {
+          "text": "Tu lui poses la main sur l'épaule. Il n'aime pas ça.",
+          "fight": {
+            "foe": "old_baudry",
+            "win": {
+              "effects": { "gold": 5, "reputation": 2, "sanity": -2 },
+              "text": "Sa femme te donne 5 pièces et reste assise avec lui jusqu'au soir. Le lendemain, on l'enterre pour la deuxième fois."
+            }
+          }
+        }
+      },
+      {
+        "text": "Lui payer à boire d'abord",
+        "needsGold": 1,
+        "check": { "stat": "will", "difficulty": 40 },
+        "success": {
+          "effects": { "gold": 4, "reputation": 3, "sanity": 4 },
+          "text": "Tu poses un verre devant lui et tu lui parles de la pluie pendant une heure. Il te suit jusqu'au cimetière sans un mot. Sa femme te paie."
+        },
+        "failure": {
+          "effects": { "gold": -1 },
+          "text": "Il boit ton verre, puis il te montre la porte. Tu n'as pas le cœur d'insister."
+        }
+      },
+      {
+        "text": "Le laisser là",
+        "outcome": { "text": "Le patron déplace les autres tables. À Noël, on lui met un chapeau." }
+      }
+    ]
+  },
+  {
+    "id": "hunt_shovel",
+    "stage": "hunt",
+    "title": "Le fossoyeur du haut",
+    "weight": 12,
+    "text": "Au cimetière du haut, un mort s'est relevé avec sa pelle. C'était le fossoyeur. Il ouvre les tombes une par une, et le prêtre offre 8 pièces pour qu'il arrête.",
+    "choices": [
+      {
+        "text": "L'attaquer",
+        "outcome": {
+          "text": "Tu passes la grille. Il est dans un trou jusqu'à la taille, et il en sort en te voyant.",
+          "fight": {
+            "foe": "dead_shovel",
+            "win": {
+              "effects": { "gold": 8, "reputation": 3, "strength": 2 },
+              "text": "Le prêtre te donne 8 pièces. Il t'en propose une de plus si tu creuses le nouveau trou."
+            }
+          }
+        }
+      },
+      {
+        "text": "Attaquer par surprise",
+        "check": { "stat": "cunning", "difficulty": 40 },
+        "success": {
+          "text": "Tu attends qu'il soit au fond d'un trou, et tu frappes d'en haut.",
+          "fight": {
+            "foe": "dead_shovel",
+            "weakened": 0.35,
+            "win": {
+              "effects": { "gold": 8, "reputation": 3, "strength": 2 },
+              "text": "Le prêtre te donne 8 pièces. Il t'en propose une de plus si tu creuses le nouveau trou."
+            }
+          }
+        },
+        "failure": {
+          "text": "Une branche casse sous ton pied. Il se retourne, la pelle déjà levée.",
+          "fight": {
+            "foe": "dead_shovel",
+            "momentum": -10,
+            "win": {
+              "effects": { "gold": 8, "reputation": 3, "strength": 2 },
+              "text": "Le prêtre te donne 8 pièces. Il t'en propose une de plus si tu creuses le nouveau trou."
+            }
+          }
+        }
+      },
+      {
+        "text": "Rentrer chez toi",
+        "outcome": {
+          "text": "Tu regardes par-dessus le mur, tu comptes les tombes ouvertes et tu décides que 8 pièces ne suffisent pas."
+        }
+      }
+    ]
+  },
+  {
+    "id": "hunt_bride",
+    "stage": "hunt",
+    "title": "La mariée",
+    "weight": 10,
+    "text": "Une femme est morte le jour de ses noces. Depuis, elle entre la nuit dans les maisons et prend la main des dormeurs, pour retrouver son alliance. Deux hommes sont morts de froid dans ses bras. Le village offre 10 pièces.",
+    "choices": [
+      {
+        "text": "L'attendre dans une maison vide",
+        "outcome": {
+          "text": "Tu t'allonges tout {habillé|habillée}. Vers minuit, la porte s'ouvre.",
+          "fight": {
+            "foe": "dead_bride",
+            "win": {
+              "effects": { "gold": 10, "reputation": 4, "will": 2 },
+              "text": "Tu trouves l'alliance au fond de sa poche et tu la lui passes au doigt. Le village te paie 10 pièces."
+            }
+          }
+        }
+      },
+      {
+        "text": "Attaquer par surprise",
+        "check": { "stat": "cunning", "difficulty": 44 },
+        "success": {
+          "text": "Tu mets une bague en cuivre à ton doigt. Pendant qu'elle la regarde, tu frappes.",
+          "fight": {
+            "foe": "dead_bride",
+            "weakened": 0.35,
+            "win": {
+              "effects": { "gold": 10, "reputation": 4, "will": 2 },
+              "text": "Tu trouves l'alliance au fond de sa poche et tu la lui passes au doigt. Le village te paie 10 pièces."
+            }
+          }
+        },
+        "failure": {
+          "text": "Tu t'endors avant minuit. C'est sa main qui te réveille.",
+          "fight": {
+            "foe": "dead_bride",
+            "momentum": -10,
+            "win": {
+              "effects": { "gold": 10, "reputation": 4, "will": 2 },
+              "text": "Tu trouves l'alliance au fond de sa poche et tu la lui passes au doigt. Le village te paie 10 pièces."
+            }
+          }
+        }
+      },
+      {
+        "text": "Rentrer chez toi",
+        "outcome": { "text": "Tu rentres et tu dors avec des gants tout l'hiver." }
+      }
+    ]
+  },
+  {
+    "id": "hunt_drowned",
+    "stage": "hunt",
+    "title": "Le noyé du moulin",
+    "weight": 10,
+    "text": "Toutes les nuits, un noyé sort de la rivière et s'assoit dans la cuisine du meunier. Il est très lourd et il laisse de l'eau partout. Le meunier offre 11 pièces et n'a pas dormi depuis dix jours.",
+    "choices": [
+      {
+        "text": "L'attendre sur la berge",
+        "outcome": {
+          "text": "Il sort de l'eau un peu après minuit, avec des herbes dans la bouche, et marche droit sur toi.",
+          "fight": {
+            "foe": "drowned",
+            "win": {
+              "effects": { "gold": 11, "reputation": 3, "strength": 2 },
+              "text": "Le meunier te donne 11 pièces et change toutes ses serrures."
+            }
+          }
+        }
+      },
+      {
+        "text": "Attaquer par surprise",
+        "check": { "stat": "cunning", "difficulty": 38 },
+        "success": {
+          "text": "Tu tends une corde entre deux arbres. Il tombe de tout son long, et tu lui sautes dessus.",
+          "fight": {
+            "foe": "drowned",
+            "weakened": 0.35,
+            "win": {
+              "effects": { "gold": 11, "reputation": 3, "strength": 2 },
+              "text": "Le meunier te donne 11 pièces et change toutes ses serrures."
+            }
+          }
+        },
+        "failure": {
+          "text": "Tu tends une corde entre deux arbres. C'est toi qui marches dedans.",
+          "fight": {
+            "foe": "drowned",
+            "momentum": -10,
+            "win": {
+              "effects": { "gold": 11, "reputation": 3, "strength": 2 },
+              "text": "Le meunier te donne 11 pièces et change toutes ses serrures."
+            }
+          }
+        }
+      },
+      {
+        "text": "Rentrer chez toi",
+        "outcome": { "text": "Tu conseilles au meunier de déménager la cuisine. Il te claque la porte au nez." }
+      }
+    ]
+  },
+  {
+    "id": "hunt_headsman",
+    "stage": "hunt",
+    "title": "Le bourreau du lundi",
+    "weight": 6,
+    "requires": { "age": [18, 120] },
+    "text": "Le bourreau est mort en septembre. Tous les lundis, il revient sur la place avec sa hache et il prend la première personne qu'il attrape. Quatre personnes ont été décapitées. Le bailli offre 18 pièces.",
+    "choices": [
+      {
+        "text": "L'attendre sur la place",
+        "outcome": {
+          "text": "Lundi, au petit jour, il monte sur l'estrade et il installe son panier. Puis il te voit.",
+          "fight": {
+            "foe": "headsman",
+            "win": {
+              "effects": { "gold": 18, "reputation": 7, "strength": 2 },
+              "text": "Le bailli te paie 18 pièces. Il te demande aussi si tu cherches une place fixe, puisque celle du bourreau est libre."
+            }
+          }
+        }
+      },
+      {
+        "text": "Attaquer par surprise",
+        "check": { "stat": "cunning", "difficulty": 50 },
+        "success": {
+          "text": "Tu te caches sous l'estrade et tu frappes ses jambes entre deux planches.",
+          "fight": {
+            "foe": "headsman",
+            "weakened": 0.35,
+            "win": {
+              "effects": { "gold": 18, "reputation": 7, "strength": 2 },
+              "text": "Le bailli te paie 18 pièces. Il te demande aussi si tu cherches une place fixe, puisque celle du bourreau est libre."
+            }
+          }
+        },
+        "failure": {
+          "text": "Tu te caches sous l'estrade. Il soulève la planche et te sort par le col.",
+          "fight": {
+            "foe": "headsman",
+            "momentum": -10,
+            "win": {
+              "effects": { "gold": 18, "reputation": 7, "strength": 2 },
+              "text": "Le bailli te paie 18 pièces. Il te demande aussi si tu cherches une place fixe, puisque celle du bourreau est libre."
+            }
+          }
+        }
+      },
+      {
+        "text": "Rentrer chez toi",
+        "outcome": {
+          "effects": { "reputation": -1 },
+          "text": "Tu évites la place le lundi, comme tout le monde. Le mois suivant, il y a deux morts de plus."
+        }
+      }
+    ]
+  },
+  {
+    "id": "hunt_knight",
+    "stage": "hunt",
+    "title": "Le chevalier gelé",
+    "weight": 3,
+    "requires": { "age": [20, 120] },
+    "text": "Un chevalier est sorti du lac gelé. Personne ne reconnaît les couleurs de son bouclier. Il se tient sur la route, salue les voyageurs et les tue. Il en est à onze. Les familles offrent 15 pièces, et on dit que son épée vaut bien plus.",
+    "choices": [
+      {
+        "text": "Le défier",
+        "outcome": {
+          "text": "Il retire un glaçon de son casque et se met en garde. Derrière la visière, il n'y a rien.",
+          "fight": {
+            "foe": "ice_knight",
+            "win": {
+              "effects": { "gold": 15, "reputation": 18, "will": 3 },
+              "gear": "ice_sword",
+              "text": "Tu rapportes l'épée et tu gardes 15 pièces données par les familles des morts. Même à côté du feu, la lame reste froide."
+            }
+          }
+        }
+      },
+      {
+        "text": "Attaquer par surprise",
+        "check": { "stat": "cunning", "difficulty": 58 },
+        "success": {
+          "text": "Tu allumes un grand feu au bord de la route. Il s'en approche, et son armure commence à craquer.",
+          "fight": {
+            "foe": "ice_knight",
+            "weakened": 0.25,
+            "win": {
+              "effects": { "gold": 15, "reputation": 18, "will": 3 },
+              "gear": "ice_sword",
+              "text": "Tu rapportes l'épée et tu gardes 15 pièces données par les familles des morts. Même à côté du feu, la lame reste froide."
+            }
+          }
+        },
+        "failure": {
+          "text": "Il attend que tu sortes de ta cachette, te salue et lève son épée.",
+          "fight": {
+            "foe": "ice_knight",
+            "momentum": -10,
+            "win": {
+              "effects": { "gold": 15, "reputation": 18, "will": 3 },
+              "gear": "ice_sword",
+              "text": "Tu rapportes l'épée et tu gardes 15 pièces données par les familles des morts. Même à côté du feu, la lame reste froide."
+            }
+          }
+        }
+      },
+      {
+        "text": "Faire demi-tour",
+        "outcome": {
+          "effects": { "sanity": -2 },
+          "text": "Tu fais demi-tour. Il te salue de loin, et tu lui rends son salut sans savoir pourquoi."
+        }
+      }
+    ]
+  },
+  {
+    "id": "hunt_giant",
+    "stage": "hunt",
+    "title": "Le géant de poussière",
+    "weight": 3,
+    "requires": { "age": [20, 120] },
+    "text": "Depuis des années, on jette la poussière des toits dans la vieille carrière. Ce matin, le tas s'est levé. Il est plus haut que le clocher et il marche vers le village. Trois villages offrent 30 pièces à qui l'arrêtera.",
+    "choices": [
+      {
+        "text": "Lui couper la route",
+        "outcome": {
+          "text": "Tu te plantes au milieu du chemin. Il met longtemps à te remarquer.",
+          "fight": {
+            "foe": "chalk_giant",
+            "win": {
+              "effects": { "gold": 30, "reputation": 22, "will": 4 },
+              "text": "Trois villages se cotisent pour te payer 30 pièces. Ils te demandent aussi de balayer."
+            }
+          }
+        }
+      },
+      {
+        "text": "Le faire passer par la rivière",
+        "check": { "stat": "cunning", "difficulty": 56 },
+        "success": {
+          "text": "Tu cours devant lui avec une torche, jusqu'au gué. L'eau lui mange les deux pieds, et il tombe à genoux.",
+          "fight": {
+            "foe": "chalk_giant",
+            "weakened": 0.45,
+            "win": {
+              "effects": { "gold": 30, "reputation": 22, "will": 4 },
+              "text": "Trois villages se cotisent pour te payer 30 pièces. Ils te demandent aussi de balayer."
+            }
+          }
+        },
+        "failure": {
+          "text": "Il enjambe la rivière, et tu te retrouves devant lui, les pieds dans l'eau.",
+          "fight": {
+            "foe": "chalk_giant",
+            "momentum": -10,
+            "win": {
+              "effects": { "gold": 30, "reputation": 22, "will": 4 },
+              "text": "Trois villages se cotisent pour te payer 30 pièces. Ils te demandent aussi de balayer."
+            }
+          }
+        }
+      },
+      {
+        "text": "Aider les gens à partir",
+        "outcome": {
+          "effects": { "reputation": 8, "health": -1 },
+          "text": "Tu portes des enfants et des poules jusqu'à la nuit. Le géant écrase onze maisons, puis la pluie le fait fondre.",
+          "death": {
+            "text": "Tu portes des enfants et des poules jusqu'à la nuit. Quand tout le monde est à l'abri, ton cœur lâche.",
+            "epitaph": "{Mort|Morte} en mettant tout un village à l'abri."
+          }
+        }
+      }
+    ]
+  }
+]

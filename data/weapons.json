@@ -1,0 +1,71 @@
+[
+  { "id": "fists", "bare": true, "name": "Tes poings", "noun": "tes poings", "damage": 4 },
+  {
+    "id": "knife",
+    "name": "Couteau de cuisine",
+    "noun": "ton couteau",
+    "price": 4,
+    "damage": 6,
+    "bonus": { "feint": 6 }
+  },
+  { "id": "cudgel", "name": "Gourdin clouté", "noun": "ton gourdin", "price": 7, "damage": 8 },
+  {
+    "id": "spade",
+    "name": "Pelle de fossoyeur",
+    "noun": "ta pelle",
+    "price": 10,
+    "damage": 7,
+    "versus": { "dead": 4 }
+  },
+  {
+    "id": "spear",
+    "name": "Lance de la milice",
+    "noun": "ta lance",
+    "price": 14,
+    "damage": 8,
+    "bonus": { "parry": 10 }
+  },
+  { "id": "axe", "name": "Hache de bûcheron", "noun": "ta hache", "price": 16, "damage": 11 },
+  {
+    "id": "scythe",
+    "name": "Faux redressée",
+    "noun": "ta faux",
+    "price": 18,
+    "damage": 14,
+    "bonus": { "strike": -7 }
+  },
+  { "id": "sword", "name": "Épée", "noun": "ton épée", "price": 28, "damage": 12, "bonus": { "parry": 5 } },
+  {
+    "id": "rapier",
+    "name": "Rapière",
+    "noun": "ta rapière",
+    "price": 32,
+    "damage": 10,
+    "bonus": { "feint": 14 }
+  },
+  {
+    "id": "hammer",
+    "name": "Marteau de guerre",
+    "noun": "ton marteau",
+    "price": 36,
+    "damage": 17,
+    "bonus": { "strike": -5, "feint": -5 }
+  },
+  {
+    "id": "rusty_sword",
+    "name": "Épée rouillée",
+    "noun": "ton épée",
+    "price": 12,
+    "found": true,
+    "damage": 9
+  },
+  {
+    "id": "ice_sword",
+    "name": "Épée du chevalier gelé",
+    "noun": "ton épée",
+    "price": 80,
+    "found": true,
+    "damage": 18,
+    "bonus": { "parry": 5 }
+  }
+]

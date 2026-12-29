@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { adult, content, newLife, withFamily } from './helpers.js';
 import { parseSave, SAVE_VERSION, serializeLife } from '../js/engine/save.js';
-import { chooseAction, chooseOption, currentEvent, listActions, listChoices, proceed } from '../js/engine/life.js';
+import { chooseAction, chooseOption, currentEvent, listActions, listChoices, proceed, withEvent } from '../js/engine/life.js';
 
 const edited = (change) => {
   const data = JSON.parse(serializeLife(newLife()));
@@ -56,6 +56,54 @@ test('lives begun before families existed go on, and may marry', () => {
     assert.ok(listActions({ ...life, age: 20 }, content).some((action) => action.id === 'match'));
     assert.ok(chooseAction(life, content, 'rest').age >= life.age);
   }
+});
+
+test('lives begun before fights existed go on, with bare hands', () => {
+  const old = JSON.parse(readFileSync(new URL('./v2-saves.json', import.meta.url), 'utf8'));
+  for (const save of old) {
+    const { life, error } = parseSave(JSON.stringify(save), content);
+    assert.equal(error, undefined, save.life.phase);
+    assert.deepEqual(life.stats, save.life.stats);
+    assert.deepEqual(life.gear, { weapon: null, armour: null });
+    assert.deepEqual(parseSave(serializeLife(life), content).life, life);
+    if (life.phase === 'event') {
+      const options = listChoices(life, content, currentEvent(life, content));
+      const fight = options.find((option) => option.branches.some((branch) => branch.foe));
+      if (fight) assert.equal(chooseOption(life, content, fight.index).phase, 'fight');
+    }
+  }
+});
+
+test('doctored fights and weapons are refused', () => {
+  let life = adult();
+  life.gear = { weapon: { id: 'axe', kills: 2, bearers: ['Aldric'] }, armour: { id: 'leather' } };
+  life = chooseOption(withEvent(life, content, 'hanged_wood'), content, 1);
+  const parse = (change) => {
+    const data = JSON.parse(serializeLife(life));
+    change(data.life);
+    return parseSave(JSON.stringify(data), content);
+  };
+  assert.equal(life.phase, 'fight');
+  assert.deepEqual(parse(() => {}).life, life);
+  const changes = [
+    (l) => { l.fight = null; },
+    (l) => { l.fight.moves = [0, 99]; },
+    (l) => { l.fight.vigor = 9999; },
+    (l) => { l.fight.vigor = 0; },
+    (l) => { l.fight.stage = 'mercy'; },
+    (l) => { l.fight.stage = 'nap'; },
+    (l) => { l.fight.index = 0; },
+    (l) => { l.fight.lines = [{}]; },
+    (l) => { l.current = null; },
+    (l) => { l.phase = 'actions'; l.result = null; },
+    (l) => { l.gear.weapon.id = 'fists'; },
+    (l) => { l.gear.weapon.id = 'lightsaber'; },
+    (l) => { l.gear.weapon.bearers = []; },
+    (l) => { l.gear.armour = 'leather'; },
+    (l) => { delete l.gear; },
+    (l) => { l.battles.won = -1; },
+  ];
+  for (const change of changes) assert.equal(parse(change).error, 'invalid', String(change));
 });
 
 test('damaged or doctored families are refused', () => {

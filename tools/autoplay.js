@@ -1,9 +1,10 @@
 // Plays whole lives without a page. Used by the balance report and by the tests.
 
 import {
-  chooseAction, chooseOption, createLife, currentEvent, listActions, listChoices, previewAction, previewUpkeep, proceed, succeed,
+  chooseAction, chooseInFight, chooseOption, createLife, currentEvent, fightOptions, listActions, listChoices, previewAction, previewUpkeep, proceed, succeed,
 } from '../js/engine/life.js';
 import { birthChanceWith, household } from '../js/engine/family.js';
+import { buyGear, smithOffers } from '../js/engine/gear.js';
 import { heirsOf, heirStats } from '../js/engine/lineage.js';
 
 const pickFrom = (list, random) => list[Math.floor(random() * list.length)];
@@ -28,7 +29,41 @@ const familyWorth = (notes) => notes.reduce((total, { delta, good }) => total + 
 function branchValue(branch, life) {
   const worth = { ...WORTH, health: life.stats.health < 35 ? 2.5 : 1, sanity: life.stats.sanity < 25 ? 1.5 : 0.5 };
   const sum = branch.changes.reduce((total, { stat, delta }) => total + delta * worth[stat], 0);
-  return branch.fatal ? -400 : sum + familyWorth(branch.notes);
+  return branch.fatal ? -400 : sum + familyWorth(branch.notes) + (branch.foe ? fightWorth(branch.foe, life) : 0);
+}
+
+// Is this fight worth it? A guess, from what the game says before it starts.
+function fightWorth({ blowsToWin, worst, prize }, life) {
+  const cost = blowsToWin * worst * 0.8;
+  return cost > life.stats.health * 0.7 ? -150 : prize.changes.reduce((sum, { stat, delta }) => sum + delta * WORTH[stat], 0) - cost;
+}
+
+// One round, played with common sense: wound the foe, stay alive, leave in time.
+function roundValue({ check, branches }, life) {
+  const valueOf = ({ changes, notes, ending, fatal }) => {
+    if (fatal) return -400;
+    const health = changes.find(({ stat }) => stat === 'health')?.delta ?? 0;
+    const wound = notes.filter(({ delta }) => delta < 0).reduce((sum, { delta }) => sum - delta, 0);
+    const end = { won: 40, calmed: 60, fled: -45, yielded: -50 }[ending] ?? 0;
+    const ready = notes.some(({ text, delta }) => delta === null && text.startsWith('Prochain')) ? 9 : 0;
+    return end + health + 2.3 * wound + ready;
+  };
+  if (!check) return valueOf(branches[0]);
+  const p = check.chance / 100;
+  return p * valueOf(branches[0]) + (1 - p) * valueOf(branches[1]);
+}
+
+function fightWell(life, options, random) {
+  if (life.fight.stage === 'mercy') return pickFrom(options, random);
+  return best(options, (option) => roundValue(option, life));
+}
+
+// A better weapon or armour, as long as there is enough left to eat.
+function buyWell(life, content) {
+  const offer = smithOffers(life, content)
+    .filter(({ enabled, item, old, cost }) => enabled && item.price > (old?.price ?? 0) && life.stats.gold - cost >= 8)
+    .sort((a, b) => b.item.price - a.item.price)[0];
+  return offer?.item.id ?? null;
 }
 
 function optionValue(option, life) {
@@ -45,6 +80,8 @@ export const players = {
   random: {
     action: (life, content, random) => pickFrom(listActions(life, content), random).id,
     option: (life, options, random) => pickFrom(options, random),
+    fight: (life, options, random) => pickFrom(options, random),
+    buy: (life, content, random) => (random() < 0.2 ? pickFrom(smithOffers(life, content).filter((offer) => offer.enabled), random)?.item.id : null),
     heir: (heirs, random) => pickFrom(heirs, random),
   },
   careful: {
@@ -58,6 +95,7 @@ export const players = {
       const kin = household(life);
       if (life.age >= 19 && life.age < 40 && !life.family.spouse) return 'match';
       if (kin.some((person) => person.bond < 32)) return 'kin';
+      if (life.gear.weapon && life.age >= content.combat.minAge && stats.health > 55 && random() < 0.15) return 'hunt';
       if (stats.gold < 16) return 'work';
       return pickFrom(['train', 'study', 'pray', 'work'], random);
     },
@@ -66,6 +104,8 @@ export const players = {
       if (suitors.length > 1) return best(suitors, ({ person }) => birthChanceWith(life, content, person) + person.bond / 5 + person.dowry);
       return best(options, (option) => optionValue(option, life));
     },
+    fight: fightWell,
+    buy: buyWell,
     heir: (heirs, random, statsOf) => best(heirs, (heir) => (heir.state === 'home' ? 30 : 0) - Math.abs(heir.age - 22) + statsOf(heir).gold),
   },
 };
@@ -79,11 +119,16 @@ export function playLife(content, { player = players.random, random = Math.rando
     onStep?.(life);
     const before = life;
     if (life.phase === 'actions') {
+      const wanted = life.age >= content.combat.minAge ? player.buy(life, content, random) : null;
+      if (wanted) life = buyGear(life, content, wanted);
       life = chooseAction(life, content, player.action(life, content, random));
     } else if (life.phase === 'event') {
       const options = listChoices(life, content, currentEvent(life, content))
         .filter((option) => option.enabled && (life.current.seized === null || life.current.seized === option.index));
       life = chooseOption(life, content, player.option(life, options, random, content).index);
+    } else if (life.phase === 'fight') {
+      const options = fightOptions(life, content);
+      life = chooseInFight(life, content, player.fight(life, options, random).index);
     } else {
       life = proceed(life, content);
     }
