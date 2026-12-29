@@ -716,7 +716,7 @@
     "id": "hanged_wood",
     "title": "Le bois des pendus",
     "repeat": 11,
-    "weight": 14,
+    "weight": 19,
     "requires": { "age": [16, 70] },
     "text": "Tu traverses le bois des pendus avant la nuit. Un homme sort de derrière un arbre avec un gourdin. Il veut ta bourse, et il a l'air d'avoir faim.",
     "choices": [
@@ -763,6 +763,7 @@
     "id": "stray_dog",
     "title": "Le tueur de moutons",
     "repeat": 15,
+    "weight": 15,
     "requires": { "age": [16, 70] },
     "text": "Un chien errant tue les moutons du village depuis trois semaines. Il est énorme et il lui manque une oreille. Hier, il a mordu un enfant. Le berger cherche quelqu'un pour l'abattre.",
     "choices": [
@@ -810,6 +811,7 @@
   {
     "id": "sow_escape",
     "title": "La truie du meunier",
+    "weight": 15,
     "requires": { "age": [16, 70] },
     "text": "La truie du meunier s'est échappée. Elle pèse plus de deux cents kilos. Elle a mangé le chien, les poules et une partie du valet. Le meunier s'est enfermé dans le moulin et demande de l'aide par la fenêtre.",
     "choices": [
@@ -858,6 +860,7 @@
     "id": "fair_wrestler",
     "title": "Le lutteur de la foire",
     "repeat": 12,
+    "weight": 15,
     "requires": { "age": [16, 55] },
     "text": "À la foire, un lutteur offre 12 pièces à qui le fera tomber. Il a battu tous les hommes du canton et un petit cheval. Il mange un jambon en attendant le suivant.",
     "choices": [
@@ -900,7 +903,7 @@
     "id": "road_dead",
     "title": "Le mort à la pelle",
     "repeat": 14,
-    "weight": 14,
+    "weight": 19,
     "requires": { "age": [16, 70], "armed": true },
     "text": "Un mort marche au milieu de la route avec une pelle. Il a déjà frappé deux voyageurs. Tout le village te regarde, parce que tu es la seule personne à avoir une arme.",
     "choices": [
@@ -948,7 +951,7 @@
   {
     "id": "duellist_list",
     "title": "Le carnet du duelliste",
-    "weight": 16,
+    "weight": 20,
     "requires": { "age": [18, 60], "won": 2 },
     "text": "Un homme bien habillé demande à te voir. Il a entendu parler de tes combats. Il a tué trente et une personnes en duel et il note leurs noms dans un carnet. Il voudrait savoir comment s'écrit le tien.",
     "choices": [

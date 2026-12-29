@@ -17,16 +17,19 @@ for (const [name, player] of Object.entries(players)) {
   const causes = {};
   const seen = {};
   const totals = { taps: 0, events: 0 };
-  const finals = {};
+  const fights = { fought: 0, won: 0, deaths: 0 };
   const stats = { 20: [], 35: [], 50: [] };
   let seized = 0;
   for (let i = 0; i < count; i += 1) {
     const life = playLife(content, { player, onStep: (step) => {
       totals.taps += 1;
+      if (step.phase === 'outcome' && step.result.kind === 'lost') fights.deaths += 1;
       if (step.phase === 'event' && step.current.seized !== null) seized += 1;
       if (step.phase === 'actions' && stats[step.age]) stats[step.age].push(step.stats);
     } });
     ages.push(life.age);
+    fights.fought += life.battles.fought;
+    fights.won += life.battles.won;
     (byRace[life.character.race] ??= []).push(life.age);
     causes[life.death.epitaph] = (causes[life.death.epitaph] ?? 0) + 1;
     for (const id of Object.keys(life.seen)) seen[id] = (seen[id] ?? 0) + 1;
@@ -42,6 +45,8 @@ for (const [name, player] of Object.entries(players)) {
   }
   console.log('taps per life:', Math.round(totals.taps / count), ' titled entries per life:', (totals.events / count).toFixed(1),
     ' seized choices per life:', (seized / count).toFixed(2));
+  console.log('fights per life:', (fights.fought / count).toFixed(2), ' won:', `${Math.round(100 * fights.won / Math.max(1, fights.fought))} %`,
+    ' deaths in a fight:', percent(fights.deaths).trim());
   for (const [age, list] of Object.entries(stats)) {
     if (!list.length) continue;
     const mean = (id) => Math.round(list.reduce((sum, s) => sum + s[id], 0) / list.length);

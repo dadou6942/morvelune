@@ -19,7 +19,7 @@
       },
       { "text": "Le chien tourne autour de toi et vise tes mollets.", "harm": 11, "strike": 8, "parry": -8 },
       {
-        "text": "Le chien s'arrête et lèche ton sang par terre.",
+        "text": "Le chien s'arrête pour lécher une vieille plaie à sa patte.",
         "harm": 0,
         "weight": 5,
         "strike": 15,

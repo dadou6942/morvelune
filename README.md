@@ -6,7 +6,7 @@ Morvelune est un jeu à choix qui se joue dans le navigateur. On y vit la vie d'
 
 **Jouer :** https://dadou6942.github.io/morvelune/
 
-On naît, on se marie, on a des enfants, on meurt, et on continue avec un héritier. Sans descendant, la lignée s'arrête et la partie aussi. Le combat, les métiers et le reste viendront par étapes. La partie est enregistrée dans le navigateur, et le menu permet de l'exporter dans un fichier.
+On naît, on se marie, on se bat, on a des enfants, on meurt, et on continue avec un héritier. Sans descendant, la lignée s'arrête et la partie aussi. Les métiers, les guildes et le reste viendront par étapes. La partie est enregistrée dans le navigateur, et le menu permet de l'exporter dans un fichier.
 
 ## Lancer le jeu chez soi
 
@@ -30,7 +30,7 @@ Le jeu est alors sur http://localhost:8000.
 
 ## Ajouter un événement
 
-Les événements sont dans `data/events/` : enfance, âge adulte, famille, suites d'un choix ancien, et moments fixes de la vie de famille (`milestones.json` : partis à marier, naissance, école, danger pour un enfant).
+Les événements sont dans `data/events/` : enfance, âge adulte, famille, chasses aux morts, suites d'un choix ancien, et moments fixes de la vie de famille (`milestones.json` : partis à marier, naissance, école, danger pour un enfant).
 
 ```json
 {
@@ -82,7 +82,30 @@ Un événement de famille appelle des proches avec `cast`. Il n'arrive que si qu
 - `"requires": { "heir": true }` réserve un événement aux héritiers, et `{parent}` y désigne la personne à qui on a succédé.
 - `heirText` est la version d'une suite dont un héritier hérite. Une suite sans `heirText` meurt avec le personnage.
 
-Les tests vérifient ces règles :
+## Ajouter un combat
+
+Un résultat qui contient `fight` lance un combat au lieu de terminer l'événement. Les adversaires sont dans `data/foes.json`, les armes et armures dans `data/weapons.json` et `data/armours.json`, les règles et les phrases communes dans `data/combat.json`.
+
+```json
+{
+  "text": "Tu poses ton sac et tu te mets en garde.",
+  "fight": {
+    "foe": "bandit",
+    "win": { "effects": { "reputation": 3 }, "text": "Le bois est tranquille pendant quelques mois." }
+  }
+}
+```
+
+- `win` est le résultat d'une victoire. `fled` remplace, si besoin, le résultat commun d'une fuite.
+- `weakened: 0.35` retire à l'ennemi cette part de sa vigueur avant le premier tour. `momentum: -10` gêne le premier coup du personnage.
+- Un adversaire a 3 ou 4 coups (`moves`). `harm` est le dégât annoncé. `strike`, `parry`, `feint` et `flee` disent de combien ce coup change les chances de chaque réponse. Un coup sans dégât est un moment de répit.
+- `ransom` est le prix d'une reddition. Avec `refusal`, l'adversaire n'accepte pas, et ce texte dit pourquoi.
+- `mercy` choisit ce que le vainqueur peut faire d'un adversaire à terre.
+- `gear` donne une arme ou une armure, `"loses": "weapon"` fait perdre l'arme. `{weapon}` écrit l'arme portée, `{foe}` l'adversaire.
+- `requires` accepte aussi `"armed": true` et `"won": 2` (combats gagnés dans cette vie).
+- Aucun combat ne peut arriver avant 16 ans.
+
+Les tests vérifient toutes ces règles :
 
 ```bash
 npm test

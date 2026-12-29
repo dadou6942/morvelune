@@ -160,6 +160,7 @@ function heirButton(life, content, heir, onHeir) {
     h('span', { class: 'choice-note is-rule' },
       `Santé ${stats.health}, Pâleur ${stats.corruption}, réputation ${signed(stats.reputation)}, ${stats.gold}\u00a0or.`),
     line(sentence(traits(content, person))),
+    school && line(school.perk),
     person.state === 'away' && h('span', { class: 'choice-note is-bad' }, `${byGender(person, 'Parti fâché', 'Partie fâchée')} : ne reçoit rien de ton or.`),
     person.age < content.balance.adultAge && h('span', { class: 'sequel' }, 'Tu joueras le reste de son enfance.')));
 }

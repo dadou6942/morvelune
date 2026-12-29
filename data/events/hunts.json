@@ -53,7 +53,7 @@
             "foe": "dead_shovel",
             "win": {
               "effects": { "gold": 8, "reputation": 3, "strength": 2 },
-              "text": "Le prêtre te donne 8 pièces. Il t'en propose une de plus si tu creuses le nouveau trou."
+              "text": "Le prêtre te donne 8 pièces. Vous passez la nuit à refermer les tombes."
             }
           }
         }
@@ -68,7 +68,7 @@
             "weakened": 0.35,
             "win": {
               "effects": { "gold": 8, "reputation": 3, "strength": 2 },
-              "text": "Le prêtre te donne 8 pièces. Il t'en propose une de plus si tu creuses le nouveau trou."
+              "text": "Le prêtre te donne 8 pièces. Vous passez la nuit à refermer les tombes."
             }
           }
         },
@@ -79,7 +79,7 @@
             "momentum": -10,
             "win": {
               "effects": { "gold": 8, "reputation": 3, "strength": 2 },
-              "text": "Le prêtre te donne 8 pièces. Il t'en propose une de plus si tu creuses le nouveau trou."
+              "text": "Le prêtre te donne 8 pièces. Vous passez la nuit à refermer les tombes."
             }
           }
         }
@@ -327,7 +327,7 @@
             "foe": "chalk_giant",
             "win": {
               "effects": { "gold": 30, "reputation": 22, "will": 4 },
-              "text": "Trois villages se cotisent pour te payer 30 pièces. Ils te demandent aussi de balayer."
+              "text": "Trois villages se cotisent pour te payer 30 pièces. Il faut une semaine pour dégager les routes."
             }
           }
         }
@@ -342,7 +342,7 @@
             "weakened": 0.45,
             "win": {
               "effects": { "gold": 30, "reputation": 22, "will": 4 },
-              "text": "Trois villages se cotisent pour te payer 30 pièces. Ils te demandent aussi de balayer."
+              "text": "Trois villages se cotisent pour te payer 30 pièces. Il faut une semaine pour dégager les routes."
             }
           }
         },
@@ -353,7 +353,7 @@
             "momentum": -10,
             "win": {
               "effects": { "gold": 30, "reputation": 22, "will": 4 },
-              "text": "Trois villages se cotisent pour te payer 30 pièces. Ils te demandent aussi de balayer."
+              "text": "Trois villages se cotisent pour te payer 30 pièces. Il faut une semaine pour dégager les routes."
             }
           }
         }
