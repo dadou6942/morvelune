@@ -1,7 +1,12 @@
 // Character creation: one question per screen, then a summary.
 
 import { startingStats } from '../engine/life.js';
-import { changeList, gauge, h, signed } from './dom.js';
+import { TALENTS } from '../engine/family.js';
+import { blocks, changeList, h, signed } from './dom.js';
+import { createFitter } from './fit.js';
+import { icon } from './icons.js';
+import { portrait } from './portrait.js';
+import { talentsRow } from './talents.js';
 
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
@@ -9,16 +14,12 @@ export function raceName(race, gender) {
   return race.name[gender];
 }
 
-export function statRows(content, stats, extra = () => null) {
-  return content.stats.map((info) => {
-    const value = stats[info.id];
-    const signedStat = info.min < 0;
-    return h('div', { class: 'stat' },
-      h('p', { class: 'stat-line' }, h('span', {}, info.name), h('span', {}, signedStat ? signed(value) : value)),
-      info.id !== 'gold' && gauge(value - info.min, info.max - info.min, info.id === 'corruption' ? 'is-pallor' : ''),
-      extra(info));
-  });
-}
+const statRows = (content, stats) => h('div', { class: 'stat-rows' }, content.stats.filter(({ id }) => !TALENTS.includes(id)).map(({ id, icon: image, name, min, max }) =>
+  h('p', { class: `stat-row is-${id}` }, icon(image), h('span', { class: 'stat-name' }, name),
+    id === 'gold' ? h('span') : min < 0
+      ? h('span', { class: 'balance', 'aria-hidden': 'true', style: { '--at': `${(100 * (stats[id] - min)) / (max - min)}%` } })
+      : blocks(stats[id], max),
+    h('b', {}, min < 0 ? signed(stats[id]) : stats[id]))));
 
 export function createCreationScreen({ content, onDone, onLeave }) {
   const root = h('main', { class: 'creation' });
@@ -27,6 +28,7 @@ export function createCreationScreen({ content, onDone, onLeave }) {
   const randomName = () => `${pick(content.names[draft.gender])} ${pick(content.names.surnames)}`;
   draft.name = randomName();
   let namedByHand = false;
+  const fit = createFitter(root, [root]);
 
   const steps = [
     { title: 'Qui va naître ?', render: identityStep },
@@ -86,10 +88,10 @@ export function createCreationScreen({ content, onDone, onLeave }) {
         class: 'choice', 'data-choice': '',
         onclick: () => { draft[field] = item.id; go(step + 1); },
       },
-      h('span', { class: 'choice-name' }, field === 'race' ? raceName(item, draft.gender) : item.name),
+      h('span', { class: 'choice-head' }, h('span', { class: 'choice-name' }, field === 'race' ? raceName(item, draft.gender) : item.name),
+        effects.length > 0 && changeList(content, effects)),
       h('span', { class: 'choice-note' }, item.text),
-      item.rule && h('span', { class: 'choice-note is-rule' }, item.rule),
-      effects.length > 0 && h('span', { class: 'branch' }, changeList(content, effects))));
+      item.rule && h('span', { class: 'choice-note is-rule' }, item.rule)));
     }));
   }
 
@@ -97,14 +99,16 @@ export function createCreationScreen({ content, onDone, onLeave }) {
     const find = (list, id) => list.find((item) => item.id === id);
     draft.name = draft.name.trim() || randomName();
     const race = find(content.races, draft.race);
-    return h('div', {},
-      h('div', { class: 'portrait' },
-        h('p', {}, `${raceName(race, draft.gender)}. ${find(content.origins, draft.origin).name}.`),
-        [find(content.qualities, draft.quality), find(content.flaws, draft.flaw)].map((trait) =>
-          h('p', {}, h('strong', {}, `${trait.name}. `), trait.rule ?? trait.text))),
-      h('button', { class: 'button is-main', onclick: () => onDone({ ...draft }) }, 'Naître'),
-      h('div', { class: 'portrait', style: { 'margin-top': '1.4rem' } },
-        statRows(content, startingStats(content, draft))));
+    const stats = startingStats(content, draft);
+    return h('div', { class: 'summary' },
+      h('div', { class: 'sheet-head' },
+        portrait({ ...draft, age: 0 }),
+        h('p', {}, `${raceName(race, draft.gender)}. ${find(content.origins, draft.origin).name}.`)),
+      [find(content.qualities, draft.quality), find(content.flaws, draft.flaw)].map((trait) =>
+        h('p', { class: 'trait' }, h('b', {}, `${trait.name}. `), trait.rule ?? trait.text)),
+      statRows(content, stats),
+      talentsRow(content, stats),
+      h('button', { class: 'button is-main', onclick: () => onDone({ ...draft }) }, 'Naître'));
   }
 
   function render() {
@@ -118,7 +122,8 @@ export function createCreationScreen({ content, onDone, onLeave }) {
       heading,
       body());
     if (last) heading.textContent = draft.name;
-    scrollTo(0, 0);
+    root.scrollTop = 0;
+    fit();
     if (step > 0) heading.focus({ preventScroll: true });
   }
 

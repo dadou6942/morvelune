@@ -8,7 +8,7 @@
 // announced and the one after it. `stage` is 'round', then 'mercy' when a beaten foe
 // asks for its life. `spent` is everything the fight has cost or brought so far.
 
-import { nextRandom, pick, pickWeighted } from './rng.js';
+import { pick, pickWeighted, tryLuck } from './rng.js';
 import { applyEffects, chanceOf, clamp, CHANCE_MAX, CHANCE_MIN, effectiveStat, isFatal, mergeChanges } from './stats.js';
 import { findPerson } from './family.js';
 import { armourOf, gearBonus, isBetterWeapon, loseWeapon, weaponOf } from './gear.js';
@@ -163,7 +163,7 @@ function resolve(life, content, event, way, success) {
   const wound = (power) => {
     const dealt = Math.min(fight.vigor, Math.round(power));
     fight.vigor -= dealt;
-    notes.push(note(foe.name, -dealt));
+    notes.push(note('Ennemi', -dealt));
     if (fight.vigor === 0) ending = 'won';
   };
 
@@ -295,7 +295,7 @@ export function playFightOption(life, content, event, index, tell) {
   }
 
   const { way, check } = roundOptions(life, content, event)[index];
-  const success = !check || nextRandom(life) * 100 < check.chance;
+  const success = !check || tryLuck(life, check.chance);
   const move = foe.moves[fight.moves[0]];
   const played = resolve(life, content, event, way, success);
   report(played);

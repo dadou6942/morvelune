@@ -30,9 +30,9 @@ export function startApp(root, content) {
     scene,
     handlers: {
       onAction: (id) => commit(chooseAction(life, content, id)),
-      onOption: (index) => commit(chooseOption(life, content, index)),
-      onFight: (index) => commit(chooseInFight(life, content, index)),
-      onBuy: (id) => commit(buyGear(life, content, id), { keepPlace: true }),
+      onOption: (option) => commitDraw(chooseOption(life, content, option.index), option),
+      onFight: (option) => commitDraw(chooseInFight(life, content, option.index), option),
+      onBuy: (id) => commit(buyGear(life, content, id)),
       onContinue: () => commit(proceed(life, content)),
       onHeir: (id) => commit(succeed(life, content, id)),
       onWish: (wishes) => commit(setWish(life, wishes), { panel: 'family' }),
@@ -43,22 +43,34 @@ export function startApp(root, content) {
     },
   });
 
-  function commit(next, options) {
-    if (next === life) return;
+  function keep(next) {
     life = next;
     if (!writeSaved(serializeLife(life)) && !storageWarned) {
       storageWarned = true;
       toast('Ce navigateur refuse d’enregistrer la partie. Exporte ta vie depuis le menu avant de fermer la page.');
     }
+  }
+
+  function commit(next, options) {
+    if (next === life) return;
+    keep(next);
     showLife(options);
   }
 
-  function showLife({ panel = 'life', keepPlace = false } = {}) {
+  // What was drawn is saved before the cursor runs: reloading the page changes nothing.
+  async function commitDraw(next, option) {
+    if (next === life) return;
+    keep(next);
+    if (option.check) await lifeScreen.playRoll(option, next.roll);
+    showLife();
+  }
+
+  function showLife({ panel = 'life' } = {}) {
     if (!lifeScreen.element.isConnected) {
-      lifeScreen.element.querySelector('.life-main').prepend(canvas);
+      lifeScreen.stage.prepend(canvas);
       root.replaceChildren(lifeScreen.element);
     }
-    lifeScreen.update(life, panel, { keepPlace });
+    lifeScreen.update(life, panel);
   }
 
   function describeLife() {
@@ -81,7 +93,7 @@ export function startApp(root, content) {
             life.phase !== 'dead' ? 'Reprendre cette vie' : isOver() ? 'Relire cette vie' : 'Choisir un héritier', h('small', {}, describeLife())),
           h('button', { class: `button ${life ? '' : 'is-main'}`, onclick: startCreation }, 'Commencer une nouvelle vie'),
           h('button', { class: 'button', onclick: importLife }, 'Importer une vie')))));
-    scene.show(life ? { ...sceneFor(life, content), figure: null } : { decay: 0.5, pallor: 20, figure: null });
+    scene.show(life ? { ...sceneFor(life, content), figure: null, quiet: 0 } : { decay: 0.5, pallor: 20, figure: null, quiet: 0 });
   }
 
   // A dead character with descendants still has a story to go on with.

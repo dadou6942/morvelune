@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { content } from './helpers.js';
 import { fillText } from '../js/engine/text.js';
+import { hasIcon } from '../js/ui/icons.js';
 
 const statIds = new Set(content.stats.map((stat) => stat.id));
 const ROLES = ['foe', 'spouse', 'late', 'child', 'away', 'grandchild', 'sibling', 'suitor', 'suitorA', 'suitorB', 'suitorC', 'foundling', 'newborn'];
@@ -241,4 +242,10 @@ test('the smith has something for every purse', () => {
   assert.ok(forSale(content.weapons).length >= 8 && forSale(content.armours).length >= 4);
   assert.equal(content.weapons.filter((weapon) => weapon.bare).length, 1);
   assert.ok(content.weapons.every((weapon) => weapon.bare || weapon.price), 'every weapon has a value');
+});
+
+test('every number, action and stage of the Pallor has its icon', () => {
+  for (const { id, name, icon } of [...content.stats, ...content.actions, ...content.balance.pallorStages]) {
+    assert.ok(hasIcon(icon), `${id ?? name}: no icon named ${icon}`);
+  }
 });

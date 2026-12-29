@@ -48,6 +48,7 @@
   "pallorStages": [
     {
       "at": 25,
+      "icon": "eye",
       "name": "Teint de craie",
       "summary": "Tu vois dans le noir, mais les gens t'évitent.",
       "text": "À force de respirer la poussière, ta peau et tes yeux sont devenus blancs. Tu vois maintenant dans le noir, et les gens changent de chemin quand ils te croisent.",
@@ -55,6 +56,7 @@
     },
     {
       "at": 50,
+      "icon": "bone",
       "name": "Os de pierre",
       "summary": "Tes os ne cassent plus, mais tu dors mal et tu fais peur.",
       "text": "Tu tombes d'un toit et tu te relèves sans une égratignure. Tes os sont devenus durs comme la pierre. La nuit, ils vibrent et t'empêchent de dormir.",
@@ -63,6 +65,7 @@
     },
     {
       "at": 75,
+      "icon": "crystal",
       "name": "Peau de verre",
       "summary": "Plus rien ne te fait peur, mais tu oublies qui tu es.",
       "text": "On voit la lumière à travers ta main. Tu n'as plus peur de rien, et tu oublies parfois le nom de tes proches. Si tu respires encore beaucoup de poussière, tu ne seras plus toi.",

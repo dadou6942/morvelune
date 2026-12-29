@@ -12,9 +12,13 @@ const ROOT = path.join(__dirname, '..');
 const SHOTS = process.argv[2];
 const ONLY = process.argv[3] ?? '';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
-const PHONE = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
-const SMALL = { viewport: { width: 320, height: 568 }, hasTouch: true, isMobile: true };
-const DESKTOP = { viewport: { width: 1440, height: 900 } };
+// Without animations, except where the animation itself is checked.
+const STILL = { reducedMotion: 'reduce' };
+const PHONE = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, ...STILL };
+// What Safari leaves to a page on an iPhone 15, its own bars shown.
+const SAFARI = { viewport: { width: 393, height: 645 }, hasTouch: true, isMobile: true, ...STILL };
+const SMALL = { viewport: { width: 320, height: 568 }, hasTouch: true, isMobile: true, ...STILL };
+const DESKTOP = { viewport: { width: 1440, height: 900 }, ...STILL };
 const TABS = ['Famille', 'Fiche', 'Chronique', 'Menu', 'Vie'];
 
 // Served under /morvelune/, like GitHub Pages, to catch absolute paths.
@@ -44,7 +48,7 @@ async function openPage(browser, address, options, prepare) {
 const button = (page, name) => page.getByRole('button', { name });
 const openTab = (page, name) => page.getByRole('button', { name, exact: true }).click();
 const shot = (page, name) => (SHOTS ? page.screenshot({ path: path.join(SHOTS, `${name}.png`) }) : null);
-const storyText = (page) => page.locator('.story').innerText();
+const storyText = (page) => page.locator('.story').textContent();
 const savedLife = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('morvelune.life')).life);
 
 async function beBorn(page) {
@@ -58,19 +62,46 @@ async function assertFits(page) {
   const widest = await page.evaluate(() => Math.max(window.innerWidth, document.documentElement.scrollWidth));
   assert.equal(widest, page.viewportSize().width, 'the page is wider than the screen');
   const extra = await page.evaluate(() => {
-    const boxes = [document.documentElement, ...document.querySelectorAll('.life-main, .panel, .choice, .button, .life-top')];
+    const boxes = [document.documentElement, ...document.querySelectorAll('.life-main, .hud, .story, .panel, .choice, .button, .explain, .tabs, .card, .pop')];
     return boxes.filter((box) => box.offsetParent !== null && box.scrollWidth > box.clientWidth + 1).map((box) => box.className || box.tagName);
   });
   assert.deepEqual(extra, [], 'something is wider than the screen');
 }
 
+// Nothing below the edge of the screen: what is shown is all there is.
+async function assertOneScreen(page, what = '') {
+  const hidden = await page.evaluate(() => [...document.querySelectorAll('.life-main, .family, .sheet')]
+    .filter((box) => box.scrollHeight > box.clientHeight + 1)
+    .map((box) => `${box.className} by ${box.scrollHeight - box.clientHeight}px: ${document.querySelector('.story h2')?.textContent}`));
+  assert.deepEqual(hidden, [], `one has to scroll ${what}`);
+}
+
+// Reads the cards that tell what has just happened, and closes them.
+async function readCards(page) {
+  const card = page.locator('dialog.card[open]');
+  const titles = [];
+  while (await card.count()) {
+    titles.push(await card.locator('h2').textContent());
+    await assertFits(page);
+    await page.waitForTimeout(260);
+    await card.locator('button').click();
+  }
+  return titles;
+}
+
 // One step of a life: continue, or a random available choice.
 async function step(page) {
+  await readCards(page);
   await page.waitForTimeout(260);
   const next = page.locator('[data-continue]');
-  if (await next.count()) return next.click();
+  if (await next.count()) {
+    await next.click();
+    return readCards(page);
+  }
   const choices = page.locator('.story [data-choice]:not(:disabled)');
-  return choices.nth(Math.floor(Math.random() * await choices.count())).click();
+  await choices.nth(Math.floor(Math.random() * await choices.count())).click();
+  await readCards(page); // a stage of the Pallor reached by the choice comes with the next page
+  return null;
 }
 
 async function finishLife(page, { onStep } = {}) {
@@ -127,6 +158,7 @@ const checks = {
       const before = await storyText(page);
       await page.reload();
       await button(page, /Reprendre cette vie/).click();
+      await readCards(page);
       assert.equal(await storyText(page), before, 'reloading changed the story');
     } });
     await shot(page, 'phone-epitaph');
@@ -148,11 +180,14 @@ const checks = {
     await page.getByText('Une femme').click();
     await assertFits(page);
     await openTab(page, 'Vie');
+    await readCards(page);
     await page.waitForTimeout(260);
     await button(page, /Chercher un parti/).click();
+    await readCards(page);
     await page.waitForTimeout(300);
     assert.equal(await page.locator('.story .choice').count(), 4);
     await assertFits(page);
+    await assertOneScreen(page);
     await shot(page, 'phone-matches');
     await page.locator('.story .choice').nth(2).click();
     await page.waitForTimeout(260);
@@ -186,11 +221,14 @@ const checks = {
     await page.waitForTimeout(260);
     await button(page, 'Choisir ton héritier').click();
     await page.waitForTimeout(300);
+    await page.locator('.heirs .relative').last().click();
     await assertFits(page);
     await shot(page, 'small-heirs');
     const before = await savedLife(page);
-    await page.locator('.story .choice').first().click();
+    const chosen = await page.locator('.heirs .relative').last().textContent();
+    await button(page, `Continuer avec ${chosen}`).click();
     const heir = await savedLife(page);
+    assert.equal(heir.character.name.split(' ')[0], chosen);
     assert.equal(heir.lineage.generation, 2);
     assert.equal(heir.lineage.ancestors[0].name, before.character.name);
     await page.waitForTimeout(260);
@@ -225,8 +263,8 @@ const checks = {
     await assertFits(page);
     await page.waitForTimeout(260);
     await button(page, 'Année suivante').click();
-    await page.waitForTimeout(260);
-    await page.getByRole('heading', { name: 'Chez le forgeron' }).waitFor();
+    await readCards(page);
+    await button(page, /Voir le forgeron/).waitFor();
     return page;
   },
 
@@ -248,25 +286,27 @@ const checks = {
     const saved = await familyLife({ age: 30, childAges: [], change: (life) => { life.stats.gold = 200; } });
     const page = await openWith(browser, address, PHONE, saved);
     await button(page, /Reprendre cette vie/).click();
+    await page.waitForTimeout(260);
+    await button(page, /Voir le forgeron/).click();
     const offers = page.locator('.smith .choice');
     assert.equal(await offers.count(), 3);
-    await offers.first().scrollIntoViewIfNeeded();
-    await page.waitForTimeout(260);
-    const place = await page.locator('.life-main').evaluate((main) => main.scrollTop);
     const name = await offers.first().locator('.choice-name').innerText();
     await offers.first().click();
     const life = await savedLife(page);
     assert.equal(life.age, 30);
     assert.ok(life.gear.weapon && life.stats.gold < 200);
-    assert.ok(await offers.first().isDisabled());
-    assert.ok(Math.abs(await page.locator('.life-main').evaluate((main) => main.scrollTop) - place) < 60, 'the page jumped');
+    assert.ok(await offers.first().isDisabled(), 'the shop still sells what one has just bought');
     await assertFits(page);
     await shot(page, 'phone-smith');
+    await button(page, 'Fermer').click();
     await openTab(page, 'Fiche');
-    await page.locator('.gear').getByText(name).waitFor();
+    await page.locator('.slots').getByText(name).click();
+    await page.locator('.explain').getByText('dégâts', { exact: false }).first().waitFor();
+    await assertFits(page);
     const wide = await openWith(browser, address, DESKTOP, saved);
     await button(wide, /Reprendre cette vie/).click();
     await wide.waitForTimeout(260);
+    await button(wide, /Voir le forgeron/).click();
     await wide.locator('.smith .choice').nth(2).click();
     assert.ok((await savedLife(wide)).gear.armour);
     await assertFits(wide);
@@ -288,11 +328,94 @@ const checks = {
     assert.doesNotMatch(await storyText(page), /Or −2/, 'a certain effect is told again after the choice');
     await page.waitForTimeout(260);
     await button(page, 'Année suivante').click();
-    for (let i = 0; i < 40 && !await page.locator('.before h3').count(); i += 1) {
-      if (await page.locator('.epitaph').count()) return page;
-      await step(page);
+    return page;
+  },
+
+  async 'everything on one screen, on an iPhone 15'(browser, address) {
+    const saved = await familyLife({ childAges: [19, 12, 4], age: 40 });
+    const page = await openWith(browser, address, SAFARI, saved);
+    await button(page, /Reprendre cette vie/).click();
+    await assertOneScreen(page, 'at the start of a year');
+    await shot(page, 'safari-year');
+    // The fullest of all years: widowed with children, penniless, and about to die of anything.
+    const worst = await familyLife({ childAges: [19, 12, 4], age: 58, change: (life) => {
+      life.family.spouse = null;
+      Object.assign(life.stats, { health: 2, gold: 0, corruption: 80 });
+    } });
+    const full = await openWith(browser, address, SAFARI, worst);
+    await button(full, /Reprendre cette vie/).click();
+    await assertOneScreen(full, 'at the start of the worst year');
+    await shot(full, 'safari-worst-year');
+    page.problems.push(...full.problems);
+    for (const tab of ['Famille', 'Fiche']) {
+      await openTab(page, tab);
+      await assertOneScreen(page, tab);
+      const things = page.locator(tab === 'Famille' ? '.family .ask' : '.sheet .ask');
+      for (let i = 0; i < await things.count(); i += 1) {
+        await things.nth(i).click();
+        await assertOneScreen(page, `${tab}, ${await things.nth(i).textContent()}`);
+      }
+      await shot(page, `safari-${tab}`);
     }
-    await shot(page, 'phone-last-year');
+    await openTab(page, 'Vie');
+    for (let i = 0; i < 70 && !await page.locator('.epitaph').count(); i += 1) {
+      await step(page);
+      await assertOneScreen(page, 'during a life');
+    }
+    return page;
+  },
+
+  async 'what has happened comes first, on cards'(browser, address) {
+    const { adult, content } = await import('../tests/helpers.js');
+    const { withEvent } = await import('../js/engine/life.js');
+    const { serializeLife } = await import('../js/engine/save.js');
+    const life = withEvent({ ...adult(), stats: { ...adult().stats, corruption: 51 } }, content, 'hanged_wood');
+    const { name, text, at } = content.balance.pallorStages[1];
+    life.current.prelude = { action: 'work', text: 'Tu creuses des fossés.', changes: [], notes: [], notices: [{ title: name, text, stage: at }] };
+    const page = await openWith(browser, address, PHONE, serializeLife(life));
+    await button(page, /Reprendre cette vie/).click();
+    await page.getByRole('dialog', { name }).waitFor();
+    await assertFits(page);
+    await page.waitForTimeout(260);
+    await shot(page, 'phone-card');
+    await button(page, 'OK').click();
+    assert.equal(await page.locator('dialog[open]').count(), 0);
+    await openTab(page, 'Famille');
+    await openTab(page, 'Vie');
+    assert.equal(await page.locator('dialog[open]').count(), 0, 'the same card is shown twice');
+    assert.ok(await page.locator('.story .choice').count() >= 3);
+    return page;
+  },
+
+  async 'the cursor of a draw'(browser, address) {
+    const { adult, content } = await import('../tests/helpers.js');
+    const { withEvent } = await import('../js/engine/life.js');
+    const { serializeLife } = await import('../js/engine/save.js');
+    const saved = serializeLife(withEvent(adult(), content, 'hanged_wood'));
+    const page = await openWith(browser, address, { ...PHONE, reducedMotion: 'no-preference' }, saved);
+    const choose = async () => {
+      await button(page, /Reprendre cette vie/).click();
+      await page.waitForTimeout(300);
+      await page.locator('.story .choice').filter({ hasText: '%' }).last().click();
+      await page.locator('.roll-mark').waitFor();
+    };
+    await choose();
+    await assertFits(page);
+    assert.equal(await page.locator('.story .choice').count(), 0, 'one could choose again during the draw');
+    await shot(page, 'phone-draw');
+    const told = await savedLife(page);
+    await page.locator('.roll-stakes').waitFor({ state: 'detached' });
+    assert.deepEqual(await savedLife(page), told);
+    // A tap ends the draw at once, with the same result.
+    await page.evaluate((text) => localStorage.setItem('morvelune.life', text), saved);
+    await page.reload();
+    await choose();
+    await page.waitForTimeout(300);
+    const start = Date.now();
+    await page.locator('.roll').click();
+    await page.locator('.roll-stakes').waitFor({ state: 'detached' });
+    assert.ok(Date.now() - start < 700, 'a tap does not end the draw');
+    assert.deepEqual(await savedLife(page), told);
     return page;
   },
 
@@ -311,9 +434,13 @@ const checks = {
     });
     const page = await openWith(browser, address, DESKTOP, saved);
     await button(page, /Reprendre cette vie/).click();
-    assert.ok(await page.locator('.family').isVisible() && await page.locator('.sheet').isVisible());
-    await page.waitForTimeout(300);
+    assert.ok(await page.locator('.story').isVisible() && await page.locator('.chronicle').isVisible());
+    await openTab(page, 'Famille');
+    await button(page, 'Voir ta lignée').click();
+    await page.getByText('Morte dans un puits.').waitFor();
+    await button(page, 'Fermer').click();
     await shot(page, 'desktop-family');
+    await openTab(page, 'Vie');
     await finishLife(page);
     if (await button(page, 'Choisir ton héritier').count()) return page;
     await page.getByRole('heading', { name: /^La lignée s.éteint$/ }).waitFor();
@@ -394,9 +521,17 @@ const checks = {
     const page = await openPage(browser, address, DESKTOP);
     await beBorn(page);
     let previous = await savedLife(page);
-    for (let i = 0; i < 20; i += 1) {
+    const closeCards = async () => {
       await page.waitForTimeout(260);
+      while (await page.locator('dialog.card[open]').count()) {
+        await page.keyboard.press('1');
+        await page.waitForTimeout(260);
+      }
+    };
+    for (let i = 0; i < 20; i += 1) {
+      await closeCards();
       await page.keyboard.press(previous.phase === 'actions' ? '2' : '1');
+      await closeCards(); // a stage of the Pallor is told before the next year begins
       let life = await savedLife(page);
       if (JSON.stringify(life) === JSON.stringify(previous)) {
         await page.keyboard.press('3'); // the first choice cost too much
@@ -406,10 +541,11 @@ const checks = {
       previous = life;
       await assertFits(page);
     }
-    assert.ok(await page.locator('.sheet').isVisible() && await page.locator('.chronicle').isVisible());
-    await button(page, 'Menu').click();
+    await readCards(page);
+    assert.ok(await page.locator('.stage').isVisible() && await page.locator('.chronicle').isVisible());
+    await openTab(page, 'Menu');
     await shot(page, 'desktop-menu');
-    await button(page, 'Revenir à la vie').click();
+    await openTab(page, 'Vie');
     assert.ok(await page.locator('.story').isVisible());
     return page;
   },
