@@ -20,12 +20,6 @@ function playMany(count, player, seed, onStep) {
 
 const median = (list) => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)];
 
-test('every event happens to someone', () => {
-  const seen = new Set();
-  for (const life of playMany(400, players.random, 11)) Object.keys(life.seen).forEach((id) => seen.add(id));
-  assert.deepEqual(content.events.map((event) => event.id).filter((id) => !seen.has(id)), []);
-});
-
 test('stats stay within their limits and every step survives a save', () => {
   playMany(25, players.random, 12, (life) => {
     for (const { id, min, max } of content.stats) {

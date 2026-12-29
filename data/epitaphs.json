@@ -61,5 +61,19 @@
     "requires": { "race": ["dwarf"] },
     "burial": true,
     "text": "{Enterré|Enterrée} dans une galerie, au tarif habituel."
+  },
+  {
+    "requires": { "family": { "children": [2, 99] } },
+    "text": "Ses enfants se sont disputé sa chaise avant la fin du repas."
+  },
+  {
+    "requires": { "family": { "children": [5, 99] } },
+    "burial": true,
+    "text": "Il a fallu deux bancs pour asseoir tous ses enfants."
+  },
+  {
+    "requires": { "heir": true },
+    "burial": true,
+    "text": "{Enterré|Enterrée} à côté de ses ancêtres, par le même fossoyeur."
   }
 ]

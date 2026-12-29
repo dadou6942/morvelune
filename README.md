@@ -6,7 +6,7 @@ Morvelune est un jeu à choix qui se joue dans le navigateur. On y vit la vie d'
 
 **Jouer :** https://dadou6942.github.io/morvelune/
 
-Pour l'instant, on vit une seule vie, de la naissance à l'épitaphe. Les héritiers, le combat, les métiers et le reste viendront par étapes. La partie est enregistrée dans le navigateur, et le menu permet de l'exporter dans un fichier.
+On naît, on se marie, on a des enfants, on meurt, et on continue avec un héritier. Sans descendant, la lignée s'arrête et la partie aussi. Le combat, les métiers et le reste viendront par étapes. La partie est enregistrée dans le navigateur, et le menu permet de l'exporter dans un fichier.
 
 ## Lancer le jeu chez soi
 
@@ -30,7 +30,7 @@ Le jeu est alors sur http://localhost:8000.
 
 ## Ajouter un événement
 
-Les événements sont dans `data/events/` : enfance, âge adulte, et suites d'un choix ancien.
+Les événements sont dans `data/events/` : enfance, âge adulte, famille, suites d'un choix ancien, et moments fixes de la vie de famille (`milestones.json` : partis à marier, naissance, école, danger pour un enfant).
 
 ```json
 {
@@ -60,7 +60,27 @@ Les événements sont dans `data/events/` : enfance, âge adulte, et suites d'un
 - `schedule` promet une suite : `{ "event": "shard_opens", "years": [4, 8] }`.
 - `repeat` autorise l'événement à revenir après ce nombre d'années. Sans lui, il n'arrive qu'une fois par vie.
 - Un résultat qui fait perdre de la santé doit avoir un `death` : le texte affiché si le personnage en meurt, et son épitaphe.
+- `"check": { "chance": 60 }` donne une chance fixe, sans statistique.
+- `texts` remplace `text` quand il faut plusieurs versions d'un texte qui revient souvent.
 - Chaque événement doit garder au moins un choix gratuit ouvert à tous.
+
+Un événement de famille appelle des proches avec `cast`. Il n'arrive que si quelqu'un peut tenir chaque rôle.
+
+```json
+{
+  "cast": { "child": { "age": [8, 13] }, "spouse": { "bond": { "max": 40 } } },
+  "text": "{child} a {childAge}. {child:Il|Elle} a cassé la chaise {de spouse}.",
+  "choices": [
+    { "text": "Rire", "outcome": { "family": { "bond": { "child": 10, "spouse": -5 } }, "text": "{spouse} ne rit pas." } }
+  ]
+}
+```
+
+- Les rôles sont `spouse`, `late` (conjoint mort), `child`, `away` (enfant parti fâché), `grandchild`, `sibling`, `suitor` et `foundling`.
+- `{child}` écrit le prénom, `{child:Il|Elle}` s'accorde avec cette personne, `{de child}` et `{que child}` font l'élision.
+- `family` change la famille : `bond`, `teach`, `marry`, `adopt`, `weds`, `leaves`, `returns`, `dies`.
+- `"requires": { "heir": true }` réserve un événement aux héritiers, et `{parent}` y désigne la personne à qui on a succédé.
+- `heirText` est la version d'une suite dont un héritier hérite. Une suite sans `heirText` meurt avec le personnage.
 
 Les tests vérifient ces règles :
 
@@ -68,7 +88,7 @@ Les tests vérifient ces règles :
 npm test
 ```
 
-L'équilibrage se contrôle en simulant des vies entières :
+L'équilibrage se contrôle en simulant des vies et des lignées entières :
 
 ```bash
 npm run simulate

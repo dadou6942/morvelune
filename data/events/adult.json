@@ -75,7 +75,7 @@
       },
       {
         "text": "Dire que tu viens du temple",
-        "requires": { "origin": ["orphan"] },
+        "requires": { "origin": ["orphan", "temple"] },
         "outcome": {
           "effects": { "reputation": 6, "gold": 6 },
           "text": "Tu as lavé les vrais os de saint Orvin tous les dimanches de ton enfance, et il ne lui manque aucun doigt. Le moine s'enfuit en laissant sa caisse, et la foule te félicite."
@@ -126,6 +126,14 @@
         "outcome": {
           "effects": { "will": 4, "reputation": 4 },
           "text": "Vous vous entraînez toute la nuit. Il perd quand même, mais il meurt debout. Sa famille vient te remercier."
+        }
+      },
+      {
+        "text": "Désarmer l'adversaire proprement",
+        "requires": { "origin": ["arms"] },
+        "outcome": {
+          "effects": { "gold": 15, "reputation": 3 },
+          "text": "À l'école d'armes, on t'a appris trois façons de désarmer quelqu'un. La première suffit. Le noble te paie et te demande de ne rien raconter."
         }
       }
     ]
@@ -556,7 +564,7 @@
       },
       {
         "text": "Le revendre en petits morceaux",
-        "requires": { "origin": ["smuggler"] },
+        "requires": { "origin": ["smuggler", "trade"] },
         "outcome": {
           "effects": { "gold": 26, "corruption": 6, "reputation": -4 },
           "text": "Tu le casses à la masse et tu caches les morceaux dans des fromages. Tout est vendu en une semaine. Tu as respiré beaucoup de poussière, et les gens se doutent de quelque chose."

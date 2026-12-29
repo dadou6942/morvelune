@@ -3,6 +3,7 @@
     "id": "buyer_returns",
     "title": "L'acheteur",
     "text": "Un marchand frappe à ta porte avec un vieux contrat. Dans ton enfance, un soir de marché, tu t'es {vendu|vendue} à lui pour 8 pièces. Il vient te chercher.",
+    "heirText": "Un marchand frappe à ta porte avec un vieux contrat. Dans son enfance, {parent} s'est {parent:vendu|vendue} à lui pour 8 pièces. Comme {parent:il|elle} est {parent:mort|morte} avant d'avoir travaillé, le marchand vient te chercher à sa place.",
     "choices": [
       {
         "text": "Racheter le contrat",
@@ -45,6 +46,7 @@
     "id": "well_calls",
     "title": "La voix est revenue",
     "text": "En tirant de l'eau, tu reconnais la voix du puits de ton enfance. C'est pourtant un autre puits, dans un autre village. « Tu avais promis de revenir, dit-elle. Je t'ai {cherché|cherchée} partout. »",
+    "heirText": "En tirant de l'eau, tu entends une voix au fond du puits. « {Parent} avait promis de revenir me voir, dit-elle. Tu as la même voix. »",
     "choices": [
       {
         "text": "Descendre dans le puits",
@@ -83,6 +85,7 @@
     "id": "saint_assembled",
     "title": "Le saint se relève",
     "text": "Avec les os que tu lui vendais, le moine a reconstitué un squelette entier. Cette nuit, le squelette s'est levé. Il attend devant le temple et demande qui l'a déterré.",
+    "heirText": "Avec les os que {parent} lui vendait, le moine a reconstitué un squelette entier. Cette nuit, le squelette s'est levé. Il attend devant le temple et demande qui l'a déterré.",
     "choices": [
       {
         "text": "Avouer",
@@ -162,6 +165,7 @@
     "id": "shard_opens",
     "title": "Le morceau de lune est ouvert",
     "text": "Ce matin, le morceau de lune que tu gardais près du feu est ouvert en deux, comme un œuf. Il est vide. Des traces de petits pieds nus, toutes blanches, vont de la cheminée à la porte.",
+    "heirText": "Ce matin, le morceau de lune que {parent} gardait près du feu est ouvert en deux, comme un œuf. Il est vide. Des traces de petits pieds nus, toutes blanches, vont de la cheminée à la porte.",
     "choices": [
       {
         "text": "Suivre les traces",

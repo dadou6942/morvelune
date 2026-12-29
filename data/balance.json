@@ -10,12 +10,41 @@
     "will": 28
   },
   "childhoodSlots": [[4, 5], [7, 8], [9, 10], [12, 13]],
+  "firstYear": 300,
   "adultAge": 14,
   "eventChance": 0.4,
   "maxQuietYears": 2,
   "seizeChance": 0.5,
   "upkeep": { "gold": 3, "hunger": 8, "sanity": -2, "corruption": 1, "youthRecovery": 1 },
   "oldAge": { "startAge": 40, "baseDrain": 3, "drainPerYear": 0.8, "capLossPerYear": 2 },
+  "family": {
+    "marriage": { "minAge": 18, "childrenChance": 14, "childrenMaxAge": 42 },
+    "birthByAge": [[29, 22], [34, 17], [39, 10], [44, 4]],
+    "fatherMaxAge": 65,
+    "coldBond": 30,
+    "bondDrift": { "near": -3, "grown": -1 },
+    "childCost": 1,
+    "schoolAge": 7,
+    "dangerAges": [1, 12],
+    "dangerChance": 5,
+    "grandchildrenMax": 3,
+    "talentBase": 20,
+    "inheritTrait": 60,
+    "growth": { "from": 5, "until": 18, "school": 3, "others": 1 },
+    "mortality": { "young": 1, "adult": 0.8, "old": { "from": 45, "base": 2, "perYear": 0.6 } }
+  },
+  "inheritance": {
+    "goldShare": 50,
+    "goldPerRival": 10,
+    "goldMin": 20,
+    "savings": 5,
+    "reputationShare": 50,
+    "corruptionShare": 12,
+    "corruptionPerYear": 0.4,
+    "siblingBond": [15, 60],
+    "eldestGrudge": 15,
+    "repeatWeights": [0.15, 0.4, 0.7]
+  },
   "pallorStages": [
     {
       "at": 25,

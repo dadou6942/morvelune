@@ -108,7 +108,8 @@
   },
   {
     "id": "q33",
-    "text": "On te propose un mariage. La famille trouve un meilleur parti avant que tu aies répondu."
+    "text": "On te propose un mariage. La famille trouve un meilleur parti avant que tu aies répondu.",
+    "requires": { "age": [18, 60], "family": { "married": false } }
   },
   {
     "id": "q34",
@@ -121,7 +122,7 @@
   },
   {
     "id": "q36",
-    "requires": { "stats": { "sanity": { "max": 25 } } },
+    "requires": { "stats": { "sanity": { "max": 25 } }, "family": { "married": false, "children": [0, 0] } },
     "text": "Tu passes l'hiver à parler avec un vieil homme. Au printemps, les voisins te disent que tu vis {seul|seule}."
   },
   {
@@ -151,7 +152,7 @@
   },
   {
     "id": "q42",
-    "requires": { "stats": { "gold": { "min": 45 } } },
+    "requires": { "age": [18, 70], "stats": { "gold": { "min": 45 } }, "family": { "married": false } },
     "text": "On te sait riche. Tu reçois beaucoup de visites et trois demandes en mariage."
   },
   {
@@ -171,7 +172,57 @@
   },
   {
     "id": "q46",
-    "requires": { "age": [14, 20] },
+    "requires": { "age": [14, 20], "family": { "married": false } },
     "text": "Tu tombes {amoureux|amoureuse}. Cela dure un printemps, et tu n'en parles à personne."
+  },
+  {
+    "id": "q47",
+    "cast": { "spouse": {} },
+    "text": "{spouse} ronfle plus fort que la lune. Les voisins vous demandent de fermer les volets."
+  },
+  {
+    "id": "q48",
+    "cast": { "spouse": {} },
+    "text": "Tu te disputes avec {spouse} pour une histoire de marmite. Vous ne vous parlez pas de tout le mois de mars."
+  },
+  {
+    "id": "q49",
+    "cast": { "spouse": {} },
+    "text": "{spouse} te coupe les cheveux. Tu portes un bonnet jusqu'à l'été."
+  },
+  {
+    "id": "q50",
+    "cast": { "child": { "age": [1, 3] } },
+    "text": "{child} apprend à parler. Son premier mot est « non », et le deuxième est « impôt »."
+  },
+  {
+    "id": "q51",
+    "cast": { "child": { "age": [5, 11] } },
+    "text": "{child} perd une dent et la vend à un pèlerin comme relique."
+  },
+  {
+    "id": "q52",
+    "cast": { "child": { "age": [12, 17] } },
+    "text": "{child} grandit, mange pour trois et ne te répond plus que par des soupirs."
+  },
+  {
+    "id": "q53",
+    "cast": { "child": { "age": [1, 14] } },
+    "text": "Toute la maison tousse de décembre à mars. Cette fois, tout le monde guérit."
+  },
+  {
+    "id": "q54",
+    "cast": { "sibling": { "age": [16, 90] } },
+    "text": "{sibling:Ton frère|Ta sœur} {sibling} vient dîner. Vous parlez du temps et des impôts, et vous évitez l'héritage."
+  },
+  {
+    "id": "q55",
+    "cast": { "grandchild": { "age": [3, 9] } },
+    "text": "{grandchild} te demande si tu as connu la lune entière. Elle est morte il y a trois cents ans."
+  },
+  {
+    "id": "q56",
+    "requires": { "heir": true },
+    "text": "Au cimetière, tu remets droite la pierre {de parent}. La semaine suivante, elle penche à nouveau."
   }
 ]

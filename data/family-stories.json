@@ -1,0 +1,70 @@
+{
+  "news": {
+    "childWedding": {
+      "effects": { "sanity": 3 },
+      "texts": [
+        "{child} se marie avec {childPartner}. La noce dure deux jours et fait trois blessés.",
+        "{child} épouse {childPartner}. Tu ne connais personne dans l'autre famille, et ils sont très nombreux.",
+        "{child} t'annonce son mariage avec {childPartner}, une semaine après la noce.",
+        "{child} se marie avec {childPartner} sous une pluie de poussière. Les invités mangent avec un mouchoir sur la bouche.",
+        "Tu maries {child} avec {childPartner}. Le vin est mauvais, et il n'en reste pas une goutte."
+      ]
+    },
+    "grandchildBirth": {
+      "effects": { "sanity": 4 },
+      "texts": [
+        "{child} a {grandchild:un fils|une fille}. L'enfant s'appelle {grandchild} et te ressemble un peu.",
+        "{grandchild:Un petit-fils|Une petite-fille} est {grandchild:né|née} chez {child} : {grandchild}. Tu apportes une couverture et beaucoup de conseils.",
+        "{child} vient te présenter {grandchild}, {grandchild:né|née} cet hiver. {grandchild:Il|Elle} dort pendant toute la visite.",
+        "{child} a {grandchild:un garçon|une petite fille} à nourrir : {grandchild}. Tu envoies un sac de farine.",
+        "{grandchild} vient de naître chez {child}. Tu fais une journée de route pour voir l'enfant, et une autre pour rentrer."
+      ]
+    },
+    "childDeath": {
+      "effects": { "sanity": -15 },
+      "texts": [
+        "{child} meurt d'une mauvaise fièvre, à {childAge}. Tu portes le cercueil.",
+        "On te ramène le corps {de child} sur une charrette. Un mur est tombé, et c'est allé très vite.",
+        "{child} part un matin dans la poussière et ne revient pas. On retrouve son corps au dégel."
+      ]
+    },
+    "grandchildDeath": {
+      "effects": { "sanity": -8 },
+      "texts": [
+        "{grandchild} meurt pendant l'hiver, à {grandchildAge}. Toute la famille vient à l'enterrement.",
+        "Tu apprends la mort {de grandchild} par une lettre. {grandchild:Il|Elle} avait {grandchildAge}."
+      ]
+    },
+    "spouseDeath": {
+      "effects": { "sanity": -14 },
+      "texts": [
+        "{late} meurt à la fin de l'hiver. Tu continues longtemps à mettre deux assiettes.",
+        "Un matin, {late} ne se réveille pas. Tu restes {assis|assise} à côté du lit jusqu'au soir.",
+        "{late} s'écroule dans la cour en portant du bois. Quand tu arrives, {late:il est mort|elle est morte}."
+      ]
+    },
+    "siblingDeath": {
+      "effects": { "sanity": -5 },
+      "texts": [
+        "{sibling:Ton frère|Ta sœur} {sibling} meurt à {siblingAge}. Vous ne vous étiez pas parlé depuis l'été.",
+        "{sibling:Ton frère|Ta sœur} {sibling} meurt à {siblingAge}. On te donne son manteau.",
+        "{sibling:Ton frère|Ta sœur} {sibling} tombe d'une échelle et meurt, à {siblingAge}. Tu gardes l'échelle.",
+        "Une lettre t'apprend la mort {de sibling}, à {siblingAge}. Elle a mis quatre mois à arriver."
+      ]
+    }
+  },
+  "succession": {
+    "title": "Héritage",
+    "burial": [
+      "On enterre {parent} un matin de gel. Le fossoyeur met une grosse pierre sur la tombe, comme pour tout le monde. Tu restes un peu après les autres.",
+      "Tu portes {parent} au cimetière avec les voisins. La terre est gelée, et il faut la casser à la pioche. La cérémonie dure moins longtemps que le trou.",
+      "C'est toi qui fermes le cercueil {de parent}. Le percepteur attend la fin de la prière pour te demander ton nom et ton adresse."
+    ],
+    "pallor": [
+      "On n'enterre personne : le corps {de parent} est parti marcher dans les collines. Le prêtre fait la cérémonie devant un cercueil vide.",
+      "La Pâleur a emporté {parent}. Tu laisses la porte ouverte pendant une semaine, au cas où, puis tu la refermes."
+    ],
+    "adult": "De retour à la maison, tu comptes ce qui reste. Maintenant, c'est toi qui décides.",
+    "child": "Tu es trop jeune pour décider. C'est {guardian} qui t'élève jusqu'à tes quatorze ans."
+  }
+}

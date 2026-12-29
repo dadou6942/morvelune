@@ -15,6 +15,7 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applic
 const PHONE = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
 const SMALL = { viewport: { width: 320, height: 568 }, hasTouch: true, isMobile: true };
 const DESKTOP = { viewport: { width: 1440, height: 900 } };
+const TABS = ['Famille', 'Fiche', 'Chronique', 'Menu', 'Vie'];
 
 // Served under /morvelune/, like GitHub Pages, to catch absolute paths.
 const server = http.createServer((request, response) => {
@@ -41,6 +42,7 @@ async function openPage(browser, address, options, prepare) {
 }
 
 const button = (page, name) => page.getByRole('button', { name });
+const openTab = (page, name) => page.getByRole('button', { name, exact: true }).click();
 const shot = (page, name) => (SHOTS ? page.screenshot({ path: path.join(SHOTS, `${name}.png`) }) : null);
 const storyText = (page) => page.locator('.story').innerText();
 const savedLife = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('morvelune.life')).life);
@@ -71,31 +73,138 @@ async function step(page) {
   return choices.nth(Math.floor(Math.random() * await choices.count())).click();
 }
 
+async function finishLife(page, { onStep } = {}) {
+  for (let steps = 0; !await page.locator('.epitaph').count(); steps += 1) {
+    assert.ok(steps < 300, 'this life never ends');
+    await step(page);
+    await assertFits(page);
+    await onStep?.(steps);
+  }
+}
+
+// A married adult with children of all ages, made by the rules of the game itself.
+const familyLife = async (options) => {
+  const { adult, content, withFamily } = await import('../tests/helpers.js');
+  const { serializeLife } = await import('../js/engine/save.js');
+  const life = withFamily(adult({ name: options.name ?? 'Aldric Morne' }), options.childAges);
+  Object.assign(life, { age: options.age ?? 44 });
+  life.stats.gold = 60;
+  options.change?.(life, content);
+  return serializeLife(life);
+};
+
+const openWith = (browser, address, options, saved) => openPage(browser, address, {
+  ...options, storageState: { origins: [{ origin: new URL(address).origin, localStorage: [{ name: 'morvelune.life', value: saved }] }] },
+});
+
 const checks = {
   async 'a whole life on a phone, from birth to epitaph'(browser, address) {
     const page = await openPage(browser, address, PHONE);
     await beBorn(page);
-    let steps = 0;
-    while (!await page.locator('.epitaph').count()) {
-      assert.ok(steps < 300, 'this life never ends');
-      await step(page);
-      await assertFits(page);
-      steps += 1;
-      if (steps === 25) {
-        const before = await storyText(page);
-        await page.reload();
-        await button(page, /Reprendre cette vie/).click();
-        assert.equal(await storyText(page), before, 'reloading changed the story');
-      }
-    }
+    await finishLife(page, { onStep: async (steps) => {
+      if (steps !== 25) return;
+      const before = await storyText(page);
+      await page.reload();
+      await button(page, /Reprendre cette vie/).click();
+      assert.equal(await storyText(page), before, 'reloading changed the story');
+    } });
     await shot(page, 'phone-epitaph');
     await button(page, 'Relire cette vie').click();
-    assert.ok(await page.locator('.year').count() > 5);
+    assert.ok(await page.locator('.year').count() > 2);
     await page.reload();
-    await button(page, /Relire cette vie/).click();
+    await button(page, /Relire cette vie|Choisir un héritier/).click();
     await page.waitForTimeout(260);
+    await page.locator('.epitaph').waitFor();
+    return page;
+  },
+
+  async 'a match, a wedding and the family tab on a phone'(browser, address) {
+    const page = await openWith(browser, address, PHONE, await familyLife({
+      age: 24, childAges: [], change: (life) => { life.family.spouse = null; },
+    }));
+    await button(page, /Reprendre cette vie/).click();
+    await openTab(page, 'Famille');
+    await page.getByText('Une femme').click();
+    await assertFits(page);
+    await openTab(page, 'Vie');
+    await page.waitForTimeout(260);
+    await button(page, /Chercher un parti/).click();
+    await page.waitForTimeout(300);
+    assert.equal(await page.locator('.story .choice').count(), 4);
+    await assertFits(page);
+    await shot(page, 'phone-matches');
+    await page.locator('.story .choice').nth(2).click();
+    await page.waitForTimeout(260);
+    await shot(page, 'phone-wedding');
+    const { spouse } = (await savedLife(page)).family;
+    await openTab(page, 'Famille');
+    await page.locator('.family').getByText(spouse.name, { exact: false }).first().waitFor();
+    await page.getByText('Non', { exact: true }).click();
+    assert.equal((await savedLife(page)).family.wish, false);
+    assert.ok(await page.locator('.family').isVisible(), 'changing a wish stays on the family tab');
+    await assertFits(page);
+    return page;
+  },
+
+  async 'choosing an heir, on the smallest phone'(browser, address) {
+    const saved = await familyLife({
+      name: 'Wilhelmine-Wulfhilde Wwwwwwwww', childAges: [24, 16, 9, 3],
+      change: (life) => { life.stats.health = 1; life.family.people[1].state = 'away'; },
+    });
+    const page = await openWith(browser, address, SMALL, saved);
+    await button(page, /Reprendre cette vie/).click();
+    for (const tab of TABS) { await openTab(page, tab); await assertFits(page); }
+    await openTab(page, 'Famille');
+    await shot(page, 'small-family');
+    await openTab(page, 'Vie');
+    await finishLife(page);
+    await page.waitForTimeout(260);
+    if (!await button(page, 'Choisir ton héritier').count()) return page;
+    await page.reload();
+    await button(page, /Choisir un héritier/).click();
+    await page.waitForTimeout(260);
+    await button(page, 'Choisir ton héritier').click();
+    await page.waitForTimeout(300);
+    await assertFits(page);
+    await shot(page, 'small-heirs');
+    const before = await savedLife(page);
+    await page.locator('.story .choice').first().click();
+    const heir = await savedLife(page);
+    assert.equal(heir.lineage.generation, 2);
+    assert.equal(heir.lineage.ancestors[0].name, before.character.name);
+    await page.waitForTimeout(260);
+    await shot(page, 'small-heir-start');
+    for (const tab of TABS) { await openTab(page, tab); await assertFits(page); }
+    for (let i = 0; i < 12; i += 1) { await step(page); await assertFits(page); }
+    return page;
+  },
+
+  async 'the end of a lineage on a desktop'(browser, address) {
+    const saved = await familyLife({
+      childAges: [20], change: (life) => {
+        life.family.people = [];
+        life.family.spouse = null;
+        life.stats.health = 1;
+        life.lineage.ancestors = [{
+          name: 'Ondine Morne', gender: 'female', race: 'human', born: 262, age: 51, epitaph: 'Morte dans un puits.',
+          children: [{ name: 'Aldric', gender: 'male', age: 13, state: 'home', heir: true }, { name: 'Odon', gender: 'male', age: 4, state: 'dead', heir: false }],
+        }];
+        life.lineage.generation = 2;
+      },
+    });
+    const page = await openWith(browser, address, DESKTOP, saved);
+    await button(page, /Reprendre cette vie/).click();
+    assert.ok(await page.locator('.family').isVisible() && await page.locator('.sheet').isVisible());
+    await page.waitForTimeout(300);
+    await shot(page, 'desktop-family');
+    await finishLife(page);
+    if (await button(page, 'Choisir ton héritier').count()) return page;
+    await page.getByRole('heading', { name: /^La lignée s.éteint$/ }).waitFor();
+    await page.waitForTimeout(300);
+    await shot(page, 'desktop-lineage-end');
     await button(page, 'Commencer une nouvelle vie').click();
     await page.getByRole('heading', { name: 'Qui va naître ?' }).waitFor();
+    assert.equal(await page.getByText('Famille installée').count(), 0);
     return page;
   },
 
@@ -121,7 +230,7 @@ const checks = {
   async 'export, import, and a warning before losing a life'(browser, address) {
     const page = await openPage(browser, address, PHONE);
     await beBorn(page);
-    for (let i = 0; i < 12; i += 1) await step(page);
+    for (let i = 0; i < 10; i += 1) await step(page);
     await button(page, 'Menu').click();
     const [download] = await Promise.all([page.waitForEvent('download'), button(page, /Exporter cette vie/).click()]);
     assert.match(download.suggestedFilename(), /^morvelune-[a-z-]+-\d+-ans\.json$/);

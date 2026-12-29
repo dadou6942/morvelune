@@ -1,0 +1,448 @@
+[
+  {
+    "id": "matchmaking",
+    "stage": "matchmaking",
+    "repeat": 1,
+    "title": "Trois partis",
+    "cast": {
+      "suitorA": { "ages": [2, 10], "bond": [28, 40], "income": [0, 1], "dowry": [12, 20] },
+      "suitorB": { "ages": [-3, 5], "bond": [40, 52], "income": [2, 3], "dowry": [0, 5] },
+      "suitorC": { "ages": [-6, 2], "bond": [62, 76], "income": [0, 1], "dowry": [0, 0] }
+    },
+    "text": "À la fin de l'année, trois personnes sont d'accord pour t'épouser. Tu as rencontré chacune d'elles une seule fois.",
+    "choices": [
+      {
+        "text": "Épouser {suitorA}",
+        "shows": "suitorA",
+        "outcome": {
+          "effects": { "sanity": 2 },
+          "family": { "marry": "suitorA" },
+          "texts": [
+            "Les familles discutent de la dot pendant six heures. Vous, vous échangez trois mots. Le soir de la noce, {suitorA} s'installe chez toi avec ses coffres.",
+            "Le notaire compte la dot deux fois. {suitorA} le regarde faire, puis te demande où est sa chambre.",
+            "La noce est longue et très chère, et c'est sa famille qui paie. {suitorA} danse avec tout le monde, et avec toi en dernier."
+          ]
+        }
+      },
+      {
+        "text": "Épouser {suitorB}",
+        "shows": "suitorB",
+        "outcome": {
+          "effects": { "sanity": 4 },
+          "family": { "marry": "suitorB" },
+          "texts": [
+            "La noce est petite. {suitorB} arrive chez toi avec ses outils et te demande ce qu'il y a à réparer. Le lendemain matin, vous êtes déjà au travail.",
+            "Vous vous mariez un matin, entre deux journées de travail. {suitorB} garde ses bottes pour la cérémonie. Le toit est réparé avant la fin du mois.",
+            "{suitorB} parle peu et travaille beaucoup. Pendant le repas de noce, vous découvrez que vous détestez les navets tous les deux. C'est un début."
+          ]
+        }
+      },
+      {
+        "text": "Épouser {suitorC}",
+        "shows": "suitorC",
+        "outcome": {
+          "effects": { "sanity": 8 },
+          "family": { "marry": "suitorC" },
+          "texts": [
+            "Vous riez des mêmes choses depuis le premier jour. {suitorC} n'apporte qu'un manteau et une vieille chèvre. Tes voisins trouvent que tu fais une bêtise.",
+            "Le prêtre doit vous demander deux fois d'arrêter de rire. {suitorC} n'a pas un sou, et tu ne regrettes rien.",
+            "Vous dansez jusqu'au matin avec trois musiciens ivres. {suitorC} s'installe chez toi avec un chat et une seule chaise."
+          ]
+        }
+      },
+      {
+        "text": "Ne choisir personne",
+        "outcome": {
+          "effects": { "will": 2 },
+          "text": "Tu remercies tout le monde et tu rentres chez toi. Des trois, deux ont l'air soulagés."
+        }
+      }
+    ]
+  },
+  {
+    "id": "birth",
+    "stage": "birth",
+    "repeat": 1,
+    "title": "Une naissance",
+    "cast": { "newborn": {} },
+    "texts": [
+      "{newborn:Ton fils est né|Ta fille est née} cette nuit, après quinze heures de travail. Tout le monde a survécu. La sage-femme demande 2 pièces et un nom.",
+      "{newborn:Ton fils est né|Ta fille est née} pendant une tempête de poussière. La sage-femme n'a pas pu venir, et c'est le forgeron qui a aidé. Il s'en est bien sorti.",
+      "{newborn:Ton fils est né|Ta fille est née} avec un mois d'avance. On l'installe dans un panier à pain, près du feu. Au bout de trois semaines, tu commences à y croire.",
+      "{newborn:Ton fils est né|Ta fille est née} au milieu du marché. Les marchands ont tendu des draps pour faire un abri, puis ils ont repris la vente.",
+      "{newborn:Ton fils est né|Ta fille est née} sans un cri. La sage-femme lui frotte le dos avec de la neige, longtemps. Enfin, {newborn:il|elle} pleure.",
+      "{newborn:Ton fils est né|Ta fille est née} à l'aube, avec beaucoup de cheveux et une voix très forte. Les voisins sont au courant avant que tu aies ouvert la porte.",
+      "{newborn:Ton fils est né|Ta fille est née} le jour le plus froid de l'hiver. Le puits est gelé, et on fait fondre de la neige pour {newborn:le|la} laver.",
+      "{newborn:Ton fils est né|Ta fille est née} les yeux grands ouverts, tournés vers la fenêtre. Dehors, on ne voit que la lune. La sage-femme tire le rideau."
+    ],
+    "choices": [
+      {
+        "text": "L'appeler {name1}",
+        "outcome": {
+          "effects": { "sanity": 8, "gold": -2 },
+          "family": { "birth": 0 },
+          "texts": [
+            "Tu dis son nom tout haut pour l'essayer. {newborn} ne réagit pas et s'endort.",
+            "{newborn} crie pendant six semaines. La septième, toute la rue dort enfin.",
+            "Tu montres {newborn} à tous les voisins. Ils trouvent une ressemblance avec toi. À cet âge, {newborn:il|elle} ressemble surtout à un navet."
+          ]
+        }
+      },
+      {
+        "text": "L'appeler {name2}",
+        "outcome": {
+          "effects": { "sanity": 8, "gold": -2 },
+          "family": { "birth": 1 },
+          "texts": [
+            "Le prêtre écrit le nom {de newborn} dans le registre. Il fait une faute, et tu lui fais recommencer la page.",
+            "Tu graves le nom {de newborn} sur le berceau. Le bois est dur, et la dernière lettre est de travers.",
+            "{newborn} te serre le doigt très fort. Tu restes {assis|assise} dans le noir sans bouger, jusqu'à ne plus sentir ta jambe."
+          ]
+        }
+      },
+      {
+        "text": "Lui donner un nom de la famille : {name3}",
+        "requires": { "family": { "names": 3 } },
+        "outcome": {
+          "effects": { "sanity": 8, "gold": -2, "will": 2 },
+          "family": { "birth": 2 },
+          "texts": [
+            "Tu parles longtemps à {newborn} de la personne qui portait ce nom avant. Tu ne racontes que les bons côtés.",
+            "Un vieux voisin pleure quand il entend le nom. Il a bien connu la personne qui le portait avant."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "school",
+    "stage": "school",
+    "repeat": 1,
+    "title": "Que va apprendre {child} ?",
+    "cast": { "child": {} },
+    "texts": [
+      "{child} a {childAge}. C'est l'âge où l'on choisit ce qu'un enfant va apprendre. Il faut décider avant l'hiver.",
+      "{child} a {childAge} et passe ses journées à casser des choses. Il est temps de lui trouver une occupation.",
+      "Le prêtre passe te voir. {child} a {childAge}, dit-il, et un enfant qui n'apprend rien finit voleur ou percepteur."
+    ],
+    "choices": [
+      {
+        "text": "Les armes",
+        "needsGold": 4,
+        "outcome": {
+          "effects": { "gold": -4 },
+          "family": { "school": { "child": "arms" } },
+          "texts": [
+            "Une ancienne sergente lui apprend à tenir une épée, à tomber et à se relever. {child} rentre tous les soirs avec des bleus et te les montre avec fierté.",
+            "{child} s'entraîne avec une épée en bois contre les autres élèves, puis contre un arbre. {child:Il|Elle} gagne surtout contre l'arbre."
+          ]
+        }
+      },
+      {
+        "text": "Le commerce",
+        "needsGold": 4,
+        "outcome": {
+          "effects": { "gold": -4 },
+          "family": { "school": { "child": "trade" } },
+          "texts": [
+            "Tu places {child} chez une marchande de tissus. En quelques mois, {child:il|elle} sait compter, peser et mentir poliment.",
+            "{child} tient les comptes d'un marchand de sel. Le premier mois, {child:il|elle} trouve une erreur. Le deuxième mois, {child:il|elle} comprend que l'erreur était volontaire."
+          ]
+        }
+      },
+      {
+        "text": "Le temple",
+        "outcome": {
+          "family": { "school": { "child": "temple" }, "bond": { "child": -8 } },
+          "texts": [
+            "Les prêtres prennent les enfants gratuitement. {child} apprend à lire, à prier et à laver les morts. Vous ne vous voyez plus que le dimanche.",
+            "{child} se lève avant l'aube pour balayer la poussière du temple. {child:Il|Elle} connaît bientôt tous les noms du cimetière, et vous ne vous voyez plus que le dimanche."
+          ]
+        }
+      },
+      {
+        "text": "Rien, {child} reste avec toi",
+        "outcome": {
+          "effects": { "sanity": 3 },
+          "family": { "school": { "child": "home" }, "bond": { "child": 14 } },
+          "texts": [
+            "{child} te suit partout et apprend ce que tu sais faire. Le prêtre trouve que c'est du gâchis.",
+            "{child} porte l'eau, coupe le petit bois et te pose des questions toute la journée. Tu connais la moitié des réponses."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "child_fever",
+    "stage": "danger",
+    "repeat": 4,
+    "title": "La fièvre {de child}",
+    "cast": { "child": { "age": [1, 6] } },
+    "text": "{child} a de la fièvre depuis hier. {child:Il|Elle} a joué dans la poussière pendant que tu travaillais. Le médecin demande 10 pièces.",
+    "choices": [
+      {
+        "text": "Payer le médecin",
+        "needsGold": 10,
+        "check": { "chance": 85 },
+        "success": {
+          "effects": { "gold": -10 },
+          "family": { "bond": { "child": 4 } },
+          "text": "Le médecin lui fait boire un sirop noir et reste jusqu'au matin. La fièvre tombe au lever du jour."
+        },
+        "failure": {
+          "effects": { "sanity": -20, "gold": -10 },
+          "family": { "dies": "child" },
+          "text": "Le médecin fait tout ce qu'il peut. {child} meurt un peu avant l'aube. Tu paies le médecin, et il s'en va sans rien dire."
+        }
+      },
+      {
+        "text": "{child:Le|La} veiller toi-même",
+        "check": { "stat": "will", "difficulty": 42 },
+        "success": {
+          "effects": { "health": -4 },
+          "family": { "bond": { "child": 10 } },
+          "text": "Tu passes six nuits à lui mouiller le front et à lui parler. La septième nuit, {child} demande à manger.",
+          "death": {
+            "text": "Tu passes six nuits debout, presque sans manger. {child} guérit. Toi, tu t'endors sur la chaise et tu ne te réveilles pas.",
+            "epitaph": "{Mort|Morte} en veillant son enfant malade."
+          }
+        },
+        "failure": {
+          "effects": { "sanity": -20, "health": -4 },
+          "family": { "dies": "child" },
+          "text": "Tu passes six nuits à lui mouiller le front et à lui parler. {child} meurt dans tes bras la dernière nuit.",
+          "death": {
+            "text": "Tu passes six nuits à lui mouiller le front, et tu attrapes la fièvre. On vous enterre le même jour.",
+            "epitaph": "{Mort|Morte} de la même fièvre que son enfant."
+          }
+        }
+      },
+      {
+        "text": "Attendre que ça passe",
+        "check": { "chance": 35 },
+        "success": {
+          "family": { "bond": { "child": -6 } },
+          "text": "La fièvre tombe au bout de cinq jours. {child} a beaucoup maigri et t'a appelé{|e} toutes les nuits."
+        },
+        "failure": {
+          "effects": { "sanity": -25 },
+          "family": { "dies": "child" },
+          "text": "Tu attends trois jours. Quand tu envoies enfin chercher le médecin, {child} est {child:mort|morte}."
+        }
+      }
+    ]
+  },
+  {
+    "id": "child_ice",
+    "stage": "danger",
+    "repeat": 5,
+    "title": "Le trou dans la glace",
+    "cast": { "child": { "age": [5, 12] } },
+    "text": "{child} joue sur l'étang gelé avec d'autres enfants. Tu entends un craquement, puis des cris. Quand tu arrives, il y a un trou dans la glace, et {child} n'est pas sur le bord.",
+    "choices": [
+      {
+        "text": "Plonger",
+        "check": { "stat": "strength", "difficulty": 36 },
+        "success": {
+          "effects": { "health": -6 },
+          "family": { "bond": { "child": 14 } },
+          "text": "L'eau est noire et tu ne vois rien. Tu attrapes un manteau, et {child} est dedans. On vous sort tous les deux avec une échelle.",
+          "death": {
+            "text": "Tu attrapes {child} et tu {child:le|la} pousses vers le trou. On {child:le|la} sort avec une échelle. Toi, tu ne remontes pas.",
+            "epitaph": "{Mort|Morte} sous la glace, en sauvant son enfant."
+          }
+        },
+        "failure": {
+          "effects": { "sanity": -20, "health": -10 },
+          "family": { "dies": "child" },
+          "text": "Tu plonges trois fois et tu ne trouves que de l'eau noire. {child} s'est {child:noyé|noyée}. On retrouve son corps au printemps, quand la glace fond.",
+          "death": {
+            "text": "Tu plonges trois fois. La troisième fois, tu ne retrouves pas le trou. On vous enterre au printemps, côte à côte.",
+            "epitaph": "{Mort|Morte} sous la glace, avec son enfant."
+          }
+        }
+      },
+      {
+        "text": "Ramper avec une longue branche",
+        "check": { "stat": "cunning", "difficulty": 38 },
+        "success": {
+          "family": { "bond": { "child": 8 }, "teach": { "child": { "will": 3 } } },
+          "text": "Tu rampes à plat ventre jusqu'au trou. Une main attrape la branche. Tu tires de toutes tes forces, et {child} sort en crachant de l'eau."
+        },
+        "failure": {
+          "effects": { "sanity": -20 },
+          "family": { "dies": "child" },
+          "text": "La branche est trop courte. Une main sort de l'eau, puis disparaît. Quand les voisins arrivent avec une corde, {child} est {child:mort|morte}."
+        }
+      },
+      {
+        "text": "Payer un nageur",
+        "needsGold": 8,
+        "check": { "chance": 75 },
+        "success": {
+          "effects": { "gold": -8 },
+          "text": "La fille du tonnelier plonge avant même que tu aies sorti ta bourse. Elle ramène {child} par les cheveux."
+        },
+        "failure": {
+          "effects": { "sanity": -20 },
+          "family": { "dies": "child" },
+          "text": "La fille du tonnelier plonge deux fois sans rien trouver. La troisième fois, elle ramène {child}, mais {child:il est mort|elle est morte}. Elle refuse ton argent."
+        }
+      }
+    ]
+  },
+  {
+    "id": "child_storm",
+    "stage": "danger",
+    "repeat": 5,
+    "title": "{child} n'est pas {child:rentré|rentrée}",
+    "cast": { "child": { "age": [5, 12] } },
+    "text": "La tempête de poussière s'est levée dans l'après-midi. {child} gardait les chèvres sur la colline. Les chèvres viennent de rentrer, toutes seules.",
+    "choices": [
+      {
+        "text": "Sortir dans la tempête",
+        "check": { "stat": "will", "difficulty": 38 },
+        "success": {
+          "effects": { "corruption": 6 },
+          "family": { "bond": { "child": 14 } },
+          "text": "Tu marches jusqu'à la nuit en criant son nom. Tu trouves {child} derrière un rocher, {child:serré|serrée} contre la dernière chèvre."
+        },
+        "failure": {
+          "effects": { "sanity": -20, "corruption": 8 },
+          "family": { "dies": "child" },
+          "text": "Tu marches toute la nuit en criant son nom. Au matin, tu trouves {child} sous la poussière, {child:mort|morte} de froid."
+        }
+      },
+      {
+        "text": "Faire un grand feu et sonner la cloche",
+        "check": { "chance": 60 },
+        "success": {
+          "effects": { "reputation": 2 },
+          "family": { "bond": { "child": 4 } },
+          "text": "Tout le village apporte du bois. {child} voit la lumière et marche tout droit. {child:Il|Elle} arrive à minuit, {child:blanc|blanche} de la tête aux pieds."
+        },
+        "failure": {
+          "effects": { "sanity": -20 },
+          "family": { "dies": "child" },
+          "text": "Tout le village apporte du bois, et la cloche sonne jusqu'au matin. {child} n'arrive pas. On retrouve son corps deux jours plus tard."
+        }
+      },
+      {
+        "text": "Attendre la fin de la tempête",
+        "check": { "chance": 40 },
+        "success": {
+          "family": { "bond": { "child": -8 }, "teach": { "child": { "will": 5 } } },
+          "text": "La tempête dure deux jours. {child} revient à pied. {child:Il|Elle} a dormi dans une grotte et te demande pourquoi tu n'es pas {venu|venue}."
+        },
+        "failure": {
+          "effects": { "sanity": -25 },
+          "family": { "dies": "child" },
+          "text": "La tempête dure deux jours. Quand elle s'arrête, tu retrouves {child} à cent pas de la maison, {child:mort|morte} de froid."
+        }
+      }
+    ]
+  },
+  {
+    "id": "child_sleepwalker",
+    "stage": "danger",
+    "repeat": 6,
+    "title": "{child} marche la nuit",
+    "cast": { "child": { "age": [6, 12] } },
+    "text": "Depuis une semaine, {child} se lève la nuit et marche vers les collines, les yeux ouverts. Les malades de la Pâleur partent comme ça, et on ne les revoit pas.",
+    "choices": [
+      {
+        "text": "{child:Le|La} suivre",
+        "check": { "stat": "will", "difficulty": 40 },
+        "success": {
+          "effects": { "corruption": 5, "will": 3 },
+          "family": { "bond": { "child": 12 } },
+          "text": "Tu marches derrière {child} jusqu'en haut de la colline. Des dizaines de malades y regardent la lune. Tu prends {child} par la main, et vous rentrez. Cela ne recommence plus."
+        },
+        "failure": {
+          "effects": { "sanity": -20, "corruption": 8 },
+          "family": { "dies": "child" },
+          "text": "En haut de la colline, des dizaines de malades regardent la lune. Tu perds {child} de vue au milieu d'eux. Au lever du jour, ils sont tous partis, et tu ne revois jamais {child}."
+        }
+      },
+      {
+        "text": "L'attacher à son lit",
+        "check": { "chance": 70 },
+        "success": {
+          "family": { "bond": { "child": -14 } },
+          "text": "Tu attaches une corde à sa cheville tous les soirs pendant trois mois. {child} finit par guérir, et met longtemps à te pardonner."
+        },
+        "failure": {
+          "effects": { "sanity": -20 },
+          "family": { "dies": "child" },
+          "text": "Un matin, la corde est coupée et la porte est ouverte. Tu cherches {child} tout l'hiver. Au printemps, le prêtre écrit son nom dans le registre des morts."
+        }
+      },
+      {
+        "text": "Payer les prêtres pour une veillée",
+        "needsGold": 8,
+        "check": { "chance": 85 },
+        "success": {
+          "effects": { "gold": -8 },
+          "text": "Quatre prêtres chantent autour du lit pendant trois nuits. {child} dort très mal, mais {child:il|elle} ne se lève plus."
+        },
+        "failure": {
+          "effects": { "sanity": -20, "gold": -8 },
+          "family": { "dies": "child" },
+          "text": "Les prêtres chantent pendant trois nuits et s'endorment à la quatrième. Au matin, le lit est vide. On ne retrouve jamais {child}."
+        }
+      }
+    ]
+  },
+  {
+    "id": "child_bite",
+    "stage": "danger",
+    "repeat": 5,
+    "title": "La morsure",
+    "cast": { "child": { "age": [2, 9] } },
+    "text": "Un chien blanc a mordu {child} à la jambe. C'est un chien malade de la Pâleur, et la plaie devient blanche aussi.",
+    "choices": [
+      {
+        "text": "Brûler la plaie au fer",
+        "check": { "stat": "will", "difficulty": 36 },
+        "success": {
+          "effects": { "sanity": -4 },
+          "family": { "bond": { "child": -4 }, "teach": { "child": { "will": 4 } } },
+          "text": "Tu chauffes le fer et tu fais ce qu'il faut, d'un seul coup, sans trembler. {child} hurle, puis s'endort. La plaie redevient rose."
+        },
+        "failure": {
+          "effects": { "sanity": -20 },
+          "family": { "dies": "child" },
+          "text": "Ta main tremble et tu t'y reprends à trois fois. La fièvre arrive le soir même. {child} meurt au bout de quatre jours."
+        }
+      },
+      {
+        "text": "Payer le barbier",
+        "needsGold": 8,
+        "check": { "chance": 85 },
+        "success": {
+          "effects": { "gold": -8 },
+          "text": "Le barbier coupe la peau blanche avec un rasoir et recoud le tout. Il en profite pour couper aussi les cheveux {de child}."
+        },
+        "failure": {
+          "effects": { "sanity": -20, "gold": -8 },
+          "family": { "dies": "child" },
+          "text": "Le barbier coupe la peau blanche avec un rasoir, mais il en reste. {child} meurt au bout de quatre jours."
+        }
+      },
+      {
+        "text": "Laver la plaie et attendre",
+        "check": { "chance": 50 },
+        "success": {
+          "family": { "bond": { "child": 3 } },
+          "text": "Tu laves la plaie matin et soir à l'eau salée. Elle se ferme au bout d'un mois. {child} garde une cicatrice blanche et la montre pour de l'argent."
+        },
+        "failure": {
+          "effects": { "sanity": -20 },
+          "family": { "dies": "child" },
+          "text": "Tu laves la plaie matin et soir, mais le blanc monte le long de la jambe. {child} meurt avant la fin du mois."
+        }
+      }
+    ]
+  }
+]

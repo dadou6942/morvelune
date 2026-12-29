@@ -1,8 +1,9 @@
 // Balance report: node tools/simulate.js [number of lives] [player name]
 // Without a player name, every player is simulated.
+// Then a tenth of that number of whole lineages: how long they last, and what each generation looks like.
 
 import { content } from '../tests/helpers.js';
-import { players, playLife } from './autoplay.js';
+import { players, playLife, playLineage } from './autoplay.js';
 
 const count = Number(process.argv[2] ?? 1000);
 const only = process.argv[3];
@@ -50,4 +51,35 @@ for (const [name, player] of Object.entries(players)) {
   for (const [cause, n] of Object.entries(causes).sort((a, b) => b[1] - a[1]).slice(0, 14)) console.log(' ', percent(n), cause);
   console.log('events seen in a life:');
   for (const event of content.events) console.log(' ', percent(seen[event.id] ?? 0), event.stage.padEnd(9), event.id);
+  reportLineages(name, player);
+}
+
+function reportLineages(name, player) {
+  const lengths = [];
+  const generations = [];
+  for (let i = 0; i < Math.ceil(count / 10); i += 1) {
+    const lives = playLineage(content, { player });
+    lengths.push(lives.length);
+    const seen = new Set();
+    lives.slice(0, 6).forEach((life, index) => {
+      const children = life.family.people.filter((person) => person.parent === null);
+      const events = Object.keys(life.seen);
+      (generations[index] ??= []).push({
+        start: index ? life.log[0].age : 0,
+        death: life.age,
+        gold: life.stats.gold,
+        children: children.length,
+        buried: children.filter((person) => person.state === 'dead').length,
+        repeated: (100 * events.filter((id) => seen.has(id)).length) / Math.max(1, events.length),
+      });
+      events.forEach((id) => seen.add(id));
+    });
+  }
+  lengths.sort((a, b) => a - b);
+  console.log(`\n${lengths.length} lineages of the ${name} player, in generations:`,
+    [0.1, 0.25, 0.5, 0.75, 0.9].map((q) => `${100 * q}%: ${quantile(lengths, q)}`).join('  '));
+  generations.forEach((lives, index) => {
+    const mean = (key) => (lives.reduce((sum, life) => sum + life[key], 0) / lives.length).toFixed(1);
+    console.log(`  generation ${index + 1}:`, Object.keys(lives[0]).map((key) => `${key} ${mean(key)}`).join('  '));
+  });
 }

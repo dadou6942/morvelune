@@ -73,5 +73,34 @@
       "Tu soignes tes blessures et tu laisses les gros travaux aux autres.",
       "Tu te lèves tard toute l'année et tu reprends des forces. Les voisins font des remarques."
     ]
+  },
+  {
+    "id": "match",
+    "name": "Chercher un parti",
+    "requires": { "age": [18, 70], "family": { "married": false } },
+    "effects": { "gold": -1 },
+    "opens": "matchmaking",
+    "hint": "Tu rencontres trois partis",
+    "texts": [
+      "Tu te laves, tu mets une chemise propre et tu vas à toutes les fêtes du canton.",
+      "Tu paies une marieuse. Elle te pose des questions sur tes dents et sur tes dettes.",
+      "Tu passes tes dimanches à la sortie du temple, avec un chapeau neuf.",
+      "Tu dis à tout le monde que tu veux te marier. Les voisins te donnent beaucoup de conseils.",
+      "Tu fais le tour des fermes, à pied, de mars à novembre."
+    ]
+  },
+  {
+    "id": "kin",
+    "name": "T'occuper des tiens",
+    "requires": { "family": { "household": true } },
+    "effects": { "sanity": 6 },
+    "family": { "bond": { "everyone": 14 } },
+    "texts": [
+      "Tu rentres tôt le soir, et vous mangez ensemble presque tous les jours.",
+      "Tu répares le toit, tu bouches les fentes et tu racontes des histoires pendant les tempêtes de poussière.",
+      "Tu emmènes tout le monde à la foire. Il pleut, et personne ne veut rentrer.",
+      "Tu passes l'hiver à la maison. Vous jouez aux osselets et vous vous disputez pour les couvertures.",
+      "Tu soignes les rhumes, tu recouds les manteaux et tu écoutes les plaintes de chacun."
+    ]
   }
 ]
