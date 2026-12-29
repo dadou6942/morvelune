@@ -4,6 +4,7 @@ import { birthChance, birthChanceWith, childrenOf, familyGold, TALENTS } from '.
 import { describeHeir, heirsOf, inheritedTroubles, yearOf } from '../engine/lineage.js';
 import { statInfo } from '../engine/stats.js';
 import { gauge, h, signed } from './dom.js';
+import { gearLeft } from './fight-panel.js';
 
 const LOW_BOND = 30;
 
@@ -171,6 +172,7 @@ export function heirChoice(life, content, onHeir) {
     h('p', {}, heirs.length > 1
       ? "Choisis bien : les autres deviendront ses frères et sœurs, et l'aîné supporte mal d'être écarté."
       : "Il n'y a qu'une personne pour reprendre la maison."),
+    gearLeft(life, content),
     troubles > 0 && h('p', { class: 'sequel' }, troubles > 1 ? `Tu laisses aussi ${troubles} ennuis en cours.` : 'Tu laisses aussi un ennui en cours.'),
     h('ul', { class: 'choice-list' }, heirs.map((heir) => heirButton(life, content, heir, onHeir))),
   ];

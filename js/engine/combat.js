@@ -67,7 +67,7 @@ export function strikePower(life, content, foe) {
 }
 
 // What one should know before starting: how many blows each side can take.
-export function describeFoe(life, content, { foe: id, weakened = 0, win }) {
+export function describeFoe(life, content, { foe: id, weakened = 0, momentum = 0, win }) {
   const foe = foeInfo(life, content, id);
   const vigor = startingVigor(foe, weakened);
   const worst = Math.max(...foe.moves.map((move) =>
@@ -75,6 +75,8 @@ export function describeFoe(life, content, { foe: id, weakened = 0, win }) {
   return {
     name: foe.name,
     vigor,
+    max: foe.vigor,
+    momentum,
     worst,
     blowsToWin: Math.ceil(vigor / strikePower(life, content, foe)),
     blowsToDie: Math.ceil(life.stats.health / worst),
@@ -210,6 +212,7 @@ function roundOptions(life, content, event) {
       index,
       way,
       text: free ? waiting : name,
+      enabled: true,
       check: sure ? null : { stat, chance: chanceFor(life, content, foe, move, way) },
       branches: sure ? [branch('certain')] : [branch('success'), branch('failure')],
     };
@@ -241,6 +244,7 @@ function mercyOptions(life, content, event, tell) {
       index,
       way: 'mercy',
       text: tell(life, content, text),
+      enabled: true,
       check: null,
       branches: [{ kind: 'certain', changes, notes, ending: 'won', fatal: false, sequel: Boolean(outcome.schedule) }],
     };

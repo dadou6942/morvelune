@@ -242,6 +242,36 @@ button { cursor: pointer; }
 .action-grid .change { display: block; margin: 0; font-size: 1.0625rem; line-height: 1.3; }
 .story .choice-list + .button, .story .button { margin-top: 1.2rem; }
 
+/* The foe has its own slab, darker than what can be touched. */
+.fight-told p + p { margin-top: 0.2rem; }
+.fight-told .changes { display: block; margin-top: 0.15rem; font-weight: 700; }
+.foe { padding: 0.75rem 1rem 0.8rem; background: #3d2a2d; clip-path: var(--chipped); }
+.foe > * + * { margin-top: 0.35rem; }
+.foe-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.foe-line strong { font-family: var(--display); font-size: 1.5rem; font-weight: 500; line-height: 1.1; }
+.foe-blow { font-size: 1.25rem; line-height: 1.35; }
+.foe-next { color: var(--ash); font-size: 1.0625rem; }
+.foe .gauge { background: #6b4a4c; }
+.gauge.is-foe .gauge-fill { background: var(--blood); }
+.is-good { color: var(--lichen); }
+.fight-tip { font-size: 1.0625rem; color: var(--ash); }
+.fight-tip.is-bad { color: var(--blood); }
+.fight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fight-grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.fight-grid .choice { display: flex; flex-direction: column; height: 100%; padding: 0.6rem 0.8rem 0.65rem; }
+.fight-grid .branch + .branch { margin-top: 0.15rem; }
+.fight-grid .choice .gauge { margin-block: 0.2rem 0.3rem; }
+.fight-grid .branch { line-height: 1.3; }
+.fight-grid .branch-name { min-width: 0; margin-right: 0.45em; }
+.fight-grid .change { margin-right: 0.45em; }
+.fight-end { display: inline-block; margin-right: 0.6em; font-weight: 700; }
+.fight-mark { display: block; font-weight: 700; }
+.fight-total { display: block; color: var(--ash); font-size: 1.0625rem; font-weight: 400; }
+.price { color: var(--coin); font-size: 1.0625rem; font-weight: 700; }
+.smith h3 { margin-top: 0.6rem; }
+.smith .action-grid { margin-top: 0.6rem; }
+.gear > * + * { margin-top: 0.35rem; }
+
 .life-bottom { padding: 0.55rem 1.1rem calc(0.25rem + env(safe-area-inset-bottom)); background: var(--deep); }
 .vitals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .vital { font-size: 1rem; line-height: 1.25; }
@@ -297,6 +327,13 @@ h4 { margin: 0; font-size: 1.125rem; line-height: 1.3; }
 
 .only-wide { display: none; }
 
+/* A round should fit on a phone: the sky gives its place to the foe. */
+@media (max-width: 63.99rem) {
+  .life[data-phase="fight"] .scene { display: none; }
+  .life[data-phase="fight"] .story > * + * { margin-top: 0.6rem; }
+  .life[data-phase="fight"] .story h2 { font-size: 1.75rem; }
+}
+
 /* ---------- wide screens: everything in view ---------- */
 
 @media (min-width: 64rem) {
@@ -328,6 +365,7 @@ h4 { margin: 0; font-size: 1.125rem; line-height: 1.3; }
 
 @media (max-width: 22rem) {
   .action-grid { grid-template-columns: 1fr; }
+  .fight-grid .choice { padding-inline: 0.6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

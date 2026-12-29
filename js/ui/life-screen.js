@@ -5,10 +5,12 @@ import { currentEvent, eventText, listActions, listChoices, previewAction, previ
 import { heirsOf, yearOf } from '../engine/lineage.js';
 import { changeList, gauge, h, signed } from './dom.js';
 import { raceName, statRows } from './creation.js';
+import { fightStory, fightVerdict, foeLines, gearPanel, openingWords, smithShop } from './fight-panel.js';
 import { familyPanel, generationOf, heirChoice, lineageEnd, personLines, years } from './family-panel.js';
 
 const TABS = [['life', 'Vie'], ['family', 'Famille'], ['sheet', 'Fiche'], ['chronicle', 'Chronique'], ['menu', 'Menu']];
 const DOUBLE_TAP_GUARD = 250;
+const ENDINGS = { won: 'Victoire', calmed: 'Victoire', fled: 'Tu t’échappes', yielded: 'Fin du combat' };
 
 export function createLifeScreen({ content, canvas, scene, handlers }) {
   const top = h('header', { class: 'life-top' });
@@ -61,9 +63,14 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
 
   function branchLine(branch) {
     const names = { success: 'Réussite', failure: 'Échec' };
+    if (branch.foe) {
+      return branch.kind === 'certain' ? foeLines(content, branch.foe)
+        : h('span', { class: 'branch' }, h('span', { class: 'branch-name' }, names[branch.kind]), openingWords(branch.foe));
+    }
     return h('span', { class: 'branch' },
       names[branch.kind] && h('span', { class: 'branch-name' }, names[branch.kind]),
       changeList(content, branch.changes, { notes: branch.notes }),
+      ENDINGS[branch.ending] && life.fight.stage === 'round' && h('span', { class: 'fight-end' }, ENDINGS[branch.ending]),
       branch.fatal && h('span', { class: 'end-mark' }, 'Mortel'),
       branch.sequel && h('span', { class: 'sequel' }, ' Aura des suites'));
   }
@@ -75,21 +82,20 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
 
   function choiceButton(option) {
     const { seized } = life.current;
-    const lost = seized !== null && seized !== option.index;
+    const lost = life.phase === 'event' && seized !== null && seized !== option.index;
     return h('li', {}, h('button', {
       class: `choice ${lost ? 'is-lost' : ''}`,
       'data-choice': '',
       disabled: lost || !option.enabled,
-      onclick: guarded(() => handlers.onOption(option.index)),
+      onclick: guarded(() => (life.phase === 'fight' ? handlers.onFight : handlers.onOption)(option.index)),
     },
     h('span', { class: 'choice-name' }, option.text),
     option.person && personLines(life, content, option.person),
     option.special && h('span', { class: 'choice-note' }, `Réservé : ${specialTag(option.special)}`),
     option.needsGold > 0 && h('span', { class: 'choice-note' }, `Il te faut ${option.needsGold} or`),
     option.check && [
-      h('span', { class: 'odds' }, option.check.stat
-        ? `${statInfo(content, option.check.stat).name}, ${option.check.chance} % de chances`
-        : `${option.check.chance} % de chances`),
+      h('span', { class: 'odds' }, [option.check.stat && statInfo(content, option.check.stat).name,
+        `${option.check.chance} %${life.phase === 'fight' ? '' : ' de chances'}`].filter(Boolean).join(', ')),
       gauge(option.check.chance),
     ],
     option.branches.map(branchLine)));
@@ -152,6 +158,7 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
         action.hint && h('span', { class: 'choice-note' }, action.hint),
         preview.fatal && h('span', { class: 'end-mark' }, 'Mortel')));
       })),
+      smithShop(life, content, (id) => guarded(() => handlers.onBuy(id))()),
     ];
   }
 
@@ -170,16 +177,17 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
   }
 
   function outcomeStory() {
-    const { title, choice, kind, check, lines, changes, notes, notices: found, fatal } = life.result;
-    const verdict = { success: ['Réussite', 'is-good'], failure: ['Échec', 'is-bad'] }[kind];
+    const { title, choice, kind, check, rounds, lines, changes, notes, notices: found, fatal } = life.result;
+    const verdict = check ? { success: [`Réussite (${check.chance} % de chances)`, 'is-good'], failure: [`Échec (${check.chance} % de chances)`, 'is-bad'] }[kind]
+      : fightVerdict(life.result);
     const label = fatal ? 'Fermer les yeux'
       : life.age < content.balance.adultAge ? 'Grandir' : 'Année suivante';
     return [
       h('h2', {}, title),
       choice && h('p', { class: 'story-choice' }, choice),
-      verdict && h('p', { class: `verdict ${verdict[1]}` }, `${verdict[0]} (${check.chance} % de chances)`),
+      verdict && h('p', { class: `verdict ${verdict[1]}` }, verdict[0]),
       lines.map((line) => h('p', {}, line)),
-      h('p', { class: 'story-changes' }, changeList(content, changes, { notes })),
+      h('p', { class: 'story-changes' }, rounds && h('span', { class: 'fight-total' }, 'Sur tout le combat'), changeList(content, changes, { notes })),
       notices(found),
       mainButton(label, handlers.onContinue),
     ];
@@ -206,15 +214,16 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
     fillStory(heirChoice(life, content, (id) => guarded(() => handlers.onHeir(id))()));
   }
 
-  function fillStory(parts) {
+  // Buying something changes the numbers on the page, not the place one is reading.
+  function fillStory(parts, keepPlace = false) {
+    const place = keepPlace ? [main.scrollTop, story.scrollTop] : [0, 0];
     story.replaceChildren(...[parts].flat(Infinity).filter(Boolean));
-    main.scrollTop = 0;
-    story.scrollTop = 0;
+    [main.scrollTop, story.scrollTop] = place;
     story.focus({ preventScroll: true });
   }
 
   const STORIES = {
-    birth: birthStory, actions: actionsStory, event: eventStory, outcome: outcomeStory, dead: epitaphStory,
+    birth: birthStory, actions: actionsStory, event: eventStory, fight: () => fightStory(life, content, { choiceButton }), outcome: outcomeStory, dead: epitaphStory,
   };
 
   // ---------- other panels ----------
@@ -236,6 +245,7 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
         [find(content.qualities, quality), find(content.flaws, flaw)].map((trait) =>
           h('p', {}, h('strong', {}, `${trait.name}. `), trait.rule ?? trait.text))),
       stage && h('div', { class: 'stage-notice' }, h('h3', {}, stage.name), h('p', {}, stage.summary), h('p', {}, pallorRules(stage))),
+      life.age >= content.combat.minAge && gearPanel(life, content),
       h('div', {}, statRows(content, shown, (info) => [
         info.id === 'health' && cap < 100 && h('p', { class: 'stat-help' }, `À ton âge, ta santé ne dépasse plus ${cap}.`),
         h('p', { class: 'stat-help' }, info.help),
@@ -270,7 +280,7 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
 
   // ---------- public ----------
 
-  function update(next, panel) {
+  function update(next, panel, { keepPlace } = {}) {
     life = next;
     shownAt = performance.now();
     top.replaceChildren(
@@ -285,8 +295,11 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
     renderSheet();
     renderChronicle();
     renderMenu();
+    const place = main.scrollTop;
+    root.dataset.phase = life.phase;
     openPanel(panel);
-    fillStory(STORIES[life.phase]());
+    if (keepPlace) main.scrollTop = place;
+    fillStory(STORIES[life.phase](), keepPlace);
     scene.show(sceneFor(life, content));
   }
 
