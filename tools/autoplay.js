@@ -1,0 +1,78 @@
+// Plays whole lives without a page. Used by the balance report and by the tests.
+
+import { chooseAction, chooseOption, createLife, currentEvent, listChoices, previewAction, previewUpkeep, proceed } from '../js/engine/life.js';
+
+const pickFrom = (list, random) => list[Math.floor(random() * list.length)];
+
+export function randomCharacter(content, random) {
+  const gender = pickFrom(['male', 'female'], random);
+  return {
+    name: pickFrom(content.names[gender], random),
+    gender,
+    race: pickFrom(content.races, random).id,
+    origin: pickFrom(content.origins, random).id,
+    quality: pickFrom(content.qualities, random).id,
+    flaw: pickFrom(content.flaws, random).id,
+  };
+}
+
+const WORTH = { health: 1, sanity: 0.5, corruption: -0.8, reputation: 0.3, gold: 0.7, strength: 0.6, cunning: 0.6, will: 0.6 };
+
+function branchValue(branch, life) {
+  const worth = { ...WORTH, health: life.stats.health < 35 ? 2.5 : 1, sanity: life.stats.sanity < 25 ? 1.5 : 0.5 };
+  const sum = branch.changes.reduce((total, { stat, delta }) => total + delta * worth[stat], 0);
+  return branch.fatal ? -400 : sum;
+}
+
+function optionValue(option, life) {
+  if (!option.check) return branchValue(option.branches[0], life);
+  const p = option.check.chance / 100;
+  return p * branchValue(option.branches[0], life) + (1 - p) * branchValue(option.branches[1], life);
+}
+
+const best = (list, valueOf) => list.reduce((a, b) => (valueOf(b) > valueOf(a) ? b : a));
+
+// Three ways to play: fully at random; reading every number; or looking after
+// oneself but picking event choices out of curiosity, which is closest to a person.
+export const players = {
+  random: {
+    action: (life, content, random) => pickFrom(content.actions, random).id,
+    option: (life, options, random) => pickFrom(options, random),
+  },
+  careful: {
+    action(life, content, random) {
+      const { stats } = life;
+      const can = (id) => !previewAction(life, content, content.actions.find((a) => a.id === id)).fatal;
+      const drain = previewUpkeep(life, content).changes.find((c) => c.stat === 'health')?.delta ?? 0;
+      if (stats.gold < 4 && can('work')) return 'work';
+      if (stats.health + drain < 30) return 'rest';
+      if (stats.sanity < 20) return stats.gold > 8 ? 'tavern' : 'pray';
+      if (stats.gold < 16) return 'work';
+      return pickFrom(['train', 'study', 'pray', 'work'], random);
+    },
+    option: (life, options) => best(options, (option) => optionValue(option, life)),
+  },
+};
+
+players.curious = { action: players.careful.action, option: players.random.option };
+
+export function playLife(content, { player = players.random, random = Math.random, character, onStep } = {}) {
+  let life = createLife(content, character ?? randomCharacter(content, random), Math.floor(random() * 2 ** 32));
+  for (let step = 0; life.phase !== 'dead'; step += 1) {
+    if (step > 2000) throw new Error('This life never ends');
+    onStep?.(life);
+    const before = life;
+    if (life.phase === 'actions') {
+      life = chooseAction(life, content, player.action(life, content, random));
+    } else if (life.phase === 'event') {
+      const options = listChoices(life, content, currentEvent(life, content))
+        .filter((option) => option.enabled && (life.current.seized === null || life.current.seized === option.index));
+      life = chooseOption(life, content, player.option(life, options, random).index);
+    } else {
+      life = proceed(life, content);
+    }
+    if (life === before) throw new Error(`Stuck in phase ${life.phase}`);
+  }
+  onStep?.(life);
+  return life;
+}

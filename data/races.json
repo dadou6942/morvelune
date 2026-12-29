@@ -1,0 +1,38 @@
+[
+  {
+    "id": "human",
+    "name": { "male": "Humain", "female": "Humaine" },
+    "text": "Majoritaires. Ils meurent en général avant d'avoir compris.",
+    "rule": "La santé mentale baisse moins vite : ils oublient.",
+    "start": { "reputation": 5, "gold": 5 },
+    "scale": { "sanity": { "loss": 0.7 } },
+    "birth": "La sage-femme te compte les doigts, trouve le bon nombre et réclame un supplément."
+  },
+  {
+    "id": "elf",
+    "name": { "male": "Elfe", "female": "Elfe" },
+    "text": "Immortels tant que la lune vivait. Ils vieillissent depuis, et le prennent très mal.",
+    "rule": "La vieillesse les ronge moins vite.",
+    "start": { "will": 10, "cunning": 5, "sanity": -12, "strength": -4 },
+    "agingScale": 0.7,
+    "birth": "Les Elfes présents te souhaitent une longue vie, puis se taisent. Plusieurs sortent pleurer."
+  },
+  {
+    "id": "dwarf",
+    "name": { "male": "Nain", "female": "Naine" },
+    "text": "Ils ont creusé pour fuir la poussière. Ils vendent maintenant des places à l'abri, hors de prix.",
+    "rule": "Les événements leur donnent moins de Pâleur.",
+    "start": { "strength": 8, "health": 5, "reputation": -8 },
+    "scale": { "corruption": { "gain": 0.6 } },
+    "birth": "Ta naissance est facturée : quatre heures de galerie chauffée, eau comprise. Tu commences ta vie avec une dette, comme tout le monde ici."
+  },
+  {
+    "id": "orc",
+    "name": { "male": "Orque", "female": "Orque" },
+    "text": "Ruinés par la paix, reconvertis en percepteurs de l'impôt sur la poussière.",
+    "rule": "Touchent une pension : la vie leur coûte 1 or de moins par an.",
+    "start": { "strength": 10, "health": 8, "will": 2, "reputation": -14, "cunning": -4 },
+    "yearly": { "gold": 1 },
+    "birth": "On t'inscrit au registre des naissances en double exemplaire. Le premier mot que tu entends est « tampon »."
+  }
+]

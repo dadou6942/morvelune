@@ -1,0 +1,57 @@
+{
+  "birthTitle": "Naissance",
+  "adulthood": "Tu as quatorze ans. On estime que tu as assez profité de l'enfance, et on te rend tes chaussures. À partir de maintenant, chaque année est à toi.",
+  "deaths": {
+    "oldAge": {
+      "title": "La vieillesse",
+      "texts": [
+        "Un soir, tu t'assois pour reprendre ton souffle. Il ne revient pas.",
+        "Tu te couches tôt. Au matin, tout le monde est debout sauf toi, et cette fois ça dure.",
+        "Ton cœur s'arrête entre deux phrases. On attend poliment la fin de la seconde."
+      ],
+      "epitaphs": [
+        "{Mort|Morte} de vieillesse, ce que personne n'avait prévu.",
+        "{Mort|Morte} d'avoir trop duré.",
+        "{Mort|Morte} dans son lit. Le lit a demandé pardon.",
+        "{Usé|Usée} jusqu'à la corde, puis {rendu|rendue} au propriétaire."
+      ]
+    },
+    "hunger": {
+      "title": "La faim",
+      "texts": [
+        "L'hiver est long, et tu n'as plus rien à vendre. Tu manges ta ceinture en mars. En avril, elle n'aurait plus rien tenu.",
+        "Tu rêves d'un pain. Tu ne te réveilles pas avant de l'avoir fini."
+      ],
+      "epitaphs": [
+        "{Mort|Morte} de faim, à deux rues d'un banquet.",
+        "{Mort|Morte} de faim. A laissé une assiette très propre."
+      ]
+    },
+    "exhaustion": {
+      "title": "Le corps lâche",
+      "texts": [
+        "Tu forces une fois de trop. Quelque chose cède, à l'intérieur, avec un bruit de corde.",
+        "Tu avais dit que tu te reposerais plus tard. C'est plus tard."
+      ],
+      "epitaphs": ["{Mort|Morte} d'épuisement. Aurait dû s'asseoir."]
+    },
+    "pallor": {
+      "title": "La Pâleur",
+      "texts": [
+        "Un matin, ton reflet se lève sans toi. Tu n'es pas {mort|morte}. Ce n'est simplement plus toi qui rentres à la maison.",
+        "La dernière chose qui t'appartenait s'en va sans bruit. Ce qui reste se lève, te remercie et sort regarder la lune."
+      ],
+      "epitaphs": [
+        "{Emporté|Emportée} par la Pâleur. Le corps marche encore.",
+        "{Parti|Partie} avec la lune. Ce qui reste salue très poliment."
+      ]
+    },
+    "event": {
+      "texts": [
+        "Tu ne te relèves pas.",
+        "C'est la dernière chose qui t'arrive.",
+        "Le monde devient très simple, puis il s'arrête."
+      ]
+    }
+  }
+}

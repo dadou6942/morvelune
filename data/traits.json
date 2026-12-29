@@ -1,0 +1,18 @@
+{
+  "qualities": [
+    { "id": "mule", "name": "Constitution de mule", "text": "Rien ne te tue du premier coup.", "rule": "Tu perds moins de santé dans les coups durs.", "start": { "health": 8 }, "scale": { "health": { "loss": 0.75 } } },
+    { "id": "tongue", "name": "Langue agile", "text": "Tu pourrais vendre un cercueil à quelqu'un qui n'en a pas l'usage.", "start": { "cunning": 12 } },
+    { "id": "lungs", "name": "Poumons clairs", "text": "La poussière entre, visite et ressort.", "rule": "Tu prends deux fois moins de Pâleur.", "scale": { "corruption": { "gain": 0.5 } } },
+    { "id": "sleeper", "name": "Sommeil de plomb", "text": "Tu dors bien. Dans ce pays, c'est suspect.", "rule": "Ta santé mentale baisse de 1 point de moins par an.", "yearly": { "sanity": 1 } },
+    { "id": "lucky", "name": "Main heureuse", "text": "La chance te suit. Elle a l'air de chercher quelque chose.", "rule": "Toutes tes chances de réussite augmentent de 6 %.", "checkBonus": 6 },
+    { "id": "honest", "name": "Visage honnête", "text": "On te confie des enfants, des clés et des meurtres.", "start": { "reputation": 18 } }
+  ],
+  "flaws": [
+    { "id": "frail", "name": "Poitrine fragile", "text": "Tu tousses depuis ta naissance. Tout le monde a pris l'habitude.", "start": { "health": -14 } },
+    { "id": "listener", "name": "Entend la lune", "text": "Elle parle surtout la nuit. Elle se répète beaucoup.", "rule": "Ta santé mentale baisse de 1 point de plus par an.", "start": { "will": 4 }, "yearly": { "sanity": -1 } },
+    { "id": "spender", "name": "Poche percée", "text": "L'argent te quitte. Il ne te doit pas d'explication.", "rule": "Vivre te coûte 1 or de plus par an.", "yearly": { "gold": -1 } },
+    { "id": "grudge", "name": "Rancune tenace", "text": "Tu tiens une liste. Elle est classée par saison.", "start": { "reputation": -14, "will": 3 } },
+    { "id": "clumsy", "name": "Deux mains gauches", "text": "Tu as déjà cassé une enclume.", "rule": "Toutes tes chances de réussite baissent de 6 %.", "checkBonus": -6 },
+    { "id": "licker", "name": "Goût de la poussière", "text": "Tu y as goûté au berceau. Ça manque de sel.", "rule": "Tu prends plus de Pâleur.", "start": { "corruption": 6 }, "scale": { "corruption": { "gain": 1.4 } } }
+  ]
+}

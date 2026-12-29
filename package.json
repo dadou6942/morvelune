@@ -1,0 +1,12 @@
+{
+  "name": "morvelune",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A dark fantasy life simulator played in the browser. No build step, no dependencies.",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test tests/*.test.js",
+    "simulate": "node tools/simulate.js"
+  }
+}
