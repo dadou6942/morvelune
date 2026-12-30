@@ -4,6 +4,7 @@
 //   gear: { weapon: { id, kills, bearers } | null, armour: { id } | null }
 
 import { pick } from './rng.js';
+import { perkOf } from './jobs.js';
 
 const byId = (list, id) => list.find((item) => item.id === id);
 const lower = (text) => text.charAt(0).toLowerCase() + text.slice(1);
@@ -55,15 +56,16 @@ export function isBetterWeapon(life, content, id) {
 // ---------------------------------------------------------------- the smith
 
 // The same goods all year long, without spending any of the life's own luck.
-function smithLuck(life) {
-  let seed = life.born + life.age;
+export function yearLuck(life, salt = 0) {
+  let seed = life.born + life.age + salt;
   for (const letter of life.character.name) seed = (Math.imul(seed, 31) + letter.charCodeAt(0)) >>> 0;
   return { rng: seed };
 }
 
 export function smithOffers(life, content) {
   if (life.phase !== 'actions' || life.age < content.combat.minAge) return [];
-  const luck = smithLuck(life);
+  const luck = yearLuck(life);
+  const { discount = 0 } = perkOf(life, content);
   const goods = (list) => list.filter((item) => item.price && !item.found);
   const first = pick(luck, goods(content.weapons));
   const second = pick(luck, goods(content.weapons).filter((item) => item !== first));
@@ -71,9 +73,10 @@ export function smithOffers(life, content) {
     const slot = slotOf(content, item.id);
     const old = itemIn(life, content, slot);
     const takenBack = Math.floor((old?.price ?? 0) * content.combat.tradeIn);
-    const cost = Math.max(0, item.price - takenBack);
+    const price = Math.round(item.price * (1 - discount / 100));
+    const cost = Math.max(0, price - takenBack);
     const owned = old === item;
-    return { item, slot, old, owned, takenBack, cost, enabled: !owned && life.stats.gold >= cost };
+    return { item, slot, old, owned, takenBack, price, cost, enabled: !owned && life.stats.gold >= cost };
   });
 }
 

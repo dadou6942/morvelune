@@ -1,0 +1,662 @@
+[
+  {
+    "id": "snow_pass",
+    "stage": "road",
+    "peril": "la neige ferme le col",
+    "title": "Le col fermé",
+    "text": "La neige tombe trois semaines trop tôt. Le col est encore ouvert, mais on ne voit plus la route. Derrière toi, il y a une auberge pleine.",
+    "choices": [
+      {
+        "text": "Passer quand même",
+        "check": { "stat": "strength", "difficulty": 40 },
+        "success": {
+          "effects": { "strength": 2 },
+          "cargo": 1,
+          "text": "Tu pousses la charrette à chaque virage. Tu arrives de l'autre côté avec les mains en sang, et tu vends tout au prix prévu."
+        },
+        "failure": {
+          "effects": { "health": -14 },
+          "cargo": 0.5,
+          "text": "La charrette glisse dans le ravin avec la moitié du chargement. Tu finis la route à pied, avec ce que tu peux porter.",
+          "death": {
+            "text": "La charrette glisse et t'emporte dans le ravin. On te retrouve au printemps, avec la marchandise.",
+            "epitaph": "{Mort|Morte} dans la neige d'un col, à côté d'une charrette."
+          }
+        }
+      },
+      {
+        "text": "Attendre à l'auberge",
+        "outcome": {
+          "effects": { "health": 3 },
+          "cargo": 0.5,
+          "text": "Le col rouvre au bout de cinq semaines. L'auberge t'a coûté cher, et les prix ont baissé. Tu ne touches que la moitié de l'argent."
+        }
+      },
+      {
+        "text": "Abandonner la charrette et rentrer",
+        "outcome": {
+          "effects": { "sanity": -3 },
+          "cargo": 0,
+          "text": "Tu détaches le cheval et tu rentres vite. Les loups et les voyageurs se partagent le reste."
+        }
+      }
+    ]
+  },
+  {
+    "id": "broken_wheel",
+    "stage": "road",
+    "peril": "le chemin casse les roues",
+    "title": "La roue cassée",
+    "text": "La roue arrière casse au milieu de nulle part. La charrette penche, et la nuit tombe. Au loin, quelqu'un arrive avec une lanterne.",
+    "choices": [
+      {
+        "text": "Réparer la roue",
+        "check": { "stat": "strength", "difficulty": 38 },
+        "success": {
+          "effects": { "strength": 2 },
+          "cargo": 1,
+          "text": "Tu tailles un rayon dans une branche et tu le fais entrer à coups de pierre. La roue tient jusqu'à la ville."
+        },
+        "failure": {
+          "effects": { "sanity": -4 },
+          "cargo": 0.5,
+          "text": "La roue lâche encore, deux fois. Tu arrives avec trois jours de retard et une partie du chargement dans le fossé."
+        }
+      },
+      {
+        "text": "Attendre la lanterne",
+        "check": { "stat": "cunning", "difficulty": 38 },
+        "success": {
+          "effects": { "sanity": 3, "reputation": 2 },
+          "cargo": 1,
+          "text": "C'est un charron qui rentre chez lui. Tu lui paies à boire à l'auberge suivante, et il ne te demande rien d'autre."
+        },
+        "failure": {
+          "effects": { "sanity": -8 },
+          "cargo": 0,
+          "text": "Il n'y a personne sous la lanterne. Elle avance toute seule. Quand tu oses revenir le matin, la charrette est vide."
+        }
+      },
+      {
+        "text": "Vendre sur place aux passants",
+        "outcome": {
+          "cargo": 0.5,
+          "text": "Tu étales la marchandise au bord de la route pendant quatre jours. Les gens sentent que tu n'as pas le choix et paient la moitié."
+        }
+      }
+    ]
+  },
+  {
+    "id": "bridge_bandits",
+    "stage": "road",
+    "peril": "des bandits tiennent le pont",
+    "title": "Les bandits du pont",
+    "text": "Une chaîne barre le pont. Derrière, il y a trois bandits et un feu. Le plus grand t'explique que le pont est à eux depuis ce matin.",
+    "choices": [
+      {
+        "text": "Te battre avec le chef",
+        "outcome": {
+          "text": "Les deux autres reculent pour regarder. Le chef prend un gourdin et enlève son manteau.",
+          "fight": {
+            "foe": "highwayman",
+            "win": {
+              "cargo": 1,
+              "effects": { "reputation": 4 },
+              "text": "Les deux autres décrochent la chaîne et te souhaitent bonne route. Tu vends tout au prix prévu."
+            },
+            "fled": {
+              "cargo": 0,
+              "effects": { "reputation": -2 },
+              "text": "Tu cours sans te retourner. Les bandits gardent la charrette, le cheval et ton repas."
+            },
+            "yielded": {
+              "cargo": 0,
+              "text": "Tu lèves les mains. Ils prennent la charrette et te laissent tes bottes."
+            }
+          }
+        }
+      },
+      {
+        "text": "Leur laisser la moitié du chargement",
+        "outcome": {
+          "effects": { "sanity": -2 },
+          "cargo": 0.5,
+          "text": "Ils choisissent eux-mêmes, sans se presser, et te donnent un reçu. Il est valable jusqu'à dimanche."
+        }
+      },
+      {
+        "text": "Dire que tu transportes un malade",
+        "check": { "stat": "cunning", "difficulty": 42 },
+        "success": {
+          "effects": { "cunning": 2 },
+          "cargo": 1,
+          "text": "Tu te mets de la farine sur le visage et tu tousses. Ils décrochent la chaîne et te demandent d'aller vite."
+        },
+        "failure": {
+          "effects": { "sanity": -3 },
+          "cargo": 0,
+          "text": "Le chef soulève la bâche. Il trouve la marchandise et pas de malade. Il garde tout, pour le principe."
+        }
+      }
+    ]
+  },
+  {
+    "id": "thief_inn",
+    "stage": "road",
+    "peril": "les aubergistes volent les marchands",
+    "title": "Une auberge trop aimable",
+    "text": "L'aubergiste refuse que tu paies ta chambre. La soupe est excellente et le lit est propre. La clé de la remise, par contre, a disparu.",
+    "choices": [
+      {
+        "text": "Dormir dans la remise, sur la marchandise",
+        "check": { "stat": "will", "difficulty": 40 },
+        "success": {
+          "effects": { "will": 2, "sanity": -2 },
+          "cargo": 1,
+          "text": "Vers minuit, la porte s'ouvre. L'aubergiste te voit {assis|assise} sur les caisses, dit qu'il s'est trompé de porte et repart. Tu ne dors pas, et tu ne perds rien."
+        },
+        "failure": {
+          "effects": { "sanity": -4 },
+          "cargo": 0.5,
+          "text": "Tu t'endors vers trois heures. Au matin, il manque la moitié des caisses autour de toi."
+        }
+      },
+      {
+        "text": "Partir tout de suite, de nuit",
+        "check": { "stat": "cunning", "difficulty": 40 },
+        "success": {
+          "effects": { "cunning": 2 },
+          "cargo": 1,
+          "text": "Tu sors par l'écurie pendant qu'on t'attend devant. Tu vends tout au prix prévu, et tu as mangé gratuitement."
+        },
+        "failure": {
+          "effects": { "sanity": -3 },
+          "cargo": 0.5,
+          "text": "Ils te suivent avec des chiens. Tu jettes des caisses sur la route pour les ralentir."
+        }
+      },
+      {
+        "text": "Profiter du lit",
+        "outcome": {
+          "effects": { "health": 5, "sanity": 3 },
+          "cargo": 0,
+          "text": "Tu dors très bien. Au matin, l'auberge est vide. L'aubergiste est parti avec ta marchandise, ton cheval et les draps des autres chambres."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dust_storm",
+    "stage": "road",
+    "peril": "une tempête de poussière arrive",
+    "title": "Le mur blanc",
+    "text": "Une tempête de poussière avance sur la plaine. C'est un mur blanc, haut comme un clocher. Tu as une bâche, et elle ne couvrira pas tout.",
+    "choices": [
+      {
+        "text": "Couvrir la marchandise",
+        "outcome": {
+          "effects": { "corruption": 11, "health": -5 },
+          "cargo": 1,
+          "text": "Tu te couches à côté, un linge sur la bouche. La tempête dure deux jours. La marchandise est comme neuve. Toi, tu craches blanc jusqu'à la ville.",
+          "death": {
+            "text": "Tu te couches à côté, un linge sur la bouche. La tempête dure deux jours, et tu meurs avant la fin. La marchandise, elle, est comme neuve.",
+            "epitaph": "{Étouffé|Étouffée} par la poussière en protégeant sa marchandise."
+          }
+        }
+      },
+      {
+        "text": "Te couvrir toi",
+        "outcome": {
+          "effects": { "corruption": 3 },
+          "cargo": 0.5,
+          "text": "Tu passes deux jours sous la bâche. Quand tu sors, la moitié du chargement est perdue sous un mètre de blanc."
+        }
+      },
+      {
+        "text": "Courir vers la grange, là-bas",
+        "check": { "stat": "strength", "difficulty": 44 },
+        "success": {
+          "effects": { "strength": 2, "corruption": 2 },
+          "cargo": 1,
+          "text": "Le cheval comprend le danger avant toi. Vous passez la porte au dernier moment, et la charrette aussi."
+        },
+        "failure": {
+          "effects": { "corruption": 9, "sanity": -4 },
+          "cargo": 0,
+          "text": "La grange n'a plus de toit. La tempête vous rattrape à l'intérieur, et il ne reste rien à vendre."
+        }
+      }
+    ]
+  },
+  {
+    "id": "restless_cargo",
+    "stage": "road",
+    "peril": "le chargement bouge la nuit",
+    "title": "Des bruits dans la charrette",
+    "text": "Depuis deux nuits, le chargement tape contre le bois. Cette nuit, il tape en rythme. Le cheval refuse d'avancer.",
+    "choices": [
+      {
+        "text": "Ouvrir et regarder",
+        "check": { "stat": "will", "difficulty": 44 },
+        "success": {
+          "effects": { "will": 3 },
+          "cargo": 1,
+          "text": "Une main sèche s'est coincée entre deux planches et essaie de se dégager. Tu la remets à sa place, bien à plat. Il n'y a plus un bruit jusqu'à la livraison."
+        },
+        "failure": {
+          "effects": { "sanity": -9 },
+          "cargo": 0.5,
+          "text": "Une jambe sèche saute de la charrette et part dans les champs. Le client voit qu'il en manque et paie la moitié."
+        }
+      },
+      {
+        "text": "Chanter plus fort",
+        "outcome": {
+          "effects": { "sanity": -9 },
+          "cargo": 1,
+          "text": "Tu chantes pendant six jours et six nuits. Tu livres tout, sans voix, et tu entends encore le rythme avant de t'endormir."
+        }
+      },
+      {
+        "text": "Tout enterrer au bord de la route",
+        "outcome": {
+          "effects": { "will": 2, "sanity": -2 },
+          "cargo": 0,
+          "text": "Tu creuses jusqu'à l'aube et tu dis une prière. En partant, tu entends taper sous la terre."
+        }
+      }
+    ]
+  },
+  {
+    "id": "high_ford",
+    "stage": "road",
+    "peril": "la rivière est haute",
+    "title": "Le gué",
+    "text": "La pluie a fait monter la rivière. Le gué se passe d'habitude avec de l'eau aux genoux. Ce matin, un arbre entier descend le courant.",
+    "choices": [
+      {
+        "text": "Traverser maintenant",
+        "check": { "stat": "strength", "difficulty": 42 },
+        "success": {
+          "effects": { "strength": 2 },
+          "cargo": 1,
+          "text": "L'eau arrive à la poitrine du cheval. Tu tires sur la bride et tu ne lâches pas. Vous sortez de l'autre côté, trempés, avec tout le chargement."
+        },
+        "failure": {
+          "effects": { "health": -13 },
+          "cargo": 0,
+          "text": "Une branche renverse la charrette. Tu nages jusqu'au bord, et tu regardes le reste partir vers la mer.",
+          "death": {
+            "text": "Une branche renverse la charrette. Tu restes {coincé|coincée} dessous. On te retrouve deux villages plus bas.",
+            "epitaph": "{Noyé|Noyée} au passage d'un gué."
+          }
+        }
+      },
+      {
+        "text": "Payer le passeur",
+        "needsGold": 7,
+        "outcome": {
+          "effects": { "gold": -7 },
+          "cargo": 1,
+          "text": "Le passeur fait quatre voyages avec son bac. Il chante, il est cher, et il connaît son métier."
+        }
+      },
+      {
+        "text": "Attendre que l'eau baisse",
+        "outcome": {
+          "effects": { "sanity": -2 },
+          "cargo": 0.5,
+          "text": "Il pleut encore neuf jours. L'humidité abîme la moitié du chargement."
+        }
+      }
+    ]
+  },
+  {
+    "id": "two_lords",
+    "stage": "road",
+    "peril": "deux seigneurs réclament un péage",
+    "title": "Une route, deux seigneurs",
+    "text": "Deux seigneurs se disputent la route depuis vingt ans. Chacun a mis un péage, à dix pas l'un de l'autre. Chacun interdit de payer l'autre.",
+    "choices": [
+      {
+        "text": "Payer les deux en cachette",
+        "needsGold": 9,
+        "outcome": {
+          "effects": { "gold": -9, "cunning": 2 },
+          "cargo": 1,
+          "text": "Tu paies le premier en lui serrant la main, et le second en renouant ta chaussure. Les deux te saluent."
+        }
+      },
+      {
+        "text": "Leur proposer de tirer la route aux dés",
+        "check": { "stat": "cunning", "difficulty": 42 },
+        "success": {
+          "effects": { "cunning": 2, "reputation": 3 },
+          "cargo": 1,
+          "text": "Ils se disputent sur les règles jusqu'au soir. Pendant ce temps, tu passes derrière eux avec la charrette."
+        },
+        "failure": {
+          "effects": { "sanity": -2 },
+          "cargo": 0.5,
+          "text": "Ils jouent ta marchandise, et chacun en gagne la moitié. Pendant qu'ils se disputent, tu reprends ce que tu peux et tu pars."
+        }
+      },
+      {
+        "text": "Passer par les champs",
+        "outcome": {
+          "effects": { "strength": 2 },
+          "cargo": 0.5,
+          "text": "Les champs sont des marais. Tu décharges et tu recharges onze fois, et tu en laisses la moitié dans la boue."
+        }
+      }
+    ]
+  },
+  {
+    "id": "hungry_village",
+    "stage": "road",
+    "peril": "la route traverse un village affamé",
+    "title": "Le village affamé",
+    "text": "Tu traverses un village qui n'a plus rien à manger depuis un mois. Personne ne t'attaque. Les gens sont assis devant les portes et regardent passer ta charrette.",
+    "choices": [
+      {
+        "text": "Leur donner la moitié",
+        "outcome": {
+          "effects": { "reputation": 10, "sanity": 4 },
+          "cargo": 0.5,
+          "text": "Ils échangent ce que tu laisses contre du grain au village voisin. Une vieille femme te donne son foulard, parce qu'elle n'a que cela."
+        }
+      },
+      {
+        "text": "Passer sans t'arrêter",
+        "outcome": {
+          "effects": { "sanity": -10 },
+          "cargo": 1,
+          "text": "Tu regardes la route, entre les oreilles du cheval. Tu vends tout au prix prévu. Au retour, il y a des croix neuves devant les maisons."
+        }
+      },
+      {
+        "text": "Leur vendre à crédit",
+        "check": { "stat": "will", "difficulty": 42 },
+        "success": {
+          "effects": { "will": 3, "reputation": 5 },
+          "cargo": 1,
+          "text": "Tu notes les noms et tu leur laisses de quoi tenir. Au printemps, un garçon vient te payer jusqu'à la dernière pièce."
+        },
+        "failure": {
+          "effects": { "sanity": -6, "reputation": 5 },
+          "cargo": 0.5,
+          "text": "Tu notes les noms et tu leur laisses de quoi tenir. Au printemps, la moitié des noms sont au cimetière."
+        }
+      }
+    ]
+  },
+  {
+    "id": "shop_fire",
+    "stage": "adult",
+    "title": "Le feu",
+    "repeat": 12,
+    "weight": 7,
+    "requires": { "shop": 1 },
+    "text": "Une odeur de brûlé te réveille. De la fumée sort de ta boutique, et les flammes sont déjà derrière la vitrine. Toute la rue est en bois.",
+    "choices": [
+      {
+        "text": "Entrer éteindre le feu",
+        "check": { "stat": "strength", "difficulty": 46 },
+        "success": {
+          "effects": { "strength": 2, "reputation": 4 },
+          "text": "Tu étouffes les flammes avec des couvertures mouillées. Tu n'as presque plus de sourcils, et la boutique tient debout."
+        },
+        "failure": {
+          "effects": { "health": -18 },
+          "text": "Une poutre tombe devant toi, et tu sors en rampant. Les voisins sauvent la rue. Une bonne partie de la boutique est en cendres.",
+          "death": {
+            "text": "Une poutre tombe et te bloque la sortie. On te retrouve près du comptoir.",
+            "epitaph": "{Mort|Morte} dans l'incendie de sa boutique."
+          },
+          "shop": "damaged"
+        }
+      },
+      {
+        "text": "Faire la chaîne avec les voisins",
+        "check": { "stat": "cunning", "difficulty": 44 },
+        "success": {
+          "effects": { "reputation": 5 },
+          "text": "Tu places les gens entre le puits et la porte, et les seaux passent vite. On perd deux étagères et un chat, qui revient le lendemain."
+        },
+        "failure": {
+          "effects": { "sanity": -6 },
+          "text": "Les seaux arrivent trop tard. Vous sauvez les maisons d'à côté. Ta boutique a beaucoup brûlé.",
+          "shop": "damaged"
+        }
+      },
+      {
+        "text": "Payer le Nain et sa pompe",
+        "needsGold": 16,
+        "outcome": {
+          "effects": { "gold": -16 },
+          "text": "Le Nain habite en face et possède la seule pompe du village. Il annonce son prix pendant que ça brûle. L'incendie est éteint en dix minutes."
+        }
+      }
+    ]
+  },
+  {
+    "id": "shop_small_thief",
+    "stage": "adult",
+    "title": "La petite voleuse",
+    "requires": { "shop": 1 },
+    "text": "Il manque un pain, une bougie ou une pomme tous les soirs. Tu te caches derrière le comptoir. C'est une fille d'environ huit ans, pieds nus dans la neige.",
+    "choices": [
+      {
+        "text": "Lui donner un travail",
+        "outcome": {
+          "effects": { "gold": 6, "sanity": 6, "reputation": 3 },
+          "text": "Elle balaie, elle compte vite, et elle ne vole plus rien. Au bout d'un an, elle reconnaît les fausses pièces mieux que toi."
+        }
+      },
+      {
+        "text": "Faire semblant de ne rien voir",
+        "outcome": {
+          "effects": { "gold": -4, "sanity": -6, "will": 3 },
+          "text": "Tu laisses un pain près de la porte chaque soir. En février, il reste là trois jours de suite. On retrouve la petite morte de froid derrière le moulin. Personne ne connaît son nom."
+        }
+      },
+      {
+        "text": "La livrer au bailli",
+        "outcome": {
+          "effects": { "reputation": -11, "sanity": -6 },
+          "text": "Le bailli l'attache deux jours au pilori, sous la neige, puis la chasse du village. Les vols s'arrêtent. Beaucoup de clients ne reviennent pas non plus."
+        }
+      }
+    ]
+  },
+  {
+    "id": "shop_scales",
+    "stage": "adult",
+    "title": "L'inspecteur des balances",
+    "repeat": 9,
+    "requires": { "shop": 1 },
+    "text": "Un inspecteur vient vérifier tes balances. Il pose dessus un poids de sa poche, et l'aiguille penche. Il a l'air ravi.",
+    "choices": [
+      {
+        "text": "Vérifier son poids à lui",
+        "check": { "stat": "cunning", "difficulty": 42 },
+        "success": {
+          "effects": { "cunning": 3, "reputation": 6 },
+          "text": "Tu le poses sur la balance du boulanger, devant tout le monde. C'est le poids qui est faux. L'inspecteur se rappelle soudain un rendez-vous et s'en va."
+        },
+        "failure": {
+          "effects": { "gold": -13, "reputation": -4 },
+          "text": "Tes balances sont vraiment fausses. Tu ne le savais même pas. Tu paies l'amende."
+        }
+      },
+      {
+        "text": "Payer ce qu'il demande",
+        "needsGold": 8,
+        "outcome": {
+          "effects": { "gold": -8 },
+          "text": "Il met l'argent dans sa poche et tamponne un papier vierge. Tu ne le revois pas de l'année."
+        }
+      },
+      {
+        "text": "Fermer pendant un mois",
+        "outcome": {
+          "effects": { "gold": -6, "health": 4 },
+          "text": "Il repart avec tes balances sous le bras et te les rend en février."
+        }
+      }
+    ]
+  },
+  {
+    "id": "shop_rival",
+    "stage": "adult",
+    "title": "La boutique d'en face",
+    "requires": { "shop": 1 },
+    "text": "Un marchand de la ville ouvre juste en face de chez toi. Il vend la même chose que toi, une pièce moins cher. Il te salue tous les matins.",
+    "choices": [
+      {
+        "text": "Baisser tes prix",
+        "outcome": {
+          "effects": { "gold": -10, "reputation": 5 },
+          "text": "Vous baissez tous les deux jusqu'à ne plus rien gagner. Il abandonne avant toi. Le village a passé une très bonne année."
+        }
+      },
+      {
+        "text": "Dire que sa farine vient du cimetière",
+        "check": { "stat": "cunning", "difficulty": 44 },
+        "success": {
+          "effects": { "gold": 9, "cunning": 2, "sanity": -2 },
+          "text": "Tu ne le dis qu'à une personne, et en secret. Le lendemain, il n'a plus un client. Il ferme avant l'été."
+        },
+        "failure": {
+          "effects": { "gold": -8, "reputation": -9 },
+          "text": "En une journée, tout le monde sait que cela vient de toi. Tes clients traversent la rue pour aller chez lui."
+        }
+      },
+      {
+        "text": "Lui proposer de s'associer",
+        "check": { "stat": "will", "difficulty": 44 },
+        "success": {
+          "effects": { "gold": 11, "sanity": 4 },
+          "text": "Il vend le matin, toi l'après-midi, et vous dormez mieux tous les deux. À la fin de l'année, vous partagez la caisse."
+        },
+        "failure": {
+          "effects": { "gold": -12 },
+          "text": "Il accepte, prend la caisse un soir et retourne à la ville."
+        }
+      }
+    ]
+  },
+  {
+    "id": "shop_slate",
+    "stage": "adult",
+    "title": "L'ardoise",
+    "repeat": 15,
+    "requires": { "shop": 1 },
+    "text": "L'hiver est mauvais, et tout le village achète à crédit. Ton ardoise est pleine des deux côtés. Certains n'osent plus entrer.",
+    "choices": [
+      {
+        "text": "Effacer l'ardoise",
+        "outcome": {
+          "effects": { "gold": -9, "reputation": 16 },
+          "text": "Tu la laves devant tout le monde avec un seau d'eau. Personne ne parle. Pendant des années, on te gardera la meilleure place au temple."
+        }
+      },
+      {
+        "text": "Attendre le printemps",
+        "outcome": {
+          "effects": { "gold": 5, "sanity": -3 },
+          "text": "Les trois quarts paient. Les autres sont morts ou partis, et tu barres leurs noms un par un."
+        }
+      },
+      {
+        "text": "Envoyer quelqu'un chercher l'argent",
+        "outcome": {
+          "effects": { "gold": 15, "reputation": -12, "sanity": -4 },
+          "text": "Il revient avec des pièces, deux poules et une alliance. Au marché, les gens se taisent quand tu passes."
+        }
+      }
+    ]
+  },
+  {
+    "id": "shop_midnight",
+    "stage": "adult",
+    "title": "Le client de minuit",
+    "requires": { "shop": 1 },
+    "text": "Tous les soirs, vers minuit, un homme pâle achète une bougie et repart vers le cimetière. Il paie avec de l'or très ancien. Ses mains sont pleines de terre.",
+    "choices": [
+      {
+        "text": "Continuer à le servir",
+        "outcome": {
+          "effects": { "gold": 12, "corruption": 4 },
+          "text": "Il vient jusqu'au printemps, toujours poli. Le dernier soir, il t'explique que son voisin de tombe a peur du noir."
+        }
+      },
+      {
+        "text": "Le suivre au cimetière",
+        "check": { "stat": "will", "difficulty": 44 },
+        "success": {
+          "effects": { "gold": -2, "will": 5, "sanity": 4, "corruption": 3 },
+          "text": "Il descend dans un caveau où brûlent une centaine de bougies. Les morts jouent aux cartes. On te fait une place, et tu perds deux pièces."
+        },
+        "failure": {
+          "effects": { "sanity": -9 },
+          "text": "Il se retourne et te demande si tu cherches une place. Tu cours. Il ne revient plus acheter de bougies."
+        }
+      },
+      {
+        "text": "Lui faire un prix de gros",
+        "check": { "stat": "cunning", "difficulty": 40 },
+        "success": {
+          "effects": { "gold": 17, "cunning": 2, "corruption": 3 },
+          "text": "Il achète trois cents bougies d'un coup et te paie avec une couronne tordue. Tu la fais fondre avant qu'on la reconnaisse."
+        },
+        "failure": {
+          "effects": { "gold": -2 },
+          "text": "Il réfléchit et te dit qu'il a tout son temps. Il va chez le concurrent."
+        }
+      }
+    ]
+  },
+  {
+    "id": "shop_share",
+    "stage": "adult",
+    "title": "Ta part, ma part",
+    "weight": 14,
+    "requires": { "shop": 1, "heir": true, "age": [16, 120] },
+    "cast": { "sibling": { "age": [16, 90] } },
+    "text": "{Sibling} entre dans la boutique et passe derrière le comptoir. {sibling:Il|Elle} dit que {parent} lui avait promis la moitié, et {sibling:il|elle} veut l'argent tout de suite.",
+    "choices": [
+      {
+        "text": "Payer sa part",
+        "needsGold": 15,
+        "outcome": {
+          "effects": { "gold": -15, "sanity": 3 },
+          "family": { "bond": { "sibling": 35 } },
+          "text": "{Sibling} compte les pièces, puis te prend dans ses bras. {sibling:Il|Elle} revient souvent, et {sibling:il|elle} paie ce qu'{sibling:il|elle} achète."
+        }
+      },
+      {
+        "text": "L'embaucher",
+        "check": { "stat": "will", "difficulty": 42 },
+        "success": {
+          "effects": { "gold": 7 },
+          "family": { "bond": { "sibling": 25 } },
+          "text": "{Sibling} est de mauvaise humeur le matin et vend très bien l'après-midi. Vous finissez par rire ensemble."
+        },
+        "failure": {
+          "effects": { "gold": -8 },
+          "family": { "bond": { "sibling": -15 } },
+          "text": "{Sibling} se sert dans la caisse pendant trois mois et part sans dire au revoir."
+        }
+      },
+      {
+        "text": "Demander un papier",
+        "outcome": {
+          "effects": { "cunning": 2, "reputation": -3 },
+          "family": { "bond": { "sibling": -30 } },
+          "text": "Il n'y a pas de papier. {Sibling} te regarde longtemps et sort en laissant la porte ouverte. Il fait froid toute la journée."
+        }
+      }
+    ]
+  }
+]

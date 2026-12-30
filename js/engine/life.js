@@ -25,6 +25,8 @@ import {
 import { newLineage, startHeirLife } from './lineage.js';
 import { newGear, weaponOf } from './gear.js';
 import { applyOutcome, promise, sketch } from './outcomes.js';
+import { atWork, countWork, perkOf, takeJob } from './jobs.js';
+import { buyShop, listDeals, shopIncome } from './trade.js';
 import { currentFoe, describeFoe, listFightOptions, playFightOption, startFight } from './combat.js';
 
 const byId = (list, id) => list.find((item) => item.id === id);
@@ -49,6 +51,7 @@ function storyContext(life, content, cast) {
   }
   (life.current?.names ?? []).forEach((name, index) => { tokens[`name${index + 1}`] = name; });
   tokens.weapon = weaponOf(life, content).noun;
+  if (life.shop) tokens.founder = life.shop.founder;
   if (life.fight) {
     const foe = currentFoe(life, content, currentEvent(life, content));
     tokens.foe = foe.noun;
@@ -110,6 +113,9 @@ export function createLife(content, character, seed) {
     gear: newGear(),
     battles: { fought: 0, won: 0 },
     fight: null,
+    job: null,
+    shop: null,
+    journey: null,
     family: newFamily(character),
     lineage: newLineage(),
   };
@@ -125,7 +131,13 @@ export function createLife(content, character, seed) {
 
 // ---------------------------------------------------------------- the year
 
-// Bread, family, dust, sorrow and age. Returns what changed, and what killed, if anything did.
+// What a year costs in gold, once the family and the shop have brought their share. Below zero, it pays.
+function breadCost(life, content) {
+  return Math.max(0, content.balance.upkeep.gold - yearlyRule(life, content, 'gold'))
+    - familyGold(life, content) - shopIncome(life, content);
+}
+
+// Bread, family, taxes, dust, sorrow and age. Returns what changed, and what killed, if anything did.
 function runUpkeep(life, content) {
   const { upkeep, oldAge } = content.balance;
   const changes = [];
@@ -135,10 +147,12 @@ function runUpkeep(life, content) {
     if (!cause && isFatal(life)) cause = life.stats.corruption >= 100 ? 'pallor' : causeIfFatal;
   };
 
-  const cost = Math.max(0, upkeep.gold - yearlyRule(life, content, 'gold')) - familyGold(life, content);
-  const hungry = cost > 0 && life.stats.gold < cost;
+  const cost = breadCost(life, content);
+  const hungry = cost > 0 && life.stats.gold < cost && !perkOf(life, content).neverHungry;
   step({ gold: -cost }, 'hunger');
   if (hungry) step({ health: -upkeep.hunger }, 'hunger');
+  const tax = Math.floor(Math.max(0, life.stats.gold - upkeep.tax.above) * upkeep.tax.share / 100);
+  step({ gold: -tax }, 'hunger');
 
   if (life.age >= oldAge.startAge) {
     const drain = oldAge.baseDrain + (life.age - oldAge.startAge) * oldAge.drainPerYear;
@@ -151,16 +165,17 @@ function runUpkeep(life, content) {
     corruption: upkeep.corruption + yearlyRule(life, content, 'corruption'),
   }, 'exhaustion');
 
-  return { changes: mergeChanges(content, changes), hungry, cause };
+  return { changes: mergeChanges(content, changes), hungry, tax, cause };
 }
 
 export function previewUpkeep(life, content) {
-  const { changes, hungry } = runUpkeep(sketch(life), content);
-  return { changes, hungry };
+  const { changes, hungry, tax } = runUpkeep(sketch(life), content);
+  return { changes, hungry, tax };
 }
 
 export function listActions(life, content) {
-  return content.actions.filter((action) => meetsConditions(life, content, action.requires));
+  return content.actions.filter((action) => meetsConditions(life, content, action.requires))
+    .map((action) => (action.id === 'work' ? atWork(life, content, action) : action));
 }
 
 export function previewAction(life, content, action) {
@@ -206,54 +221,114 @@ function pickQuietLine(life, content) {
   return tell(life, content, line.text, castParts(life, content, line.cast).cast);
 }
 
-export function chooseAction(previous, content, actionId) {
-  if (previous.phase !== 'actions') return previous;
-  const action = byId(listActions(previous, content), actionId);
-  if (!action) return previous;
-
-  const life = structuredClone(previous);
+// A year goes by: what one did with it, then bread, dust and age. Returns what the next
+// screen has to tell, or null when the year was the last one.
+function liveYear(life, content, action, text) {
   const stageBefore = pallorStage(life, content);
-  const actionText = tell(life, content, pick(life, action.texts));
   const actionChanges = applyEffects(life, content, action.effects, action);
   const { notes } = applyFamily(life, content, action.family);
   const fatalAction = isFatal(life);
   const year = runUpkeep(life, content);
   const changes = mergeChanges(content, actionChanges, year.changes);
   const notices = stageNotice(life, content, stageBefore);
-  record(life, actionText);
+  record(life, text);
+  if (!isFatal(life)) return { action: action.id, text, changes, notes, notices };
 
-  if (isFatal(life)) {
-    const cause = fatalAction ? 'exhaustion' : year.cause ?? 'exhaustion';
-    const death = content.narration.deaths[cause];
-    const text = tell(life, content, pick(life, death.texts));
-    record(life, text);
-    life.result = {
-      title: death.title,
-      lines: [actionText, text],
-      changes,
-      notes,
-      notices,
-      fatal: { epitaph: tell(life, content, pick(life, death.epitaphs)), pallor: cause === 'pallor' },
-    };
-    life.phase = 'outcome';
-    return life;
-  }
+  const cause = fatalAction ? 'exhaustion' : year.cause ?? 'exhaustion';
+  const death = content.narration.deaths[cause];
+  const last = tell(life, content, pick(life, death.texts));
+  record(life, last);
+  life.result = {
+    title: death.title,
+    lines: [text, last],
+    changes,
+    notes,
+    notices,
+    fatal: { epitaph: tell(life, content, pick(life, death.epitaphs)), pallor: cause === 'pallor' },
+  };
+  life.phase = 'outcome';
+  return null;
+}
 
-  const drawn = action.opens ? drawOf(life, content, action.opens) : drawEvent(life, content, 'adult');
+export function chooseAction(previous, content, actionId) {
+  if (previous.phase !== 'actions') return previous;
+  const action = byId(listActions(previous, content), actionId);
+  if (!action) return previous;
+
+  const life = structuredClone(previous);
+  const working = action.id === 'work';
+  const prelude = liveYear(life, content, action, tell(life, content, pick(life, action.texts)));
+  if (!prelude) return life;
+  if (working) countWork(life);
+
+  const drawn = action.opens ? drawOf(life, content, action.opens) : drawEvent(life, content, 'adult', { working });
   // Counts the years since the last real event: small scenes do not put it off.
   life.quietStreak = drawn && !drawn.small ? 0 : life.quietStreak + 1;
   life.emptyYear = !drawn;
   if (drawn) {
-    openEvent(life, content, drawn, { action: action.id, text: actionText, changes, notes, notices });
+    openEvent(life, content, drawn, prelude);
     return life;
   }
 
   const quiet = pickQuietLine(life, content);
   record(life, quiet);
-  life.result = { ...plainResult([actionText, quiet]), action: action.id, changes, notes, notices };
+  const { text, ...rest } = prelude;
+  life.result = { ...plainResult([text, quiet]), ...rest };
   turnYear(life, content);
   return life;
 }
+
+// ---------------------------------------------------------------- the village
+
+export const openDeals = (life, content) => listDeals(life, content, breadCost(life, content));
+
+const journeyEffects = ({ cost }, content) => ({ ...content.trade.journeys.effects, gold: -cost });
+
+// What leaving costs, what arriving brings, and whether the year itself would kill.
+export function previewJourney(life, content, offer) {
+  const copy = sketch(life);
+  const leaving = applyEffects(copy, content, journeyEffects(offer, content));
+  const fatal = isFatal(copy) || runUpkeep(copy, content).cause !== null;
+  const paid = sketch(life);
+  paid.journey = { id: offer.deal.id, sale: offer.sale };
+  return { leaving, arriving: applyOutcome(paid, content, { cargo: 1 }).changes, fatal };
+}
+
+// One pays, one leaves, and either the road is kind or something happens on it.
+export function startJourney(previous, content, dealId) {
+  const offer = openDeals(previous, content).find(({ deal }) => deal.id === dealId);
+  if (!offer?.enabled) return previous;
+  const { deal, sale, safe } = offer;
+  const life = structuredClone(previous);
+  const prelude = liveYear(life, content, { id: 'journey', effects: journeyEffects(offer, content) }, tell(life, content, deal.leaving));
+  if (!prelude) return life;
+  life.quietStreak = 0;
+  life.emptyYear = false;
+  life.journey = { id: deal.id, sale };
+  if (!tryLuck(life, safe)) {
+    openEvent(life, content, { event: offer.road }, prelude);
+    return life;
+  }
+  const { changes, notes } = applyOutcome(life, content, { cargo: 1 });
+  const text = tell(life, content, deal.arrival);
+  record(life, text, deal.name);
+  life.journey = null;
+  life.result = {
+    ...plainResult([text]),
+    title: deal.name,
+    choice: deal.name,
+    kind: 'arrived',
+    check: { stat: null, chance: safe, drawn: life.roll.drawn },
+    changes,
+    notes,
+    notices: prelude.notices,
+  };
+  life.phase = 'outcome';
+  return life;
+}
+
+export const chooseJob = (life, content, id) => takeJob(life, content, id, tell);
+export const openShop = (life, content) => buyShop(life, content, tell);
 
 // ---------------------------------------------------------------- events
 
@@ -394,6 +469,7 @@ function finish(life, content, result, { death, stageBefore, story = result.line
   life.result = { title, ...result, notices: stageNotice(life, content, stageBefore), fatal };
   life.current = null;
   life.fight = null;
+  life.journey = null;
   life.phase = 'outcome';
 }
 

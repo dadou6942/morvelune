@@ -9,7 +9,7 @@ import { hasIcon } from '../js/ui/icons.js';
 const statIds = new Set(content.stats.map((stat) => stat.id));
 const ROLES = ['foe', 'spouse', 'late', 'child', 'away', 'grandchild', 'sibling', 'suitor', 'suitorA', 'suitorB', 'suitorC', 'foundling', 'newborn'];
 const tokens = {
-  name: 'Nom', weapon: 'ta hache', age: 9, guardian: 'le tuteur', elder: 'la doyenne', parent: 'ton père', name1: 'Un', name2: 'Deux', name3: 'Trois',
+  name: 'Nom', founder: 'Aldric', weapon: 'ta hache', age: 9, guardian: 'le tuteur', elder: 'la doyenne', parent: 'ton père', name1: 'Un', name2: 'Deux', name3: 'Trois',
 };
 for (const role of ROLES) Object.assign(tokens, { [role]: 'Ondine', [`${role}Age`]: '9 ans', [`${role}Partner`]: 'Odon' });
 const gendersOf = (gender) => Object.fromEntries([...ROLES, 'parent'].map((role) => [role, gender]));
@@ -49,7 +49,7 @@ function assertEffects(effects = {}, where) {
 
 test('identifiers are unique', () => {
   for (const list of [content.events, content.races, content.origins, content.qualities, content.flaws, content.actions, content.quietYears, content.schools,
-    content.foes, content.weapons, content.armours]) {
+    content.foes, content.weapons, content.armours, content.jobs, content.trade.deals]) {
     const ids = list.map((item) => item.id);
     assert.equal(new Set(ids).size, ids.length);
   }
@@ -193,7 +193,7 @@ test('every fight is against someone, from sixteen on, and only the fight itself
     for (const fight of fightsOf(event)) {
       const foe = content.foes.find((item) => item.id === fight.foe);
       assert.ok(foe, `${event.id}: ${fight.foe}`);
-      assert.ok(event.sequel || event.stage === 'hunt' || event.requires.age[0] >= content.combat.minAge, event.id);
+      assert.ok(event.sequel || ['hunt', 'road'].includes(event.stage) || event.requires.age[0] >= content.combat.minAge, event.id);
       assert.ok(fight.win, event.id);
       if (foe.relative) assert.ok(event.cast[foe.relative].age[0] >= content.combat.minAge, event.id);
       for (const outcome of fightOutcomes(fight)) {
@@ -242,6 +242,57 @@ test('the smith has something for every purse', () => {
   assert.ok(forSale(content.weapons).length >= 8 && forSale(content.armours).length >= 4);
   assert.equal(content.weapons.filter((weapon) => weapon.bare).length, 1);
   assert.ok(content.weapons.every((weapon) => weapon.bare || weapon.price), 'every weapon has a value');
+});
+
+const JOB_CHANGES = ['promoted', 'failed', 'lost'];
+
+test('every trade can be learned, risen in and lost, and always has something to tell', () => {
+  const schools = new Set([...content.origins, ...content.schools].map(({ id }) => id));
+  for (const job of content.jobs) {
+    assert.equal(job.grades.length, 3, job.id);
+    job.grades.forEach(({ effects }, grade) => {
+      assertEffects(effects, job.id);
+      assert.ok(grade === 0 || effects.gold > job.grades[grade - 1].effects.gold, `${job.id}: a rise must pay`);
+    });
+    assert.ok(job.texts.length >= 5 && job.hired && job.perkText, job.id);
+    assert.ok(!job.needs || ['strength', 'cunning', 'will'].includes(job.needs.stat), job.id);
+    for (const id of job.helps) assert.ok(schools.has(id), `${job.id}: ${id}`);
+    const about = (stage) => content.events.filter((event) => event.stage === stage && event.requires.job?.id === job.id);
+    assert.ok(about('job').length >= 3, job.id);
+    for (const grade of [0, 1]) {
+      const exams = about('exam').filter((event) => event.requires.job.grade === grade);
+      assert.ok(exams.length, `${job.id}: no exam after grade ${grade}`);
+      for (const outcome of exams.flatMap((event) => event.choices.flatMap(outcomesOf))) {
+        assert.ok(['promoted', 'failed'].includes(outcome.job), `${job.id}: an exam is passed or failed`);
+      }
+    }
+  }
+});
+
+test('trades, shops and goods are only touched by those who have them', () => {
+  for (const event of content.events) {
+    for (const outcome of [...event.choices.flatMap(outcomesOf), ...fightsOf(event).flatMap(fightOutcomes)]) {
+      if (outcome.job) assert.ok(JOB_CHANGES.includes(outcome.job) && event.requires.job, event.id);
+      if (outcome.job === 'promoted') assert.equal(event.stage, 'exam', event.id);
+      if (outcome.shop) assert.ok(outcome.shop === 'damaged' && event.requires.shop, event.id);
+      // A road always says what is left of the goods, unless a fight decides.
+      assert.equal(outcome.cargo !== undefined, event.stage === 'road' && !outcome.fight, event.id);
+      if (outcome.cargo !== undefined) assert.ok([0, 0.5, 1].includes(outcome.cargo), event.id);
+    }
+  }
+});
+
+test('the market always has three journeys, each with a danger that exists', () => {
+  const { deals, shop } = content.trade;
+  for (const size of ['small', 'middle', 'large']) assert.ok(deals.filter((deal) => deal.size === size).length >= 3, size);
+  const roads = content.events.filter((event) => event.stage === 'road');
+  for (const deal of deals) {
+    assert.ok(deal.sale > deal.cost && deal.safe > 0 && deal.leaving && deal.arrival, deal.id);
+    assert.ok(deal.roads.length >= 2 && deal.roads.every((id) => roads.some((road) => road.id === id)), deal.id);
+  }
+  const used = new Set(deals.flatMap((deal) => deal.roads));
+  for (const road of roads) assert.ok(road.peril && used.has(road.id), road.id);
+  shop.forEach(({ income }, level) => assert.ok(income > (shop[level - 1]?.income ?? 0)));
 });
 
 test('every number, action and stage of the Pallor has its icon', () => {

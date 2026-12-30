@@ -7,7 +7,7 @@ import { newLineage } from './lineage.js';
 import { newGear } from './gear.js';
 import { currentFoe, fightSpec } from './combat.js';
 
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
 const PHASES = ['birth', 'actions', 'event', 'fight', 'outcome', 'dead'];
 
 // One function per version jump, for example `1: (life) => upgradedLife`.
@@ -35,6 +35,14 @@ const MIGRATIONS = {
   }),
   // Version 3 brought fights: everyone starts with bare hands.
   2: (life) => ({ ...life, gear: newGear(), battles: { fought: 0, won: 0 }, fight: null }),
+  // Version 4 brought trades, journeys and shops.
+  3: (life) => ({
+    ...life,
+    job: null,
+    shop: null,
+    journey: null,
+    lineage: { ...life.lineage, ancestors: life.lineage.ancestors.map((ancestor) => ({ ...ancestor, job: null })) },
+  }),
 };
 
 export function serializeLife(life) {
@@ -76,6 +84,7 @@ function isResult(value, content) {
 const isGender = (value) => ['male', 'female'].includes(value);
 const isAge = (value) => Number.isInteger(value) && value >= 0 && value < 200;
 const isSchool = (value, content) => value === null || value === NO_SCHOOL || hasId(content.schools, value);
+const isCount = (value) => Number.isInteger(value) && value >= 0;
 const isListOf = (value, isItem) => Array.isArray(value) && value.length <= 200 && value.every(isItem);
 
 function isPerson(value, content) {
@@ -108,10 +117,28 @@ function isFamily(value, content) {
     && isListOf(value.siblings, isDescendant);
 }
 
+function isJob(value, content) {
+  return value === null || (isObject(value) && hasId(content.jobs, value.id)
+    && [0, 1, 2].includes(value.grade) && isCount(value.years));
+}
+
+const isShop = (value, content) => value === null
+  || (isObject(value) && isCount(value.level) && value.level >= 1 && value.level <= content.trade.shop.length && isText(value.founder));
+
+const isJourney = (value, content) => value === null
+  || (isObject(value) && hasId(content.trade.deals, value.id) && isCount(value.sale) && value.sale < 1000);
+
+// A road without goods, or a trade's event without the trade, would lead nowhere.
+function isInPlace(life, { stage, requires = {} }) {
+  return (stage !== 'road' || life.journey !== null)
+    && (!requires.job || life.job?.id === requires.job.id)
+    && (!requires.shop || life.shop !== null);
+}
+
 function isAncestor(value, content) {
   return isObject(value)
     && isText(value.name) && isGender(value.gender) && hasId(content.races, value.race)
-    && Number.isInteger(value.born) && isAge(value.age) && isText(value.epitaph)
+    && Number.isInteger(value.born) && isAge(value.age) && isText(value.epitaph) && isJob(value.job, content)
     && isListOf(value.children, (child) => isObject(child) && isText(child.name) && isGender(child.gender)
       && isAge(child.age) && isText(child.state));
 }
@@ -143,7 +170,7 @@ function isCurrent(life, content) {
   const { current } = life;
   if (!isObject(current)) return false;
   const event = findEvent(content, current.eventId);
-  if (!event) return false;
+  if (!event || !isInPlace(life, event)) return false;
   if (current.seized !== null && !event.choices[current.seized]) return false;
   const { prelude, cast, strangers, names, variant } = current;
   if (!isObject(cast) || !isListOf(strangers, (person) => isPerson(person, content)) || !isTextList(names)) return false;
@@ -154,8 +181,6 @@ function isCurrent(life, content) {
     || (isObject(prelude) && isText(prelude.text) && isChangeList(prelude.changes, content)
       && isNoteList(prelude.notes) && isNoticeList(prelude.notices));
 }
-
-const isCount = (value) => Number.isInteger(value) && value >= 0;
 
 function isGear(value, content) {
   if (!isObject(value)) return false;
@@ -195,6 +220,7 @@ function isLife(life, content) {
     && isLineage(life.lineage, content)
     && isHome(life.home)
     && isGear(life.gear, content)
+    && isJob(life.job, content) && isShop(life.shop, content) && isJourney(life.journey, content)
     && isObject(life.battles) && isCount(life.battles.fought) && isCount(life.battles.won)
     && Array.isArray(life.news)
     && life.news.every((item) => isObject(item) && isText(item.text) && isChangeList(item.changes, content))

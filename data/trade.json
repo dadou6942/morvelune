@@ -1,0 +1,176 @@
+{
+  "journeys": {
+    "minAge": 16,
+    "effects": { "health": -2 },
+    "cunning": { "from": 30, "share": 0.5 },
+    "safest": 90,
+    "riskiest": 25
+  },
+  "prices": [0.9, 1, 1.15],
+  "deals": [
+    {
+      "id": "salt",
+      "size": "small",
+      "icon": "sack",
+      "name": "Du sel pour Vaudroue",
+      "cost": 8,
+      "sale": 20,
+      "safe": 78,
+      "roads": ["snow_pass", "broken_wheel"],
+      "leaving": "Tu charges douze sacs de sel sur une charrette de location et tu pars pour Vaudroue.",
+      "arrival": "Tu arrives à Vaudroue avant la neige. Là-bas, on sale tout, même la bière. Les douze sacs partent en une matinée."
+    },
+    {
+      "id": "eggs",
+      "size": "small",
+      "icon": "basket",
+      "name": "Des œufs pour Basseroche",
+      "cost": 5,
+      "sale": 15,
+      "safe": 82,
+      "roads": ["broken_wheel", "high_ford"],
+      "leaving": "Tu cales six cents œufs dans la paille et tu pars pour Basseroche, au pas.",
+      "arrival": "Tu arrives à Basseroche avec cinq cent soixante œufs entiers. Tu vends aussi les autres, en omelette."
+    },
+    {
+      "id": "blankets",
+      "size": "small",
+      "icon": "bed",
+      "name": "Des couvertures pour Grisemont",
+      "cost": 9,
+      "sale": 22,
+      "safe": 74,
+      "roads": ["snow_pass", "hungry_village"],
+      "leaving": "Tu achètes quarante couvertures et tu prends la route de Grisemont, en haut des collines.",
+      "arrival": "À Grisemont, il gèle déjà. On t'achète les quarante couvertures, et on te demande aussi ton manteau."
+    },
+    {
+      "id": "turnip_wine",
+      "size": "small",
+      "icon": "mug",
+      "name": "Du vin de navet pour Pontfroid",
+      "cost": 6,
+      "sale": 17,
+      "safe": 76,
+      "roads": ["two_lords", "thief_inn"],
+      "leaving": "Tu charges huit tonneaux de vin de navet et tu pars pour Pontfroid. L'odeur éloigne les chiens.",
+      "arrival": "Les gens de Pontfroid n'aiment pas le vin de navet, et ils n'ont rien d'autre. Tu vends les huit tonneaux."
+    },
+    {
+      "id": "candles",
+      "size": "middle",
+      "icon": "flame",
+      "name": "Des cierges pour Pontfroid",
+      "cost": 14,
+      "sale": 32,
+      "safe": 64,
+      "roads": ["bridge_bandits", "dust_storm"],
+      "leaving": "Tu achètes trois cents cierges au temple et tu pars pour Pontfroid, où les nuits font peur aux gens.",
+      "arrival": "Une tombe s'est ouverte à Pontfroid la semaine d'avant. On t'achète les trois cents cierges le premier soir."
+    },
+    {
+      "id": "wool",
+      "size": "middle",
+      "icon": "sack",
+      "name": "De la laine pour Sombrelac",
+      "cost": 16,
+      "sale": 36,
+      "safe": 61,
+      "roads": ["high_ford", "two_lords"],
+      "leaving": "Tu charges la charrette de laine jusqu'au ciel et tu suis la rivière vers Sombrelac.",
+      "arrival": "Les tisserands de Sombrelac se disputent ta laine. Tu les laisses faire monter le prix entre eux."
+    },
+    {
+      "id": "nails",
+      "size": "middle",
+      "icon": "anvil",
+      "name": "Des grilles pour les tombes de Basseroche",
+      "cost": 15,
+      "sale": 34,
+      "safe": 63,
+      "roads": ["broken_wheel", "bridge_bandits"],
+      "leaving": "Tu pars pour Basseroche avec vingt grilles de fer. À la première côte, il faut pousser avec les chevaux.",
+      "arrival": "Basseroche a beaucoup de morts et peu de fer. Les vingt grilles sont posées avant la nuit, et on te paie sans discuter."
+    },
+    {
+      "id": "dried_fish",
+      "size": "middle",
+      "icon": "fish",
+      "name": "Du poisson séché pour Grisemont",
+      "cost": 13,
+      "sale": 30,
+      "safe": 66,
+      "roads": ["hungry_village", "snow_pass"],
+      "leaving": "Tu charges trente caisses de poisson séché et tu montes vers Grisemont. Une file de chats te suit jusqu'au pont.",
+      "arrival": "Grisemont mange des navets depuis quatre mois. On fait la queue devant ta charrette, et tu vends tout."
+    },
+    {
+      "id": "relics",
+      "size": "large",
+      "icon": "bone",
+      "name": "Des reliques pour Hautemire",
+      "cost": 26,
+      "sale": 60,
+      "safe": 47,
+      "roads": ["restless_cargo", "bridge_bandits"],
+      "leaving": "Tu achètes une caisse de reliques à un moine pressé. Il ne veut pas dire d'où elles viennent. Tu pars pour Hautemire.",
+      "arrival": "L'évêque de Hautemire t'achète la caisse entière. Il a maintenant trois crânes du même saint, et cela ne le gêne pas."
+    },
+    {
+      "id": "medicine",
+      "size": "large",
+      "icon": "mortar",
+      "name": "Un remède contre la Pâleur pour Vaudroue",
+      "cost": 30,
+      "sale": 69,
+      "safe": 45,
+      "roads": ["thief_inn", "dust_storm"],
+      "leaving": "Tu achètes quarante flacons à un apothicaire de confiance. Tu pars pour Vaudroue, où la moitié des gens ont la peau blanche.",
+      "arrival": "On t'attend aux portes de Vaudroue. Les quarante flacons partent dans l'heure. D'après ce qu'on te dit plus tard, deux ou trois ont marché."
+    },
+    {
+      "id": "mirrors",
+      "size": "large",
+      "icon": "mirror",
+      "name": "Des miroirs pour le palais",
+      "cost": 34,
+      "sale": 74,
+      "safe": 50,
+      "roads": ["broken_wheel", "two_lords"],
+      "leaving": "Tu emballes neuf grands miroirs dans de la paille et tu pars pour le palais. Tu évites de compter les années de malheur.",
+      "arrival": "Les neuf miroirs arrivent entiers. Le chambellan paie, puis il les fait tourner contre le mur : le roi n'aime plus se voir."
+    },
+    {
+      "id": "lead_coffin",
+      "size": "large",
+      "icon": "skull",
+      "name": "Un cercueil de plomb pour Hautemire",
+      "cost": 28,
+      "sale": 63,
+      "safe": 48,
+      "roads": ["restless_cargo", "high_ford"],
+      "leaving": "On te confie un cercueil de plomb fermé par neuf serrures, contre une grosse caution. Tu pars pour Hautemire.",
+      "arrival": "Tu livres le cercueil à une famille en noir. Elle compte les serrures, te rend ta caution et te paie. Personne ne pleure."
+    }
+  ],
+  "shop": [
+    {
+      "name": "Échoppe",
+      "price": 80,
+      "income": 4,
+      "bought": "Tu achètes une petite pièce sur la place, avec un volet qui sert de comptoir. Tu peins ton prénom au-dessus : « Chez {founder} »."
+    },
+    {
+      "name": "Boutique",
+      "price": 80,
+      "income": 7,
+      "bought": "Tu achètes la maison d'à côté et tu casses le mur. Il y a maintenant une vraie vitrine, avec une vraie porte qui grince."
+    },
+    {
+      "name": "Grand magasin",
+      "price": 120,
+      "income": 11,
+      "bought": "Deux étages, trois employés et une enseigne qu'on voit depuis le pont. Les gens viennent parfois juste pour regarder."
+    }
+  ]
+}

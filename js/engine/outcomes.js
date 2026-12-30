@@ -5,6 +5,8 @@ import { randomInt } from './rng.js';
 import { applyEffects, mergeChanges } from './stats.js';
 import { applyFamily } from './family.js';
 import { equip, loseWeapon } from './gear.js';
+import { changeJob } from './jobs.js';
+import { damageShop, sellCargo } from './trade.js';
 
 // A copy to try things on. Previews never read the past, which is most of a life's weight.
 export function sketch(life) {
@@ -14,9 +16,17 @@ export function sketch(life) {
 export function applyOutcome(life, content, outcome) {
   const own = applyEffects(life, content, outcome.effects);
   const { changes, notes } = applyFamily(life, content, outcome.family, life.current?.cast);
+  const all = [own, changes];
   if (outcome.loses) notes.push(loseWeapon(life, content));
   if (outcome.gear) notes.push(equip(life, content, outcome.gear));
-  return { changes: mergeChanges(content, own, changes), notes };
+  if (outcome.job) notes.push(changeJob(life, content, outcome.job));
+  if (outcome.shop === 'damaged') notes.push(damageShop(life, content));
+  if (outcome.cargo !== undefined) {
+    const sold = sellCargo(life, content, outcome.cargo);
+    all.push(sold.changes);
+    notes.push(...sold.notes);
+  }
+  return { changes: mergeChanges(content, ...all), notes };
 }
 
 // What an outcome leaves for later: a flag, or a sequel, never twice the same at once.

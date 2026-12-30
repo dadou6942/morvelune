@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { adult, content, newLife, withFamily } from './helpers.js';
 import { parseSave, SAVE_VERSION, serializeLife } from '../js/engine/save.js';
-import { chooseAction, chooseOption, currentEvent, listActions, listChoices, proceed, withEvent } from '../js/engine/life.js';
+import { chooseAction, chooseJob, chooseOption, currentEvent, listActions, listChoices, proceed, withEvent } from '../js/engine/life.js';
 
 const edited = (change) => {
   const data = JSON.parse(serializeLife(newLife()));
@@ -71,6 +71,19 @@ test('lives begun before fights existed go on, with bare hands', () => {
       const fight = options.find((option) => option.branches.some((branch) => branch.foe));
       if (fight) assert.equal(chooseOption(life, content, fight.index).phase, 'fight');
     }
+  }
+});
+
+test('lives begun before trades existed go on, free to choose one', () => {
+  const old = JSON.parse(readFileSync(new URL('./v3-saves.json', import.meta.url), 'utf8'));
+  for (const save of old) {
+    const { life, error } = parseSave(JSON.stringify(save), content);
+    assert.equal(error, undefined, save.life.phase);
+    assert.deepEqual([life.stats, life.log], [save.life.stats, save.life.log]);
+    assert.deepEqual([life.job, life.shop, life.journey], [null, null, null]);
+    assert.ok(life.lineage.ancestors.every(({ job }) => job === null));
+    assert.deepEqual(parseSave(serializeLife(life), content).life, life);
+    if (life.phase === 'actions') assert.equal(chooseJob(life, content, 'farmer').job.id, 'farmer');
   }
 });
 
