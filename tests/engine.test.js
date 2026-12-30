@@ -92,6 +92,13 @@ test('the yearly preview is what the year really does', () => {
   }
 });
 
+// The trade, the shop or the journey an event is about.
+const working = ({ stage, requires = {} }) => ({
+  job: requires.job ? { id: requires.job.id, grade: requires.job.grade ?? 0, years: 3 } : null,
+  shop: requires.shop ? { level: requires.shop, founder: 'Aldric' } : null,
+  journey: stage === 'road' ? { id: content.trade.deals[0].id, sale: 21 } : null,
+});
+
 // A life in which the event can happen: with the relatives it calls for, or as an heir.
 function playable(event, seed) {
   const cast = event.cast ?? {};
@@ -105,6 +112,7 @@ function playable(event, seed) {
   if (cast.grandchild) kin.family.people.push({ ...child, id: 98, parent: child.id });
   if (cast.late) kin.family.late = { ...kin.family.spouse, id: 99 };
   if (event.requires?.family?.married === false || Object.keys(cast).some((role) => role.startsWith('suitor'))) kin.family.spouse = null;
+  Object.assign(kin, working(event));
   if (event.requires?.heir) kin.home = { guardian: 'ton oncle', elder: 'ta mère', parent: 'ta mère', parentGender: 'female' };
   return kin;
 }

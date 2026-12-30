@@ -62,7 +62,7 @@ async function assertFits(page) {
   const widest = await page.evaluate(() => Math.max(window.innerWidth, document.documentElement.scrollWidth));
   assert.equal(widest, page.viewportSize().width, 'the page is wider than the screen');
   const extra = await page.evaluate(() => {
-    const boxes = [document.documentElement, ...document.querySelectorAll('.life-main, .hud, .story, .panel, .choice, .button, .explain, .tabs, .card, .pop')];
+    const boxes = [document.documentElement, ...document.querySelectorAll('.life-main, .hud, .story, .panel, .choice, .button, .explain, .tabs, .card, .pop, .pop-body, .trade, .sign')];
     return boxes.filter((box) => box.offsetParent !== null && box.scrollWidth > box.clientWidth + 1).map((box) => box.className || box.tagName);
   });
   assert.deepEqual(extra, [], 'something is wider than the screen');
@@ -70,7 +70,7 @@ async function assertFits(page) {
 
 // Nothing below the edge of the screen: what is shown is all there is.
 async function assertOneScreen(page, what = '') {
-  const hidden = await page.evaluate(() => [...document.querySelectorAll('.life-main, .family, .sheet')]
+  const hidden = await page.evaluate(() => [...document.querySelectorAll('.life-main, .family, .sheet, .pop-body')]
     .filter((box) => box.scrollHeight > box.clientHeight + 1)
     .map((box) => `${box.className} by ${box.scrollHeight - box.clientHeight}px: ${document.querySelector('.story h2')?.textContent}`));
   assert.deepEqual(hidden, [], `one has to scroll ${what}`);
@@ -137,12 +137,28 @@ const fightLives = async (change = () => {}) => {
       const life = withFamily(adult({ name: 'Wilhelmine Morne', gender: 'female' }), [8]);
       if (event.cast?.suitor) life.family.spouse = null;
       life.family.siblings[0].name = 'Wilhelmine';
+      if (event.stage === 'road') life.journey = { id: content.trade.deals[0].id, sale: 20 };
+      life.job = event.requires?.job?.id ? { id: event.requires.job.id, grade: event.requires.job.grade ?? 0, years: 1 } : null;
       life.gear.weapon = { id: 'axe', kills: 12, bearers: ['Aldric', 'Wilhelmine'] };
       change(life);
       saves[foe] = serializeLife(chooseOption(withEvent(life, content, event.id), content, index));
     });
   }
   return saves;
+};
+
+const goOut = async (page) => {
+  await page.waitForTimeout(260);
+  await page.locator('[data-village]').click();
+  await page.waitForTimeout(260);
+};
+const visit = async (page, place) => {
+  await page.locator(`.is-${place} button`).click();
+  await page.waitForTimeout(260);
+};
+const comeBack = async (page) => {
+  await button(page, 'Revenir sur la place').click();
+  await page.waitForTimeout(260);
 };
 
 const openWith = (browser, address, options, saved) => openPage(browser, address, {
@@ -264,7 +280,7 @@ const checks = {
     await page.waitForTimeout(260);
     await button(page, 'Année suivante').click();
     await readCards(page);
-    await button(page, /Voir le forgeron/).waitFor();
+    await button(page, /Aller au village/).waitFor();
     return page;
   },
 
@@ -282,35 +298,106 @@ const checks = {
     return page;
   },
 
-  async 'the smith, on a phone and on a desktop'(browser, address) {
-    const saved = await familyLife({ age: 30, childAges: [], change: (life) => { life.stats.gold = 200; } });
+  async 'the village, on a phone and on a desktop'(browser, address) {
+    const saved = await familyLife({ age: 30, childAges: [], change: (life) => {
+      Object.assign(life.stats, { gold: 200, strength: 50 });
+      life.job = { id: 'farmer', grade: 0, years: 1 };
+    } });
     const page = await openWith(browser, address, PHONE, saved);
     await button(page, /Reprendre cette vie/).click();
-    await page.waitForTimeout(260);
-    await button(page, /Voir le forgeron/).click();
+    await goOut(page);
+    await assertFits(page);
+    await shot(page, 'phone-village');
+
+    await visit(page, 'forge');
     const offers = page.locator('.smith .choice');
     assert.equal(await offers.count(), 3);
-    const name = await offers.first().locator('.choice-name').innerText();
+    const weapon = await offers.first().locator('.choice-name').innerText();
     await offers.first().click();
-    const life = await savedLife(page);
-    assert.equal(life.age, 30);
-    assert.ok(life.gear.weapon && life.stats.gold < 200);
-    assert.ok(await offers.first().isDisabled(), 'the shop still sells what one has just bought');
+    assert.ok((await savedLife(page)).gear.weapon);
+    assert.ok(await offers.first().isDisabled(), 'the smith still sells what one has just bought');
     await assertFits(page);
-    await shot(page, 'phone-smith');
-    await button(page, 'Fermer').click();
+    await comeBack(page);
+
+    await visit(page, 'shop');
+    await button(page, /Acheter pour 80/).click();
+    assert.deepEqual((await readCards(page)).length, 1);
+    await page.getByRole('heading', { name: 'Chez Aldric' }).last().waitFor();
+    assert.equal((await savedLife(page)).shop.level, 1);
+    await assertFits(page);
+    await shot(page, 'phone-shop');
+    await comeBack(page);
+
+    await visit(page, 'hall');
+    await page.locator('[data-trade="scribe"]').click();
+    await assertFits(page);
+    await page.locator('[data-trade="smith"]').click();
+    await page.getByText('Tu perds ton grade').waitFor();
+    await shot(page, 'phone-trades');
+    await button(page, 'Devenir forgeron').click();
+    assert.deepEqual(await readCards(page), ['Apprenti']);
+    assert.equal(await button(page, 'Devenir forgeron').count(), 0);
+    const { job, age, stats } = await savedLife(page);
+    assert.deepEqual([job, age], [{ id: 'smith', grade: 0, years: 0 }, 30]);
+    assert.equal(await page.locator('.pop .purse').innerText(), `${stats.gold}\u00a0or`);
+    await comeBack(page);
+    await page.locator('.is-home button').click();
+    await button(page, /Travailler à la forge/).waitFor();
     await openTab(page, 'Fiche');
-    await page.locator('.slots').getByText(name).click();
-    await page.locator('.explain').getByText('dégâts', { exact: false }).first().waitFor();
-    await assertFits(page);
+    for (const name of [weapon, 'Apprenti', 'Échoppe']) {
+      await page.locator('.slots').getByText(name, { exact: true }).click();
+      await assertFits(page);
+    }
+
     const wide = await openWith(browser, address, DESKTOP, saved);
     await button(wide, /Reprendre cette vie/).click();
+    await goOut(wide);
+    await assertFits(wide);
+    await shot(wide, 'desktop-village');
+    await wide.keyboard.press('4');
     await wide.waitForTimeout(260);
-    await button(wide, /Voir le forgeron/).click();
     await wide.locator('.smith .choice').nth(2).click();
     assert.ok((await savedLife(wide)).gear.armour);
     await assertFits(wide);
+    await wide.keyboard.press('Escape');
+    await wide.waitForTimeout(260);
+    await wide.keyboard.press('5');
+    assert.ok(await wide.locator('.story .choice').first().isVisible(), 'one cannot go home');
     page.problems.push(...wide.problems);
+    return page;
+  },
+
+  async 'a journey, whatever the road brings'(browser, address) {
+    const { content } = await import('../tests/helpers.js');
+    const { openDeals, startJourney } = await import('../js/engine/life.js');
+    const { parseSave, serializeLife } = await import('../js/engine/save.js');
+    const { life } = parseSave(await familyLife({ age: 30, change: (one) => { one.stats.gold = 100; } }), content);
+    const wanted = { outcome: null, event: null };
+    for (let rng = 1; !wanted.outcome || !wanted.event; rng += 1) {
+      const lucky = { ...life, rng };
+      wanted[startJourney(lucky, content, openDeals(lucky, content)[0].deal.id).phase] ??= serializeLife(lucky);
+    }
+    const page = await openWith(browser, address, { ...PHONE, reducedMotion: 'no-preference' }, wanted.outcome);
+    for (const [phase, save] of Object.entries(wanted)) {
+      await page.evaluate((text) => localStorage.setItem('morvelune.life', text), save);
+      await page.reload();
+      await button(page, /Reprendre cette vie/).click();
+      await goOut(page);
+      await visit(page, 'market');
+      assert.equal(await page.locator('.deal').count(), 3);
+      await assertFits(page);
+      await shot(page, 'phone-market');
+      await page.locator('.deal').first().click();
+      await page.locator('.roll-stakes').getByText('Tu arrives').waitFor();
+      await assertFits(page);
+      await page.locator('.roll-stakes').waitFor({ state: 'detached' });
+      assert.equal((await savedLife(page)).phase, phase);
+      assert.equal(await page.getByText('Voyage réussi').count(), phase === 'outcome' ? 1 : 0);
+      await assertFits(page);
+      await assertOneScreen(page, 'on the road');
+      await shot(page, `phone-road-${phase}`);
+      await page.waitForTimeout(300);
+    }
     return page;
   },
 
@@ -332,11 +419,35 @@ const checks = {
   },
 
   async 'everything on one screen, on an iPhone 15'(browser, address) {
-    const saved = await familyLife({ childAges: [19, 12, 4], age: 40 });
+    const saved = await familyLife({ childAges: [19, 12, 4], age: 40, change: (life) => {
+      life.stats.gold = 180; // enough to be taxed
+      life.job = { id: 'gravedigger', grade: 2, years: 1 };
+      life.shop = { level: 1, founder: 'Wilhelmine' };
+    } });
     const page = await openWith(browser, address, SAFARI, saved);
     await button(page, /Reprendre cette vie/).click();
     await assertOneScreen(page, 'at the start of a year');
     await shot(page, 'safari-year');
+    // The fullest square: no money, a trade to lose, one more journey than usual.
+    const square = await openWith(browser, address, SAFARI, await familyLife({ childAges: [], age: 40, change: (life) => {
+      Object.assign(life.stats, { gold: 4, strength: 60, will: 20 });
+      life.job = { id: 'scribe', grade: 1, years: 1 };
+    } }));
+    await button(square, /Reprendre cette vie/).click();
+    await goOut(square);
+    await assertFits(square);
+    await shot(square, 'safari-village');
+    for (const place of ['shop', 'market', 'forge', 'hall']) {
+      await visit(square, place);
+      await assertFits(square);
+      await assertOneScreen(square, place);
+      await shot(square, `safari-${place}`);
+      if (place !== 'hall') await comeBack(square);
+    }
+    for (const trade of await square.locator('.trade').all()) {
+      await trade.click();
+      await assertOneScreen(square, await trade.innerText());
+    }
     // The fullest of all years: widowed with children, penniless, and about to die of anything.
     const worst = await familyLife({ childAges: [19, 12, 4], age: 58, change: (life) => {
       life.family.spouse = null;
@@ -346,7 +457,7 @@ const checks = {
     await button(full, /Reprendre cette vie/).click();
     await assertOneScreen(full, 'at the start of the worst year');
     await shot(full, 'safari-worst-year');
-    page.problems.push(...full.problems);
+    page.problems.push(...full.problems, ...square.problems);
     for (const tab of ['Famille', 'Fiche']) {
       await openTab(page, tab);
       await assertOneScreen(page, tab);
@@ -426,7 +537,7 @@ const checks = {
         life.family.spouse = null;
         life.stats.health = 1;
         life.lineage.ancestors = [{
-          name: 'Ondine Morne', gender: 'female', race: 'human', born: 262, age: 51, epitaph: 'Morte dans un puits.',
+          name: 'Ondine Morne', gender: 'female', race: 'human', born: 262, age: 51, epitaph: 'Morte dans un puits.', job: { id: 'scribe', grade: 2, years: 4 },
           children: [{ name: 'Aldric', gender: 'male', age: 13, state: 'home', heir: true }, { name: 'Odon', gender: 'male', age: 4, state: 'dead', heir: false }],
         }];
         life.lineage.generation = 2;
@@ -437,7 +548,8 @@ const checks = {
     assert.ok(await page.locator('.story').isVisible() && await page.locator('.chronicle').isVisible());
     await openTab(page, 'Famille');
     await button(page, 'Voir ta lignée').click();
-    await page.getByText('Morte dans un puits.').waitFor();
+    await page.getByText('An 262 à an 313, archiviste. Morte dans un puits.').waitFor();
+    await page.waitForTimeout(260);
     await button(page, 'Fermer').click();
     await shot(page, 'desktop-family');
     await openTab(page, 'Vie');

@@ -16,7 +16,8 @@
   "maxQuietYears": 2,
   "sceneChance": 0.6,
   "seizeChance": 0.5,
-  "upkeep": { "gold": 3, "hunger": 8, "sanity": -2, "corruption": 1, "youthRecovery": 1 },
+  "upkeep": { "gold": 3, "hunger": 8, "sanity": -2, "corruption": 1, "youthRecovery": 1, "tax": { "above": 100, "share": 15 } },
+  "jobs": { "yearsToExam": [3, 5], "headStart": 1, "eventChance": 0.3 },
   "oldAge": { "startAge": 40, "baseDrain": 3, "drainPerYear": 0.8, "capLossPerYear": 2 },
   "family": {
     "marriage": { "minAge": 18, "childrenChance": 14, "childrenMaxAge": 42 },

@@ -1,0 +1,154 @@
+[
+  {
+    "id": "farmer",
+    "icon": "wheat",
+    "name": "{Paysan|Paysanne}",
+    "work": "Travailler aux champs",
+    "helps": ["peasant"],
+    "perk": { "neverHungry": true },
+    "perkText": "Tu ne souffres jamais de la faim, même sans une pièce.",
+    "hired": "Un fermier te montre un champ blanc de poussière et te tend une bêche. Tu commences le jour même.",
+    "grades": [
+      { "name": "{Journalier|Journalière}", "effects": { "gold": 8, "health": -1 } },
+      { "name": "{Fermier|Fermière}", "effects": { "gold": 11, "health": -1 } },
+      { "name": "Propriétaire", "effects": { "gold": 15, "health": -1 } }
+    ],
+    "texts": [
+      "Tu grattes la poussière, tu sèmes, et tu grattes encore. Les navets sortent en août.",
+      "Tu passes l'été à chasser les corbeaux. Ils apprennent vite, et toi aussi.",
+      "Il pleut six semaines de suite. Tu creuses des rigoles pour que le champ ne parte pas dans la rivière.",
+      "La récolte est correcte. Tu manges de la soupe de navets jusqu'au printemps, et tu vends le reste.",
+      "Tu répares les clôtures, tu tues le cochon et tu fumes les jambons. Tu as les mains gercées tout l'hiver."
+    ]
+  },
+  {
+    "id": "smith",
+    "icon": "anvil",
+    "name": "{Forgeron|Forgeronne}",
+    "work": "Travailler à la forge",
+    "needs": { "stat": "strength", "value": 35 },
+    "helps": ["arms"],
+    "perk": { "discount": 25 },
+    "perkText": "Les armes et les armures te coûtent 25 % de moins.",
+    "hired": "Maître Osric regarde tes bras, puis tes mains. Il te donne un tablier et te dit d'arriver avant le jour.",
+    "grades": [
+      { "name": "{Apprenti|Apprentie}", "effects": { "gold": 9, "health": -2, "strength": 1 } },
+      { "name": "{Compagnon|Compagnonne}", "effects": { "gold": 13, "health": -2, "strength": 1 } },
+      { "name": "{Maître|Maîtresse}", "effects": { "gold": 18, "health": -2, "strength": 1 } }
+    ],
+    "texts": [
+      "Tu fais des clous, des gonds et des fers à cheval. Le soir, tes oreilles sifflent encore.",
+      "Tu tires sur le soufflet pendant des mois. Tu as des brûlures jusqu'aux coudes.",
+      "Le village commande des grilles pour les tombes. Tu travailles jusqu'à la nuit pour finir avant l'hiver.",
+      "Tu répares des charrues et des marmites. Les gens paient en retard, et parfois en poules.",
+      "L'hiver, la forge est le seul endroit chaud du village. Tu travailles au milieu des voisins venus se réchauffer."
+    ]
+  },
+  {
+    "id": "healer",
+    "icon": "mortar",
+    "name": "{Soigneur|Soigneuse}",
+    "work": "Soigner les malades",
+    "needs": { "stat": "will", "value": 35 },
+    "helps": ["temple", "orphan"],
+    "perk": { "care": 0.5 },
+    "perkText": "La maladie et les accidents tuent tes proches deux fois moins souvent.",
+    "hired": "Dame Hermance soigne le village depuis quarante ans. Elle te fait vider un seau, puis un autre. Comme tu ne vomis pas, elle te garde.",
+    "grades": [
+      {
+        "name": "{Aide-soigneur|Aide-soigneuse}",
+        "effects": { "gold": 8, "sanity": -1, "corruption": 1 }
+      },
+      {
+        "name": "{Guérisseur|Guérisseuse}",
+        "effects": { "gold": 12, "sanity": -1, "corruption": 1 }
+      },
+      { "name": "Médecin", "effects": { "gold": 17, "sanity": -1, "corruption": 1 } }
+    ],
+    "texts": [
+      "Tu piles des racines, tu changes des pansements et tu tiens des mains.",
+      "Tu passes l'hiver chez les tousseurs. Tu portes un linge mouillé sur la bouche, et cela ne suffit pas toujours.",
+      "Tu arraches quarante dents dans l'année. On ne t'invite plus beaucoup à dîner.",
+      "Tu mets au monde neuf enfants, et huit vivent. On te paie en œufs, en bois et en pièces.",
+      "Tu apprends à recoudre sur une peau de porc, puis sur les gens."
+    ]
+  },
+  {
+    "id": "soldier",
+    "icon": "sword",
+    "name": "{Soldat|Soldate}",
+    "work": "Servir à l'armée",
+    "needs": { "stat": "strength", "value": 40 },
+    "helps": ["arms", "bastard"],
+    "perk": { "fight": 6 },
+    "perkText": "En combat, toutes tes chances montent de 6 %. En échange, l'armée t'envoie te battre.",
+    "hired": "Un sergent note ton nom, te donne une cuillère et un casque trop grand. La cuillère, il faudra la rendre.",
+    "grades": [
+      { "name": "Recrue", "effects": { "gold": 11, "health": -1, "sanity": -2 } },
+      { "name": "{Sergent|Sergente}", "effects": { "gold": 15, "health": -1, "sanity": -2 } },
+      { "name": "Capitaine", "effects": { "gold": 20, "health": -1, "sanity": -2 } }
+    ],
+    "texts": [
+      "Tu montes la garde devant un pont que personne n'a jamais attaqué. Tu as froid aux pieds pendant onze mois.",
+      "Vous marchez trois semaines vers le nord, puis trois semaines vers le sud. On ne vous explique pas pourquoi.",
+      "Tu creuses des fossés autour du fort. Au printemps, un autre officier les fait reboucher.",
+      "Vous campez dans la poussière tout l'hiver. Quatre hommes de ta tente tombent malades, et deux en meurent.",
+      "Tu apprends à dormir debout et à manger froid. La solde arrive avec deux mois de retard."
+    ]
+  },
+  {
+    "id": "scribe",
+    "icon": "quill",
+    "name": "Scribe",
+    "work": "Tenir les registres",
+    "needs": { "stat": "cunning", "value": 35 },
+    "helps": ["trade", "bastard"],
+    "perk": { "deals": 1 },
+    "perkText": "Tu lis les contrats des marchands : au marché, tu vois un voyage de plus.",
+    "hired": "Le greffier te fait copier une page. Il compte les fautes à voix haute, arrive à trois, et t'embauche.",
+    "grades": [
+      { "name": "Copiste", "effects": { "gold": 9, "sanity": -2, "cunning": 1 } },
+      { "name": "{Greffier|Greffière}", "effects": { "gold": 13, "sanity": -2, "cunning": 1 } },
+      { "name": "Archiviste", "effects": { "gold": 18, "sanity": -2, "cunning": 1 } }
+    ],
+    "texts": [
+      "Tu recopies les naissances et les morts. La deuxième colonne est toujours plus longue que la première.",
+      "Tu écris les plaintes du village. Cette année, presque toutes parlent d'une chèvre.",
+      "Tu passes l'hiver dans une salle sans feu, avec des gants troués pour pouvoir tenir la plume.",
+      "Le bailli te dicte des lettres de menaces. Tu corriges ses fautes, et les menaces font plus d'effet.",
+      "Tu ranges trois siècles de papiers. À la fin de l'année, tu rêves en colonnes."
+    ]
+  },
+  {
+    "id": "gravedigger",
+    "icon": "shovel",
+    "name": "{Fossoyeur|Fossoyeuse}",
+    "work": "Travailler au cimetière",
+    "needs": { "stat": "will", "value": 30 },
+    "helps": ["gravedigger", "temple"],
+    "perk": { "versus": { "dead": 4 } },
+    "perkText": "Tu sais où frapper les morts : tes coups leur font 4 blessures de plus.",
+    "hired": "Le vieux Barnabé te donne une pelle et une lanterne. Il te montre les tombes calmes, puis les autres.",
+    "grades": [
+      {
+        "name": "{Aide-fossoyeur|Aide-fossoyeuse}",
+        "effects": { "gold": 10, "corruption": 1, "reputation": -1 }
+      },
+      {
+        "name": "{Fossoyeur|Fossoyeuse}",
+        "effects": { "gold": 13, "corruption": 1, "reputation": -1 }
+      },
+      {
+        "name": "{Gardien|Gardienne} du cimetière",
+        "effects": { "gold": 18, "corruption": 1, "reputation": -1 }
+      }
+    ],
+    "texts": [
+      "Tu creuses quarante-trois tombes. Trois servent deux fois.",
+      "Tu poses des pierres sur les cercueils qui font du bruit. Au village, on ne te serre plus la main.",
+      "Tu fais ta ronde toutes les nuits avec une lanterne. Quand une tombe s'ouvre, tu la refermes.",
+      "La terre gèle en novembre. Les cercueils attendent dans la remise, et tu dors juste à côté.",
+      "Tu redresses les croix, tu arraches les herbes et tu parles un peu aux morts. Cela les calme."
+    ]
+  }
+]

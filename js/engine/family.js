@@ -8,6 +8,7 @@
 
 import { nextRandom, pick, randomInt } from './rng.js';
 import { applyEffects, clamp } from './stats.js';
+import { perkOf } from './jobs.js';
 
 export const TALENTS = ['strength', 'cunning', 'will'];
 export const NO_SCHOOL = 'home';
@@ -222,12 +223,13 @@ export function birthChance(life, content) {
 // Events the family brings by itself, before anything random.
 export function dueFamilyEvent(life, content) {
   const { schoolAge, dangerChance, dangerAges } = content.balance.family;
+  const { care = 1 } = perkOf(life, content);
   if (roll(life, birthChance(life, content))) return { stage: 'birth' };
   const pupil = childrenAtHome(life).find((p) => p.school === null && p.age >= schoolAge);
   if (pupil) return { stage: 'school', cast: { child: pupil.id }, person: { child: pupil } };
   const exposed = childrenAtHome(life).filter((p) => p.age >= dangerAges[0] && p.age <= dangerAges[1]);
   for (const child of exposed) {
-    if (roll(life, dangerChance)) return { stage: 'danger', cast: { child: child.id }, person: { child } };
+    if (roll(life, dangerChance * care)) return { stage: 'danger', cast: { child: child.id }, person: { child } };
   }
   return null;
 }
@@ -379,7 +381,7 @@ function ageSiblings(life, content, news) {
   }
 }
 
-function descendantYear(life, content, person, news) {
+function descendantYear(life, content, person, news, care) {
   const rules = content.balance.family;
   const own = person.parent === null;
   const close = own || findPerson(life, person.parent)?.parent === null;
@@ -391,7 +393,7 @@ function descendantYear(life, content, person, news) {
 
   // The character's own young children only die in events, where something can be done.
   const watched = own && person.age < content.balance.adultAge;
-  if (!watched && roll(life, mortality(content, person.age))) {
+  if (!watched && roll(life, mortality(content, person.age) * care)) {
     person.state = 'dead';
     if (close) news.push({ kind: own ? 'childDeath' : 'grandchildDeath', cast: { [own ? 'child' : 'grandchild']: person.id } });
     return;
@@ -414,15 +416,16 @@ function descendantYear(life, content, person, news) {
 export function passFamilyYear(life, content) {
   const news = [];
   const { spouse } = life.family;
+  const { care = 1 } = perkOf(life, content); // a healer in the house
   if (spouse) {
     spouse.age += 1;
     drift(content, spouse);
-    if (roll(life, mortality(content, spouse.age))) {
+    if (roll(life, mortality(content, spouse.age) * care)) {
       bury(life, spouse);
       news.push({ kind: 'spouseDeath', cast: { late: spouse.id } });
     }
   }
-  for (const person of life.family.people.filter(alive)) descendantYear(life, content, person, news);
+  for (const person of life.family.people.filter(alive)) descendantYear(life, content, person, news, care);
   ageSiblings(life, content, news);
   return news;
 }

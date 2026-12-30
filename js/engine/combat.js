@@ -12,6 +12,7 @@ import { pick, pickWeighted, tryLuck } from './rng.js';
 import { applyEffects, chanceOf, clamp, CHANCE_MAX, CHANCE_MIN, effectiveStat, isFatal, mergeChanges } from './stats.js';
 import { findPerson } from './family.js';
 import { armourOf, gearBonus, isBetterWeapon, loseWeapon, weaponOf } from './gear.js';
+import { perkOf } from './jobs.js';
 import { applyOutcome, promise, sketch } from './outcomes.js';
 
 const byId = (list, id) => list.find((item) => item.id === id);
@@ -62,7 +63,7 @@ function blowChanges(life, content, move) {
 
 export function strikePower(life, content, foe) {
   const weapon = weaponOf(life, content);
-  return weapon.damage + (weapon.versus?.[foe.kind] ?? 0)
+  return weapon.damage + (weapon.versus?.[foe.kind] ?? 0) + (perkOf(life, content).versus?.[foe.kind] ?? 0)
     + Math.floor(effectiveStat(life, content, 'strength') / content.combat.strengthPerPoint);
 }
 
@@ -119,7 +120,8 @@ export function startFight(life, content, event, { index, kind, line }) {
 
 function chanceFor(life, content, foe, move, way) {
   const { stat, shift = 0, direct } = content.combat.ways[way];
-  const bonus = shift + (move[way] ?? 0) + gearBonus(life, content, way) + (direct ? life.fight.momentum : 0);
+  const bonus = shift + (move[way] ?? 0) + gearBonus(life, content, way) + (direct ? life.fight.momentum : 0)
+    + (perkOf(life, content).fight ?? 0);
   // Running away depends on who is behind, not on any talent.
   if (!stat) return clamp(foe.flee + bonus, CHANCE_MIN, CHANCE_MAX);
   return chanceOf(life, content, { stat, difficulty: foe.skill - bonus });

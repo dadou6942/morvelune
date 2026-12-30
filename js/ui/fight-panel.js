@@ -97,9 +97,10 @@ export function gearHistory({ kills, bearers }) {
   return parts.join(' ');
 }
 
-// What the heir will find in the house.
+// What the heir will find in the house, and on the square.
 export function gearLeft(life, content) {
   const left = [life.gear.weapon && weaponOf(life, content), armourOf(life, content)].filter(Boolean).map((item) => lower(item.name));
+  if (life.shop) left.push(`la boutique « Chez ${life.shop.founder} »`);
   return left.length > 0 && h('p', { class: 'soft' }, `Qui te succède recevra aussi : ${left.join(', ')}.`);
 }
 
@@ -107,8 +108,7 @@ export function smithShop(life, content, onBuy) {
   const weapon = weaponOf(life, content);
   const armour = armourOf(life, content);
   return [
-    h('p', { class: 'purse' }, icon('coin'), h('b', {}, `${life.stats.gold}\u00a0or`), 'dans ta bourse'),
-    h('p', { class: 'soft' }, `Tu te bats avec : ${lower(weapon.name)} (${gearRules(weapon)})${armour ? `, ${lower(armour.name)} (${gearRules(armour)})` : ', sans armure'}.`),
+    h('p', { class: 'say' }, `Tu te bats avec : ${lower(weapon.name)} (${gearRules(weapon)})${armour ? `, ${lower(armour.name)} (${gearRules(armour)})` : ', sans armure'}.`),
     h('ul', { class: 'choice-list smith' }, smithOffers(life, content).map(({ item, slot, owned, old, takenBack, cost, enabled }) =>
       h('li', {}, h('button', { class: 'choice', disabled: !enabled, onclick: () => onBuy(item.id) },
         h('span', { class: 'choice-head' }, icon(slot === 'weapon' ? 'sword' : 'shield'), h('span', { class: 'choice-name' }, item.name),

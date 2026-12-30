@@ -1,0 +1,1210 @@
+[
+  {
+    "id": "exam_farmer_1",
+    "stage": "exam",
+    "title": "Le champ de Guérin",
+    "requires": { "job": { "id": "farmer", "grade": 0 } },
+    "text": "Le vieux Guérin te prête un champ pour l'été. Si la récolte est bonne, tu deviens {son fermier|sa fermière}. Personne n'y a rien fait pousser depuis dix ans, à cause de la poussière.",
+    "choices": [
+      {
+        "text": "Retourner toute la terre à la bêche",
+        "check": { "stat": "strength", "difficulty": 34 },
+        "success": {
+          "effects": { "strength": 2 },
+          "job": "promoted",
+          "text": "Tu creuses jusqu'à trouver la terre noire, sous la poussière. En septembre, tu récoltes quarante sacs de navets. Guérin te serre la main et te laisse le champ."
+        },
+        "failure": {
+          "effects": { "sanity": -4 },
+          "job": "failed",
+          "text": "Tu t'épuises sur la moitié du champ. Les navets sortent gros comme des noix. Guérin te dit de recommencer l'an prochain."
+        }
+      },
+      {
+        "text": "Demander conseil à la voisine",
+        "check": { "stat": "cunning", "difficulty": 36 },
+        "success": {
+          "effects": { "cunning": 2 },
+          "job": "promoted",
+          "text": "La voisine sème sous des planches, pour garder la poussière dehors. Tu fais comme elle, et la récolte est bonne. Guérin te laisse le champ."
+        },
+        "failure": {
+          "effects": { "reputation": -2 },
+          "job": "failed",
+          "text": "La voisine te donne de mauvais conseils et te regarde les suivre. Rien ne pousse. Guérin te dit de recommencer l'an prochain."
+        }
+      },
+      {
+        "text": "Acheter du bon fumier à la ville",
+        "needsGold": 12,
+        "outcome": {
+          "effects": { "gold": -12 },
+          "job": "promoted",
+          "text": "Tu dépenses 12 pièces en fumier de cheval. Le champ sent mauvais jusqu'en octobre, et les navets sont énormes. Guérin te laisse le champ."
+        }
+      }
+    ]
+  },
+  {
+    "id": "exam_farmer_2",
+    "stage": "exam",
+    "title": "La ferme aux enchères",
+    "requires": { "job": { "id": "farmer", "grade": 1 } },
+    "text": "Guérin est mort cet hiver. Son neveu vend la ferme, et un marchand de Vaudroue veut la raser pour y mettre un entrepôt. Tu travailles cette terre depuis des années.",
+    "choices": [
+      {
+        "text": "Emmener le neveu voir les champs",
+        "check": { "stat": "will", "difficulty": 48 },
+        "success": {
+          "effects": { "will": 2, "reputation": 4 },
+          "job": "promoted",
+          "text": "Tu lui montres les champs que son oncle et toi avez sauvés de la poussière. Il garde la maison pour l'été et te cède tout le reste, à payer quand tu pourras."
+        },
+        "failure": {
+          "effects": { "sanity": -5 },
+          "job": "failed",
+          "text": "Il regarde ses bottes sales pendant toute la visite. Il loue la ferme au marchand pour un an, le temps de réfléchir."
+        }
+      },
+      {
+        "text": "Raconter au marchand que la ferme est hantée",
+        "check": { "stat": "cunning", "difficulty": 48 },
+        "success": {
+          "effects": { "cunning": 2 },
+          "job": "promoted",
+          "text": "Tu passes la nuit dans le grenier à traîner une chaîne. Le marchand part avant l'aube, et le neveu te vend la ferme pour presque rien."
+        },
+        "failure": {
+          "effects": { "reputation": -6 },
+          "job": "failed",
+          "text": "Le marchand monte au grenier et te trouve avec la chaîne à la main. L'histoire fait le tour du village."
+        }
+      },
+      {
+        "text": "Payer plus que le marchand",
+        "needsGold": 26,
+        "outcome": {
+          "effects": { "gold": -26 },
+          "job": "promoted",
+          "text": "Tu vides ta bourse sur la table du neveu. Il compte deux fois et signe. La ferme est à toi, avec le toit percé et les dettes du puits."
+        }
+      }
+    ]
+  },
+  {
+    "id": "farmer_graves",
+    "stage": "job",
+    "title": "Sous le champ",
+    "requires": { "job": { "id": "farmer" } },
+    "text": "Ta bêche tape sur du bois. C'est un cercueil, et il y en a d'autres à côté. Ton meilleur champ est un ancien cimetière.",
+    "choices": [
+      {
+        "text": "Continuer à semer",
+        "outcome": {
+          "effects": { "gold": 12, "corruption": 5 },
+          "text": "Tu sèmes entre les cercueils. Les navets de ce champ sont deux fois plus gros que les autres, et un peu blancs. Tu les vends à la ville, pas au village."
+        }
+      },
+      {
+        "text": "Faire enterrer les morts ailleurs",
+        "outcome": {
+          "effects": { "gold": -4, "reputation": 8, "will": 3 },
+          "text": "Il faut trois jours pour déplacer dix-neuf cercueils. Tu paies le prêtre, qui dit une prière pour chacun. Tout le village vient et te remercie."
+        }
+      },
+      {
+        "text": "Ouvrir les cercueils",
+        "check": { "stat": "will", "difficulty": 44 },
+        "success": {
+          "effects": { "gold": 16, "will": 2 },
+          "text": "Tu trouves des boucles, deux bagues et une dent en or. Les morts ne bougent pas. Tu refermes tout et tu n'en parles à personne."
+        },
+        "failure": {
+          "effects": { "sanity": -11 },
+          "text": "Dans le troisième cercueil, le mort ouvre les yeux. Tu cours jusqu'à la maison et tu laisses ta bêche sur place."
+        }
+      }
+    ]
+  },
+  {
+    "id": "farmer_hail",
+    "stage": "job",
+    "title": "La grêle de lune",
+    "requires": { "job": { "id": "farmer" } },
+    "text": "En juin, des morceaux de lune gros comme des œufs tombent sur tes champs. Ils cassent les tiges et les tuiles. La récolte est encore dehors.",
+    "choices": [
+      {
+        "text": "Couvrir la récolte avec des bâches",
+        "check": { "stat": "strength", "difficulty": 42 },
+        "success": {
+          "effects": { "gold": 10, "strength": 2 },
+          "text": "Tu tires les bâches sous la grêle et tu les cales avec des pierres. Tu as des bosses partout, et la récolte est sauvée."
+        },
+        "failure": {
+          "effects": { "health": -15, "gold": -3 },
+          "text": "Un morceau te frappe à l'épaule, un autre à la tête. Tu rampes jusqu'à la grange. La récolte est perdue.",
+          "death": {
+            "text": "Un morceau de lune gros comme un poing te tombe sur la tête. On te trouve le soir, au milieu du champ.",
+            "epitaph": "{Tué|Tuée} dans son champ par un morceau de lune."
+          }
+        }
+      },
+      {
+        "text": "Rentrer les bêtes et laisser le reste",
+        "outcome": {
+          "effects": { "gold": -4, "sanity": -2 },
+          "text": "Tu sauves la vache et les poules. Du champ, il ne reste que de la boue et des trous."
+        }
+      },
+      {
+        "text": "Ramasser les morceaux pour les vendre",
+        "outcome": {
+          "effects": { "gold": 9, "corruption": 6 },
+          "text": "Tu en remplis trois seaux avant la nuit. Un collectionneur te les achète. Tu tousses blanc pendant un mois."
+        }
+      }
+    ]
+  },
+  {
+    "id": "farmer_cow",
+    "stage": "job",
+    "title": "La vache grise",
+    "requires": { "job": { "id": "farmer" } },
+    "text": "Ta vache a attrapé la Pâleur. Elle mange, elle marche et elle donne toujours du lait. La nuit, le lait brille un peu dans le seau.",
+    "choices": [
+      {
+        "text": "Vendre le lait quand même",
+        "check": { "stat": "cunning", "difficulty": 42 },
+        "success": {
+          "effects": { "gold": 14, "cunning": 2 },
+          "text": "Tu le vends de jour, dans des pots fermés. Les clients lui trouvent un goût très doux, et ils en redemandent."
+        },
+        "failure": {
+          "effects": { "gold": -6, "reputation": -10 },
+          "text": "Une cliente rentre après la tombée de la nuit et voit son pot éclairer la rue. Tu dois rembourser tout le monde."
+        }
+      },
+      {
+        "text": "Abattre la vache",
+        "outcome": {
+          "effects": { "gold": -5, "sanity": -5, "will": 4 },
+          "text": "Tu le fais toi-même, derrière la grange, et tu l'enterres très profond. Elle s'appelait Marguerite. Tu l'avais depuis neuf ans."
+        }
+      },
+      {
+        "text": "Boire le lait",
+        "outcome": {
+          "effects": { "health": 9, "corruption": 8 },
+          "text": "Tu en bois un bol chaque soir. Tu n'as jamais été en aussi bonne forme, et tes dents brillent dans le noir."
+        }
+      }
+    ]
+  },
+  {
+    "id": "exam_smith_1",
+    "stage": "exam",
+    "title": "Cent clous",
+    "requires": { "job": { "id": "smith", "grade": 0 } },
+    "text": "Maître Osric pose une barre de fer devant toi. Il veut cent clous pareils avant le lever du soleil. S'il y en a un seul de tordu, tu resteras {apprenti|apprentie}.",
+    "choices": [
+      {
+        "text": "Frapper toute la nuit",
+        "check": { "stat": "strength", "difficulty": 36 },
+        "success": {
+          "effects": { "strength": 2 },
+          "job": "promoted",
+          "text": "Tu frappes jusqu'à ne plus sentir ton bras. À l'aube, Osric regarde les cent clous un par un. Il te donne un vrai marteau, avec ton nom dessus."
+        },
+        "failure": {
+          "effects": { "sanity": -4 },
+          "job": "failed",
+          "text": "Vers le quatre-vingtième, ton bras tremble. Osric en trouve six de tordus. Il les accroche au mur, au-dessus de ta place."
+        }
+      },
+      {
+        "text": "Fabriquer un moule",
+        "check": { "stat": "cunning", "difficulty": 38 },
+        "success": {
+          "effects": { "cunning": 2 },
+          "job": "promoted",
+          "text": "Tu passes la moitié de la nuit sur le moule. Ensuite, les clous sortent tous pareils. Osric garde le moule et te nomme {compagnon|compagnonne}."
+        },
+        "failure": {
+          "effects": { "sanity": -4 },
+          "job": "failed",
+          "text": "Le moule casse au dixième clou. Au matin, tu as quarante clous et beaucoup de miettes."
+        }
+      },
+      {
+        "text": "En acheter cent à un colporteur",
+        "needsGold": 9,
+        "outcome": {
+          "effects": { "gold": -9, "reputation": -2 },
+          "job": "promoted",
+          "text": "Osric regarde les clous, puis le colporteur qui passe dans la rue. Il dit que savoir acheter fait aussi partie du métier. Tu deviens {compagnon|compagnonne}, et il te surveille de près."
+        }
+      }
+    ]
+  },
+  {
+    "id": "exam_smith_2",
+    "stage": "exam",
+    "title": "Le chef-d'œuvre",
+    "requires": { "job": { "id": "smith", "grade": 1 } },
+    "text": "Pour passer {maître|maîtresse}, il faut forger une pièce que personne n'a jamais faite. Trois forgerons de la ville viennent la juger. Deux d'entre eux se détestent.",
+    "choices": [
+      {
+        "text": "Forger une épée",
+        "check": { "stat": "strength", "difficulty": 50 },
+        "success": {
+          "effects": { "strength": 3, "reputation": 5 },
+          "job": "promoted",
+          "text": "Tu replies l'acier deux cents fois. Les juges la frappent contre une enclume, et c'est l'enclume qui garde la marque. Même les deux ennemis votent pour toi."
+        },
+        "failure": {
+          "effects": { "sanity": -6 },
+          "job": "failed",
+          "text": "L'épée se casse au premier essai. Un morceau passe à un doigt du plus vieux juge. Ils repartent sans manger."
+        }
+      },
+      {
+        "text": "Forger une serrure impossible à ouvrir",
+        "check": { "stat": "cunning", "difficulty": 50 },
+        "success": {
+          "effects": { "cunning": 3, "reputation": 5 },
+          "job": "promoted",
+          "text": "Les trois juges essaient pendant deux jours, avec leurs outils. Ils finissent par demander la clé. Tu passes {maître|maîtresse}."
+        },
+        "failure": {
+          "effects": { "reputation": -3 },
+          "job": "failed",
+          "text": "Le plus jeune des juges l'ouvre avec une épingle, en parlant d'autre chose."
+        }
+      },
+      {
+        "text": "Offrir un grand dîner aux juges",
+        "needsGold": 22,
+        "outcome": {
+          "effects": { "gold": -22 },
+          "job": "promoted",
+          "text": "Ils mangent pendant six heures et ne regardent pas la pièce. C'était un tisonnier. Tu passes {maître|maîtresse} à l'unanimité."
+        }
+      }
+    ]
+  },
+  {
+    "id": "smith_axe",
+    "stage": "job",
+    "title": "La hache du bourreau",
+    "requires": { "job": { "id": "smith" } },
+    "text": "Le bourreau commande une hache qui coupe du premier coup. Le condamné est Colin, un ancien voisin. Il a volé un mouton.",
+    "choices": [
+      {
+        "text": "Bien faire le travail",
+        "outcome": {
+          "effects": { "gold": 12, "sanity": -7 },
+          "text": "Tu passes une semaine sur le tranchant. Colin meurt d'un seul coup, sans crier. Sa mère vient te remercier, et tu ne sais pas quoi lui répondre."
+        }
+      },
+      {
+        "text": "Rater la hache exprès",
+        "check": { "stat": "cunning", "difficulty": 46 },
+        "success": {
+          "effects": { "reputation": 6, "will": 3 },
+          "text": "La lame se casse sur le billot. La coutume veut qu'on gracie le condamné quand le fer refuse. Colin quitte le village le soir même."
+        },
+        "failure": {
+          "effects": { "gold": -10, "reputation": -3 },
+          "text": "Le bailli fait examiner la lame et trouve l'entaille. Tu paies une amende, et Colin est pendu le lendemain."
+        }
+      },
+      {
+        "text": "Refuser la commande",
+        "outcome": {
+          "effects": { "sanity": -6, "reputation": 3 },
+          "text": "Le bourreau dit qu'il comprend. Il prend sa vieille hache, et Colin ne meurt qu'au troisième coup."
+        }
+      }
+    ]
+  },
+  {
+    "id": "smith_armour",
+    "stage": "job",
+    "title": "Trop serrée",
+    "requires": { "job": { "id": "smith" } },
+    "text": "Un homme en armure entre dans la forge. Il est mort dedans il y a trente ans, et il demande poliment si tu peux la lui retirer. Elle lui fait mal aux épaules.",
+    "choices": [
+      {
+        "text": "Ouvrir l'armure au burin",
+        "check": { "stat": "strength", "difficulty": 42 },
+        "success": {
+          "effects": { "gold": 11, "corruption": 3, "strength": 2 },
+          "text": "Tu fais sauter les rivets un par un. Quand la dernière plaque tombe, il soupire et devient de la poussière. Tu vends le fer."
+        },
+        "failure": {
+          "effects": { "sanity": -7 },
+          "text": "Ton burin glisse et lui enlève un bras. Il s'excuse de t'avoir fait perdre ton temps et repart avec, sous l'autre bras."
+        }
+      },
+      {
+        "text": "Le faire payer d'avance",
+        "outcome": {
+          "effects": { "gold": 6, "corruption": 2 },
+          "text": "Il cherche longtemps et trouve quatre vieilles pièces dans son casque. Tu desserres deux boucles. Il dit que c'est mieux."
+        }
+      },
+      {
+        "text": "Lui demander de sortir",
+        "outcome": {
+          "effects": { "sanity": -5 },
+          "text": "Il s'incline, ce qui fait beaucoup de bruit, et il s'en va. Tu l'entends marcher autour de la forge toute la nuit."
+        }
+      }
+    ]
+  },
+  {
+    "id": "smith_knife",
+    "stage": "job",
+    "title": "Un couteau pour ce soir",
+    "requires": { "job": { "id": "smith" } },
+    "text": "Agnès entre dans la forge à la tombée de la nuit. Elle a un œil fermé et la lèvre ouverte. Elle veut un couteau, tout de suite. Tout le village connaît son mari.",
+    "choices": [
+      {
+        "text": "Lui vendre un couteau",
+        "outcome": {
+          "effects": { "gold": 4, "sanity": -6 },
+          "text": "Tu choisis le mieux aiguisé. Le lendemain, on enterre son mari. Personne ne te pose de question, et toi non plus tu n'en poses pas."
+        }
+      },
+      {
+        "text": "La cacher dans la remise",
+        "outcome": {
+          "effects": { "gold": -3, "will": 4, "reputation": 4 },
+          "text": "Elle y reste trois semaines. Son mari vient crier devant la forge tous les soirs, puis il se lasse. Elle part travailler à Pontfroid."
+        }
+      },
+      {
+        "text": "Aller voir le mari",
+        "check": { "stat": "strength", "difficulty": 44 },
+        "success": {
+          "effects": { "reputation": 8, "strength": 2 },
+          "text": "Tu prends ton marteau et tu lui parles sur le pas de sa porte. Il quitte le village avant la fin de la semaine."
+        },
+        "failure": {
+          "effects": { "health": -16 },
+          "text": "Il t'attendait derrière la porte avec une bûche. Agnès part seule, dans la nuit, pendant qu'il s'occupe de toi.",
+          "death": {
+            "text": "Il t'attendait derrière la porte avec une bûche. Il frappe longtemps.",
+            "epitaph": "{Tué|Tuée} à coups de bûche en défendant Agnès."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "exam_healer_1",
+    "stage": "exam",
+    "title": "{Seul|Seule} avec le blessé",
+    "requires": { "job": { "id": "healer", "grade": 0 } },
+    "text": "Dame Hermance est partie à Pontfroid. Deux garçons t'apportent leur père : une poutre lui a ouvert la cuisse, et le sang coule vite. Il n'y a personne d'autre que toi.",
+    "choices": [
+      {
+        "text": "Recoudre la plaie",
+        "check": { "stat": "will", "difficulty": 36 },
+        "success": {
+          "effects": { "will": 2, "reputation": 4 },
+          "job": "promoted",
+          "text": "Les garçons lui tiennent les bras, et tu couds pendant une heure. Il vit. À son retour, Hermance regarde les points et te laisse soigner {seul|seule}."
+        },
+        "failure": {
+          "effects": { "sanity": -9 },
+          "job": "failed",
+          "text": "Tes mains tremblent trop. Il meurt pendant que tu cherches le fil. Les garçons te remercient quand même."
+        }
+      },
+      {
+        "text": "Serrer la cuisse et attendre Hermance",
+        "check": { "stat": "cunning", "difficulty": 38 },
+        "success": {
+          "effects": { "cunning": 2 },
+          "job": "promoted",
+          "text": "Tu serres une ceinture au bon endroit et tu la desserres toutes les heures. Il tient deux jours. Hermance dit qu'elle n'aurait pas fait mieux."
+        },
+        "failure": {
+          "effects": { "sanity": -4, "reputation": -2 },
+          "job": "failed",
+          "text": "Hermance arrive trop tard pour la jambe. L'homme vit, avec une béquille. Tu as encore des choses à apprendre."
+        }
+      }
+    ]
+  },
+  {
+    "id": "exam_healer_2",
+    "stage": "exam",
+    "title": "L'examen des professeurs",
+    "requires": { "job": { "id": "healer", "grade": 1 } },
+    "text": "À la ville, trois professeurs t'interrogent pour savoir si tu mérites le titre de médecin. Ils n'ont pas vu un malade depuis vingt ans. Pour eux, tout se soigne par une saignée.",
+    "choices": [
+      {
+        "text": "Répondre « une saignée » à tout",
+        "check": { "stat": "cunning", "difficulty": 48 },
+        "success": {
+          "effects": { "cunning": 3 },
+          "job": "promoted",
+          "text": "Ils te demandent comment soigner une jambe cassée, une rage de dents et la tristesse. Tu réponds trois fois la même chose. Ils sont très impressionnés."
+        },
+        "failure": {
+          "effects": { "reputation": -3 },
+          "job": "failed",
+          "text": "À la quatrième question, tu te mets à rire. Ils te demandent de sortir."
+        }
+      },
+      {
+        "text": "Soigner le professeur qui tousse",
+        "check": { "stat": "will", "difficulty": 50 },
+        "success": {
+          "effects": { "will": 3, "reputation": 5 },
+          "job": "promoted",
+          "text": "Tu l'écoutes respirer et tu lui prépares une tisane. Le lendemain, il dort pour la première fois depuis un mois. Il signe ton diplôme sans te poser de question."
+        },
+        "failure": {
+          "effects": { "sanity": -5 },
+          "job": "failed",
+          "text": "Il prend ta tisane pour du poison et te la fait boire. Il a l'air déçu que tu ailles bien."
+        }
+      },
+      {
+        "text": "Payer deux fois les droits d'examen",
+        "needsGold": 22,
+        "outcome": {
+          "effects": { "gold": -22 },
+          "job": "promoted",
+          "text": "Le secrétaire compte l'argent, te tend un diplôme déjà signé et t'appelle docteur."
+        }
+      }
+    ]
+  },
+  {
+    "id": "healer_fever",
+    "stage": "job",
+    "title": "La fièvre du bas quartier",
+    "requires": { "job": { "id": "healer" } },
+    "text": "Une fièvre se répand près de la rivière. Dans certaines maisons, plus personne ne se lève. Le bailli parle de clouer les portes.",
+    "choices": [
+      {
+        "text": "Y aller tous les jours",
+        "outcome": {
+          "effects": { "health": -10, "corruption": 4, "reputation": 14 },
+          "text": "Tu portes de l'eau, tu changes les draps et tu fermes des yeux. Onze personnes meurent. Une quarantaine s'en sort, et elles savent grâce à qui.",
+          "death": {
+            "text": "Tu portes de l'eau et tu changes les draps jusqu'à ce que la fièvre te prenne aussi. Tu meurs dans la maison d'un tanneur, au milieu de ses enfants guéris.",
+            "epitaph": "{Mort|Morte} de la fièvre en soignant le bas quartier."
+          }
+        }
+      },
+      {
+        "text": "Soigner ceux qui peuvent payer",
+        "outcome": {
+          "effects": { "gold": 15, "reputation": -9, "sanity": -4 },
+          "text": "Tu fais le tour des trois maisons qui ont de l'argent. Les autres te regardent passer par la fenêtre."
+        }
+      },
+      {
+        "text": "Aider le bailli à fermer les rues",
+        "outcome": {
+          "effects": { "sanity": -9, "gold": 5 },
+          "text": "On cloue les portes pendant neuf jours. La fièvre ne sort pas du quartier. Quand on rouvre, il y a beaucoup de silence."
+        }
+      }
+    ]
+  },
+  {
+    "id": "healer_dead_patient",
+    "stage": "job",
+    "title": "Pas de pouls",
+    "requires": { "job": { "id": "healer" } },
+    "text": "Ton nouveau patient a mal au dos. Tu lui prends le poignet, et tu ne sens rien. Il est mort depuis au moins une semaine, et il ne le sait pas.",
+    "choices": [
+      {
+        "text": "Lui masser le dos",
+        "outcome": {
+          "effects": { "gold": 9, "corruption": 4 },
+          "text": "Tu lui remets deux vertèbres en place. Il paie, il te remercie et il prend rendez-vous pour le mois prochain."
+        }
+      },
+      {
+        "text": "Lui annoncer la nouvelle",
+        "check": { "stat": "will", "difficulty": 44 },
+        "success": {
+          "effects": { "will": 4, "reputation": 4 },
+          "text": "Il reste assis un moment. Ensuite, il te demande de l'accompagner au cimetière, parce qu'il n'a pas envie d'y aller seul. Tu y vas avec lui."
+        },
+        "failure": {
+          "effects": { "sanity": -9 },
+          "text": "Il se met à crier, et il ne respire pas entre les cris. Il faut quatre voisins pour le sortir de chez toi."
+        }
+      },
+      {
+        "text": "L'envoyer chez un confrère",
+        "outcome": {
+          "effects": { "cunning": 3, "reputation": -2 },
+          "text": "Tu lui donnes l'adresse d'un médecin de la ville que tu n'aimes pas. Le médecin devine d'où vient le malade et dit du mal de toi partout."
+        }
+      }
+    ]
+  },
+  {
+    "id": "healer_one_dose",
+    "stage": "job",
+    "title": "Une seule dose",
+    "requires": { "job": { "id": "healer" } },
+    "text": "Deux personnes meurent de la même fièvre : le bailli, et Odile, qui lave le linge et élève cinq enfants. Il te reste de quoi en soigner une.",
+    "choices": [
+      {
+        "text": "Soigner le bailli",
+        "outcome": {
+          "effects": { "gold": 16, "sanity": -9, "reputation": -5 },
+          "text": "Le bailli est debout en trois jours et te paie très bien. Odile est enterrée le dimanche. Ses enfants partent dans deux familles différentes."
+        }
+      },
+      {
+        "text": "Soigner Odile",
+        "outcome": {
+          "effects": { "reputation": 9, "gold": -4 },
+          "text": "Odile reprend son travail la semaine suivante. Le bailli meurt en te traitant de tous les noms, et son frère le remplace."
+        }
+      },
+      {
+        "text": "Partager la dose en deux",
+        "check": { "stat": "cunning", "difficulty": 50 },
+        "success": {
+          "effects": { "reputation": 11, "gold": 8, "cunning": 3 },
+          "text": "Tu ajoutes du miel, de l'eau-de-vie et beaucoup de culot. Ils guérissent tous les deux. Tu ne sais pas du tout pourquoi."
+        },
+        "failure": {
+          "effects": { "sanity": -13, "reputation": -6 },
+          "text": "Une moitié ne suffisait à personne. Ils meurent la même nuit, à une heure d'écart."
+        }
+      }
+    ]
+  },
+  {
+    "id": "exam_soldier_1",
+    "stage": "exam",
+    "title": "La garde de nuit",
+    "requires": { "job": { "id": "soldier", "grade": 0 } },
+    "text": "Tes six camarades dorment pendant leur garde. Vers trois heures, des morts sortent du fossé et grattent à la porte du fort. La porte n'est pas très épaisse.",
+    "choices": [
+      {
+        "text": "Tenir la porte avec les autres",
+        "check": { "stat": "strength", "difficulty": 38 },
+        "success": {
+          "effects": { "strength": 2 },
+          "job": "promoted",
+          "text": "Tu réveilles tout le monde à coups de botte, et vous poussez contre la porte jusqu'au jour. Au matin, on te nomme {sergent|sergente}, et on punit les six autres."
+        },
+        "failure": {
+          "effects": { "sanity": -6 },
+          "job": "failed",
+          "text": "La porte cède. La garnison finit par repousser les morts, et deux hommes ne se relèvent pas. On cherche un coupable, et c'est toi qui étais {réveillé|réveillée}."
+        }
+      },
+      {
+        "text": "Mettre le feu au fossé",
+        "check": { "stat": "cunning", "difficulty": 40 },
+        "success": {
+          "effects": { "cunning": 2 },
+          "job": "promoted",
+          "text": "Tu verses l'huile des lampes et tu jettes une torche. Les morts brûlent en silence. Le commandant te nomme {sergent|sergente} et te demande où est passée l'huile."
+        },
+        "failure": {
+          "effects": { "reputation": -5 },
+          "job": "failed",
+          "text": "Le vent tourne, et l'écurie brûle aussi. Les morts partent, et les chevaux également."
+        }
+      }
+    ]
+  },
+  {
+    "id": "exam_soldier_2",
+    "stage": "exam",
+    "title": "Le plan du général",
+    "requires": { "job": { "id": "soldier", "grade": 1 } },
+    "text": "Le général veut attaquer la colline de face, à midi, avec des tambours. Il a déjà perdu trois armées de cette façon. Il te demande ton avis devant tout le monde.",
+    "choices": [
+      {
+        "text": "Lui dire que c'est une erreur",
+        "check": { "stat": "will", "difficulty": 50 },
+        "success": {
+          "effects": { "will": 3, "reputation": 6 },
+          "job": "promoted",
+          "text": "Personne ne parle pendant un long moment. Puis il te demande ce que tu ferais. Vous passez par le bois, à l'aube, et vous perdez neuf hommes au lieu de neuf cents."
+        },
+        "failure": {
+          "effects": { "sanity": -9 },
+          "job": "failed",
+          "text": "Il te fait nettoyer les tambours. L'attaque a lieu à midi. Tu enterres des gens pendant une semaine."
+        }
+      },
+      {
+        "text": "Lui faire croire que l'idée du bois vient de lui",
+        "check": { "stat": "cunning", "difficulty": 50 },
+        "success": {
+          "effects": { "cunning": 3 },
+          "job": "promoted",
+          "text": "Tu le félicites pour son plan de passer par le bois. Il réfléchit, puis il accepte tes félicitations. La colline est prise, et il te nomme capitaine."
+        },
+        "failure": {
+          "effects": { "sanity": -7 },
+          "job": "failed",
+          "text": "Il se souvient très bien de ne pas avoir eu cette idée. Il attaque à midi, pour montrer qu'il décide."
+        }
+      },
+      {
+        "text": "Monter en tête",
+        "check": { "stat": "strength", "difficulty": 52 },
+        "success": {
+          "effects": { "strength": 3, "reputation": 4 },
+          "job": "promoted",
+          "text": "Tu arrives en haut {le premier|la première}, avec dix-sept survivants. Le général se trouve génial. Il te nomme capitaine sur place."
+        },
+        "failure": {
+          "effects": { "health": -22 },
+          "job": "failed",
+          "text": "Une flèche te traverse la cuisse à mi-pente. Tu redescends sur le dos d'un camarade.",
+          "death": {
+            "text": "Une flèche te prend au cou à mi-pente. Les tambours jouent encore quand tu tombes.",
+            "epitaph": "{Mort|Morte} en montant une colline, à midi, avec des tambours."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "soldier_hill",
+    "stage": "job",
+    "title": "La colline d'en face",
+    "requires": { "age": [16, 120], "job": { "id": "soldier" } },
+    "repeat": 5,
+    "weight": 14,
+    "text": "L'armée du baron voisin tient la colline d'en face. Personne ne sait plus pourquoi on se bat. À l'aube, ton rang reçoit l'ordre d'avancer.",
+    "choices": [
+      {
+        "text": "Avancer avec les autres",
+        "outcome": {
+          "text": "Les deux lignes se rentrent dedans. Un piquier du baron baisse son arme vers toi.",
+          "fight": {
+            "foe": "pikeman",
+            "win": {
+              "effects": { "gold": 10, "reputation": 5 },
+              "text": "La colline est prise vers midi. On vous donne double solde. Le soir, un ordre arrive : il faut la rendre."
+            }
+          }
+        }
+      },
+      {
+        "text": "Ramener les blessés",
+        "check": { "stat": "will", "difficulty": 44 },
+        "success": {
+          "effects": { "reputation": 9, "will": 3, "sanity": -4 },
+          "text": "Tu fais onze voyages entre les lignes, avec un homme sur le dos à chaque fois. Neuf d'entre eux vivent."
+        },
+        "failure": {
+          "effects": { "health": -14 },
+          "text": "Un cheval sans cavalier te renverse. Tu passes la bataille dans la boue, avec deux côtes cassées.",
+          "death": {
+            "text": "Un cheval sans cavalier te passe sur le corps. On te trouve le soir, à côté de l'homme que tu portais.",
+            "epitaph": "{Mort|Morte} entre les lignes en portant un blessé."
+          }
+        }
+      },
+      {
+        "text": "Rester {couché|couchée} dans le fossé",
+        "check": { "stat": "cunning", "difficulty": 38 },
+        "success": {
+          "effects": { "cunning": 3, "sanity": -3 },
+          "text": "Tu te barbouilles de sang et tu ne bouges plus. Le soir, tu rejoins les autres en boitant un peu."
+        },
+        "failure": {
+          "effects": { "reputation": -10, "gold": -3 },
+          "text": "Ton sergent te trouve et te fait faire le tour du camp avec une pancarte. Il y a une faute dans « lâche »."
+        }
+      }
+    ]
+  },
+  {
+    "id": "soldier_dead_army",
+    "stage": "job",
+    "title": "Les morts d'hier",
+    "requires": { "age": [16, 120], "job": { "id": "soldier" } },
+    "repeat": 7,
+    "weight": 11,
+    "text": "Vous campez sur le champ de bataille de la veille. Vers minuit, les morts des deux camps se relèvent et reprennent le combat là où ils l'avaient laissé. Votre tente est au milieu.",
+    "choices": [
+      {
+        "text": "Te battre pour sortir du camp",
+        "outcome": {
+          "text": "Tu cours entre les tentes. Un soldat mort se tourne vers toi. Il porte les mêmes couleurs que toi.",
+          "fight": {
+            "foe": "fallen_soldier",
+            "win": {
+              "effects": { "gold": 7, "reputation": 4, "sanity": -3 },
+              "text": "Tu retrouves les vivants derrière les chariots. Au matin, on compte les survivants, et on vous donne une prime."
+            }
+          }
+        }
+      },
+      {
+        "text": "T'allonger parmi eux et attendre le jour",
+        "check": { "stat": "will", "difficulty": 46 },
+        "success": {
+          "effects": { "will": 5, "corruption": 3 },
+          "text": "Tu passes six heures sur le dos, les yeux fermés, pendant qu'on se bat au-dessus de toi. À l'aube, ils se recouchent tous."
+        },
+        "failure": {
+          "effects": { "sanity": -12, "corruption": 3 },
+          "text": "L'un d'eux s'allonge à côté de toi et te parle de sa femme jusqu'au matin. Tu entends encore sa voix."
+        }
+      },
+      {
+        "text": "Crier « halte » avec la voix du général",
+        "check": { "stat": "cunning", "difficulty": 48 },
+        "success": {
+          "effects": { "reputation": 10, "cunning": 3 },
+          "text": "Ils s'arrêtent, se mettent en rang et attendent la suite. Tu les fais marcher jusqu'au lac."
+        },
+        "failure": {
+          "effects": { "sanity": -7, "health": -6 },
+          "text": "Ils se mettent en rang et te suivent. Il faut deux nuits pour les perdre dans la forêt.",
+          "death": {
+            "text": "Ils se mettent en rang et te suivent. Au bout de deux nuits de marche, tu tombes de fatigue dans la neige, et eux continuent.",
+            "epitaph": "{Mort|Morte} de fatigue à la tête d'une armée de morts."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "soldier_order",
+    "stage": "job",
+    "title": "Un ordre",
+    "requires": { "job": { "id": "soldier" } },
+    "weight": 8,
+    "text": "On t'ordonne de brûler les greniers d'un village qui a caché des déserteurs. C'est le début de l'hiver. Une centaine de personnes y vivent.",
+    "choices": [
+      {
+        "text": "Obéir",
+        "outcome": {
+          "effects": { "gold": 12, "sanity": -14, "reputation": -8 },
+          "text": "Les greniers brûlent jusqu'au matin. Personne ne crie. Au printemps, tu repasses par là avec ta troupe, et il n'y a plus personne dans les maisons."
+        }
+      },
+      {
+        "text": "Prévenir le village la veille",
+        "check": { "stat": "cunning", "difficulty": 44 },
+        "success": {
+          "effects": { "will": 4, "reputation": 7 },
+          "text": "Ils sortent les sacs dans la nuit. Le lendemain, tu brûles des greniers vides, et le capitaine te félicite pour la hauteur des flammes."
+        },
+        "failure": {
+          "effects": { "gold": -8, "will": 2 },
+          "job": "lost",
+          "text": "Un camarade te dénonce. On te prend ton casque et ta solde, et tu rentres à pied."
+        }
+      },
+      {
+        "text": "Refuser",
+        "outcome": {
+          "effects": { "will": 6, "sanity": -4 },
+          "job": "lost",
+          "text": "Le capitaine te chasse de l'armée devant tout le monde. Un autre met le feu à ta place. Tu as vu le village brûler, et tu n'as pas tenu la torche."
+        }
+      }
+    ]
+  },
+  {
+    "id": "exam_scribe_1",
+    "stage": "exam",
+    "title": "Le registre mouillé",
+    "requires": { "job": { "id": "scribe", "grade": 0 } },
+    "text": "Il a plu dans les archives. Le registre des impôts n'est plus qu'une pâte bleue. Tu as une semaine pour le réécrire avant l'arrivée du bailli.",
+    "choices": [
+      {
+        "text": "Faire le tour de toutes les maisons",
+        "check": { "stat": "will", "difficulty": 36 },
+        "success": {
+          "effects": { "will": 2 },
+          "job": "promoted",
+          "text": "Tu frappes à cent quarante portes et tu notes ce que chacun doit. Les gens mentent un peu, comme d'habitude. Le bailli est content, et tu passes {greffier|greffière}."
+        },
+        "failure": {
+          "effects": { "sanity": -4 },
+          "job": "failed",
+          "text": "La moitié du village n'ouvre pas. Le bailli trouve la liste trop courte et te renvoie à tes copies."
+        }
+      },
+      {
+        "text": "Tout inventer",
+        "check": { "stat": "cunning", "difficulty": 40 },
+        "success": {
+          "effects": { "cunning": 2 },
+          "job": "promoted",
+          "text": "Tu inventes les chiffres et tu ajoutes quelques taches pour faire vrai. Le bailli trouve ce registre plus juste que l'ancien. Tu passes {greffier|greffière}."
+        },
+        "failure": {
+          "effects": { "reputation": -5 },
+          "job": "failed",
+          "text": "Tu as inscrit trois fois le même meunier, avec trois fortunes différentes. Il vient se plaindre."
+        }
+      }
+    ]
+  },
+  {
+    "id": "exam_scribe_2",
+    "stage": "exam",
+    "title": "Le livre enchaîné",
+    "requires": { "job": { "id": "scribe", "grade": 1 } },
+    "text": "L'archiviste est mort à son bureau il y a trois jours, et on vient de s'en apercevoir. Pour prendre sa place, il faut lire en entier le livre qu'il gardait attaché à une chaîne.",
+    "choices": [
+      {
+        "text": "Le lire jusqu'au bout",
+        "check": { "stat": "will", "difficulty": 50 },
+        "success": {
+          "effects": { "will": 3, "sanity": -3 },
+          "job": "promoted",
+          "text": "C'est la liste de tous ceux qui se sont relevés de leur tombe depuis trois cents ans. Tu y trouves deux de tes ancêtres. Tu fermes le livre et tu prends la clé de l'archive."
+        },
+        "failure": {
+          "effects": { "sanity": -9 },
+          "job": "failed",
+          "text": "Tu arrives à la moitié. Les noms se mettent à bouger, et tu sors prendre l'air. On te propose de revenir plus tard."
+        }
+      },
+      {
+        "text": "Lire une page sur deux",
+        "check": { "stat": "cunning", "difficulty": 48 },
+        "success": {
+          "effects": { "cunning": 3 },
+          "job": "promoted",
+          "text": "On t'interroge sur trois pages au hasard. Tu les as lues toutes les trois. Tu deviens archiviste, et tu ne diras jamais rien."
+        },
+        "failure": {
+          "effects": { "reputation": -3 },
+          "job": "failed",
+          "text": "On t'interroge sur trois pages. Ce sont les trois autres."
+        }
+      },
+      {
+        "text": "Payer le concierge pour qu'il te raconte la fin",
+        "needsGold": 18,
+        "outcome": {
+          "effects": { "gold": -18 },
+          "job": "promoted",
+          "text": "Le concierge l'a lu quatre fois, parce que l'hiver est long. Il te raconte tout devant une soupe. Tu deviens archiviste."
+        }
+      }
+    ]
+  },
+  {
+    "id": "scribe_will",
+    "stage": "job",
+    "title": "Le testament",
+    "requires": { "job": { "id": "scribe" } },
+    "text": "Un vieux seigneur te dicte son testament. Il laisse tout à sa servante. Son fils t'attend dans le couloir avec une bourse et une autre version.",
+    "choices": [
+      {
+        "text": "Écrire la version du fils",
+        "check": { "stat": "cunning", "difficulty": 46 },
+        "success": {
+          "effects": { "gold": 24, "sanity": -6, "cunning": 2 },
+          "text": "Tu imites la main du vieux. Le fils hérite et te paie ce qu'il a promis. La servante quitte le château avec un sac."
+        },
+        "failure": {
+          "effects": { "gold": -5, "reputation": -12 },
+          "text": "Le vieux demande à relire. Il lit très bien. Tu sors par la petite porte, sans tes affaires."
+        }
+      },
+      {
+        "text": "Écrire ce que dit le vieux",
+        "outcome": {
+          "effects": { "gold": 5, "reputation": 6 },
+          "text": "Il meurt le soir même. La servante devient châtelaine et t'envoie un jambon tous les ans."
+        }
+      },
+      {
+        "text": "Ajouter une ligne pour toi",
+        "outcome": {
+          "effects": { "gold": 10, "reputation": -3 },
+          "text": "« Et dix pièces à la personne qui tient la plume. » Tout le monde trouve cela touchant."
+        }
+      }
+    ]
+  },
+  {
+    "id": "scribe_letters",
+    "stage": "job",
+    "title": "Les deux clients",
+    "requires": { "job": { "id": "scribe" } },
+    "text": "Le boulanger te paie pour écrire des lettres d'amour à la veuve Aubin. La veuve Aubin te paie pour lui répondre. Aucun des deux ne sait lire.",
+    "choices": [
+      {
+        "text": "Les amener à se marier",
+        "outcome": {
+          "effects": { "reputation": 7, "sanity": 7 },
+          "text": "Tu les fais tomber amoureux en six lettres. À la noce, chacun te dit en secret que l'autre écrit très bien."
+        }
+      },
+      {
+        "text": "Faire durer",
+        "outcome": {
+          "effects": { "gold": 13, "reputation": -4 },
+          "text": "Ils se disputent, se quittent et se retrouvent, pour deux pièces la lettre. Tu tiens jusqu'à Noël avant de manquer d'idées."
+        }
+      },
+      {
+        "text": "Leur apprendre à lire",
+        "check": { "stat": "will", "difficulty": 40 },
+        "success": {
+          "effects": { "will": 3, "reputation": 5, "health": 4 },
+          "text": "Il faut tout l'hiver. Ils relisent ensuite tes lettres ensemble et rient beaucoup. Ils t'offrent le pain pour l'année."
+        },
+        "failure": {
+          "effects": { "reputation": -6 },
+          "text": "Ils apprennent assez pour comprendre que tu as recopié la même lettre deux fois."
+        }
+      }
+    ]
+  },
+  {
+    "id": "scribe_list",
+    "stage": "job",
+    "title": "La liste du bailli",
+    "requires": { "job": { "id": "scribe" } },
+    "weight": 8,
+    "text": "Le bailli te donne une liste à recopier. Ce sont les gens qu'on pendra à la foire, pour l'exemple. Il y a neuf noms, et tu connais bien le sixième. Il n'a rien fait.",
+    "choices": [
+      {
+        "text": "Recopier les neuf noms",
+        "outcome": {
+          "effects": { "gold": 7, "sanity": -14 },
+          "text": "Tu écris bien, sans une rature. À la foire, tu restes chez toi, les volets fermés. On entend quand même."
+        }
+      },
+      {
+        "text": "Oublier le sixième",
+        "check": { "stat": "cunning", "difficulty": 44 },
+        "success": {
+          "effects": { "will": 4, "sanity": -4, "reputation": 3 },
+          "text": "Le bailli lit ta copie sans compter. On pend huit personnes. L'homme que tu as sauvé l'apprend et t'apporte du bois tout l'hiver."
+        },
+        "failure": {
+          "effects": { "sanity": -12 },
+          "job": "lost",
+          "text": "Le bailli compte. Il te demande d'écrire toi-même le nom qui manque, devant lui, puis il te met à la porte."
+        }
+      },
+      {
+        "text": "Refuser d'écrire",
+        "outcome": {
+          "effects": { "will": 6, "sanity": -5 },
+          "job": "lost",
+          "text": "Le bailli prend la plume et écrit la liste lui-même. Tu perds ta place. On pend quand même neuf personnes."
+        }
+      }
+    ]
+  },
+  {
+    "id": "exam_gravedigger_1",
+    "stage": "exam",
+    "title": "Sous la glace",
+    "requires": { "job": { "id": "gravedigger", "grade": 0 } },
+    "text": "La terre est gelée sur un mètre, et trois cercueils attendent dans la remise. Dans celui du milieu, on commence à frapper. Le vieux Barnabé te laisse faire.",
+    "choices": [
+      {
+        "text": "Casser la glace à la pioche",
+        "check": { "stat": "strength", "difficulty": 36 },
+        "success": {
+          "effects": { "strength": 2 },
+          "job": "promoted",
+          "text": "Tu tapes du matin au soir pendant deux jours. Les trois cercueils sont sous terre avant la deuxième nuit. Barnabé te donne sa bonne pelle."
+        },
+        "failure": {
+          "effects": { "sanity": -5 },
+          "job": "failed",
+          "text": "La pioche casse. Dans la nuit, le mort du milieu sort et va s'asseoir chez sa sœur. Barnabé s'en occupe à ta place."
+        }
+      },
+      {
+        "text": "Faire un feu sur la terre",
+        "check": { "stat": "cunning", "difficulty": 36 },
+        "success": {
+          "effects": { "cunning": 2 },
+          "job": "promoted",
+          "text": "Tu brûles une vieille charrette au bon endroit et tu creuses dans la boue tiède. Les morts sont enterrés le soir même, au chaud."
+        },
+        "failure": {
+          "effects": { "reputation": -4 },
+          "job": "failed",
+          "text": "La fumée descend sur le village pendant la messe. La terre dégèle en surface, et c'est tout."
+        }
+      }
+    ]
+  },
+  {
+    "id": "exam_gravedigger_2",
+    "stage": "exam",
+    "title": "L'enterrement du baron",
+    "requires": { "job": { "id": "gravedigger", "grade": 1 } },
+    "text": "Le baron est mort mardi. Il s'est relevé mercredi, jeudi et vendredi. Sa famille est fatiguée, et elle promet la garde du cimetière à qui l'enterrera pour de bon.",
+    "choices": [
+      {
+        "text": "Veiller avec lui toute la nuit",
+        "check": { "stat": "will", "difficulty": 50 },
+        "success": {
+          "effects": { "will": 3 },
+          "job": "promoted",
+          "text": "Il te raconte sa vie, qui est longue et pas très honnête. À l'aube, il a fini. Il s'allonge tout seul dans le cercueil et ferme le couvercle."
+        },
+        "failure": {
+          "effects": { "sanity": -6 },
+          "job": "failed",
+          "text": "Il te raconte sa vie. Au milieu de la nuit, c'est toi qui t'endors. Il part faire un tour en ville."
+        }
+      },
+      {
+        "text": "Poser une dalle d'une tonne",
+        "check": { "stat": "strength", "difficulty": 50 },
+        "success": {
+          "effects": { "strength": 3 },
+          "job": "promoted",
+          "text": "Il faut huit bœufs et tout ton dos. La dalle bouge une fois, le samedi, puis plus jamais."
+        },
+        "failure": {
+          "effects": { "reputation": -4 },
+          "job": "failed",
+          "text": "La dalle se fend en deux. Le baron sort par le milieu et se plaint du bruit."
+        }
+      },
+      {
+        "text": "Chercher ce qui lui manque",
+        "check": { "stat": "cunning", "difficulty": 48 },
+        "success": {
+          "effects": { "cunning": 3, "sanity": 5 },
+          "job": "promoted",
+          "text": "Tu visites sa chambre et tu trouves un vieux chien, couché sur ses pantoufles. Tu poses les pantoufles dans le cercueil. Le baron ne se relève plus, et tu gardes le chien."
+        },
+        "failure": {
+          "effects": { "sanity": -4 },
+          "job": "failed",
+          "text": "Tu lui apportes ses bagues, son épée et ses titres. Il les jette l'un après l'autre par-dessus le mur."
+        }
+      }
+    ]
+  },
+  {
+    "id": "digger_body",
+    "stage": "job",
+    "title": "Le client de la ville",
+    "requires": { "job": { "id": "gravedigger" } },
+    "text": "Un médecin de la ville t'offre 14 pièces pour un corps frais. Il étudie le cœur. Il dit que personne ne le saura.",
+    "choices": [
+      {
+        "text": "Lui vendre un corps",
+        "outcome": {
+          "effects": { "gold": 14, "sanity": -8 },
+          "text": "Tu choisis un homme sans famille. Le dimanche, une femme que tu n'as jamais vue vient poser des fleurs sur la tombe vide."
+        }
+      },
+      {
+        "text": "Lui vendre un sac de sable",
+        "check": { "stat": "cunning", "difficulty": 44 },
+        "success": {
+          "effects": { "gold": 14, "cunning": 3 },
+          "text": "Tu couds bien le linceul et tu lui conseilles de ne pas l'ouvrir avant d'être arrivé. Il ne revient pas se plaindre, car il aurait trop à expliquer."
+        },
+        "failure": {
+          "effects": { "reputation": -7 },
+          "text": "Il tâte le sac et te demande depuis quand les morts ont des grains. Il raconte l'histoire à tous ses confrères."
+        }
+      },
+      {
+        "text": "Le dénoncer au prêtre",
+        "outcome": {
+          "effects": { "reputation": 7, "will": 2 },
+          "text": "Le prêtre le fait courir jusqu'au pont avec sa canne. Les familles te saluent un peu plus, le dimanche."
+        }
+      }
+    ]
+  },
+  {
+    "id": "digger_pit",
+    "stage": "job",
+    "title": "La fosse",
+    "requires": { "job": { "id": "gravedigger" } },
+    "weight": 8,
+    "text": "Après la fièvre, on t'apporte trente et un corps en deux jours. Il n'y a pas assez de bois pour les cercueils. Onze sont des enfants.",
+    "choices": [
+      {
+        "text": "Demander le nom de chacun",
+        "check": { "stat": "will", "difficulty": 44 },
+        "success": {
+          "effects": { "reputation": 13, "will": 5, "sanity": -6 },
+          "text": "Tu vas de maison en maison et tu écris les trente et un noms sur une planche. Les familles viennent la toucher. Aucun des morts ne se relève."
+        },
+        "failure": {
+          "effects": { "reputation": 6, "sanity": -13 },
+          "text": "Tu arrives à dix-neuf noms. Pour les autres, il ne reste plus personne à qui demander."
+        }
+      },
+      {
+        "text": "Creuser vite et recouvrir",
+        "outcome": {
+          "effects": { "sanity": -8, "strength": 2 },
+          "text": "Tu finis avant la nuit. Tu mets les enfants au milieu, sans savoir pourquoi. Tu ne manges pas pendant deux jours."
+        }
+      },
+      {
+        "text": "Boire avant de commencer",
+        "outcome": {
+          "effects": { "gold": -3, "sanity": -3, "reputation": -6 },
+          "text": "Tu finis le travail, et tu ne t'en souviens presque pas. Le prêtre, lui, s'en souvient."
+        }
+      }
+    ]
+  },
+  {
+    "id": "digger_leak",
+    "stage": "job",
+    "title": "Le mort poli",
+    "requires": { "job": { "id": "gravedigger" } },
+    "text": "On frappe à ta cabane. C'est un mort de l'an dernier, avec son chapeau à la main. Il s'excuse de déranger : sa tombe prend l'eau, et son voisin ronfle.",
+    "choices": [
+      {
+        "text": "Lui creuser une autre tombe",
+        "outcome": {
+          "effects": { "will": 4, "strength": 2, "corruption": 2 },
+          "text": "Tu lui trouves une place au sec, sous un if. Il essaie la tombe, dit qu'elle est parfaite et te souhaite une bonne nuit."
+        }
+      },
+      {
+        "text": "Lui demander un loyer",
+        "outcome": {
+          "effects": { "gold": 8, "corruption": 2 },
+          "text": "Il réfléchit, puis il arrache sa dent en or et te la donne. Il compte sur toi pour le toit avant l'automne."
+        }
+      },
+      {
+        "text": "Le recoucher où il était",
+        "check": { "stat": "strength", "difficulty": 40 },
+        "success": {
+          "effects": { "strength": 3 },
+          "text": "Tu l'attrapes par le col et tu le remets en place. Il dit qu'il écrira au prêtre."
+        },
+        "failure": {
+          "effects": { "sanity": -10 },
+          "text": "Il est plus fort que toi, et vexé. Il revient frapper à ta porte toutes les nuits pendant un mois."
+        }
+      }
+    ]
+  }
+]

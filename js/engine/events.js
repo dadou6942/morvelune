@@ -18,9 +18,15 @@ function meetsFamily(life, { married, household: anyone, children, names }) {
   return !names || (life.current?.names.length ?? 0) >= names;
 }
 
+// `true` for anyone with a trade, `false` for the others, or { id, grade }.
+function meetsJob({ job }, wanted) {
+  if (typeof wanted === 'boolean') return Boolean(job) === wanted;
+  return Boolean(job) && wanted.id === job.id && (wanted.grade === undefined || wanted.grade === job.grade);
+}
+
 export function meetsConditions(life, content, conditions) {
   if (!conditions) return true;
-  const { age, stats = {}, race, origin, flags = {}, family, heir, armed, won } = conditions;
+  const { age, stats = {}, race, origin, flags = {}, family, heir, armed, won, job, shop } = conditions;
   if (age && !inRange(life.age, { min: age[0], max: age[1] })) return false;
   if (race && !race.includes(life.character.race)) return false;
   // What one learned at school opens the same doors as where one was born.
@@ -29,6 +35,8 @@ export function meetsConditions(life, content, conditions) {
   if (heir !== undefined && heir !== life.lineage.generation > 1) return false;
   if (armed !== undefined && armed !== Boolean(life.gear.weapon)) return false;
   if (won !== undefined && life.battles.won < won) return false;
+  if (job !== undefined && !meetsJob(life, job)) return false;
+  if (shop !== undefined && (life.shop?.level ?? 0) < shop) return false;
   if (flags.all && !flags.all.every((flag) => life.flags[flag])) return false;
   if (flags.none && flags.none.some((flag) => life.flags[flag])) return false;
   return Object.entries(stats).every(([stat, range]) => inRange(effectiveStat(life, content, stat), range));
@@ -93,7 +101,7 @@ function drawScene(life, content) {
 }
 
 // Returns { event, cast, inherited, small }, or null for a quiet year.
-export function drawEvent(life, content, stage) {
+export function drawEvent(life, content, stage, { working = false } = {}) {
   const sequel = takeDueSequel(life, content);
   if (sequel) return sequel;
 
@@ -106,6 +114,10 @@ export function drawEvent(life, content, stage) {
             !age || !due.person || inRange(due.person[role].age, { min: age[0], max: age[1] })),
       ));
       if (event) return { event, cast: due.cast };
+    }
+    if (working && life.job && nextRandom(life) < content.balance.jobs.eventChance) {
+      const event = drawFrom(life, content, eligibleEvents(life, content, 'job'));
+      if (event) return { event };
     }
     const { eventChance, maxQuietYears } = content.balance;
     const roll = nextRandom(life);

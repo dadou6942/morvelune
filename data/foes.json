@@ -660,5 +660,138 @@
       "text": "Tu tombes en arrière dans l'escalier et tu te brises la nuque. {sibling} reste longtemps en haut des marches.",
       "epitaph": "{Tué|Tuée} par {sibling:son frère|sa sœur}, pour une maison."
     }
+  },
+  {
+    "id": "highwayman",
+    "name": "Le chef des bandits",
+    "noun": "le chef",
+    "gender": "male",
+    "kind": "human",
+    "vigor": 31,
+    "skill": 45,
+    "flee": 55,
+    "ransom": 8,
+    "purse": 9,
+    "weapon": "cudgel",
+    "mercy": "thief",
+    "moves": [
+      {
+        "text": "Le chef lève son gourdin à deux mains, au-dessus de sa tête.",
+        "harm": 22,
+        "parry": 4,
+        "feint": 10
+      },
+      {
+        "text": "Le chef recule vers le feu et ramasse une branche qui brûle.",
+        "harm": 17,
+        "strike": 8,
+        "parry": -6
+      },
+      {
+        "text": "Le chef fait un signe aux deux autres, derrière toi.",
+        "harm": 19,
+        "strike": 6,
+        "feint": -10
+      },
+      {
+        "text": "Le chef se frotte le genou et demande une minute.",
+        "harm": 0,
+        "weight": 5,
+        "strike": 15,
+        "flee": 20
+      }
+    ],
+    "hits": ["Le gourdin te coupe le souffle.", "Tu prends la branche dans les côtes, et ta chemise fume."],
+    "fall": "Le chef tombe assis contre la chaîne du pont et ne se relève pas.",
+    "death": {
+      "text": "Il frappe jusqu'à ce que tu ne bouges plus. Ils te poussent dans la rivière et remettent la chaîne.",
+      "epitaph": "{Tué|Tuée} par des bandits sur un pont."
+    }
+  },
+  {
+    "id": "pikeman",
+    "name": "Le piquier du baron",
+    "noun": "le piquier",
+    "gender": "male",
+    "kind": "human",
+    "vigor": 33,
+    "skill": 46,
+    "flee": 70,
+    "ransom": 6,
+    "purse": 6,
+    "weapon": "spear",
+    "mercy": "thief",
+    "moves": [
+      {
+        "text": "Le piquier baisse sa pique et court droit sur toi.",
+        "harm": 23,
+        "parry": 6,
+        "feint": 8
+      },
+      {
+        "text": "Le piquier te tient à distance et vise tes jambes.",
+        "harm": 14,
+        "strike": -6,
+        "parry": 4
+      },
+      {
+        "text": "Le piquier lâche sa pique et sort un long couteau.",
+        "harm": 18,
+        "strike": 10,
+        "parry": -6
+      },
+      {
+        "text": "Le piquier essuie la boue de ses yeux.",
+        "harm": 0,
+        "weight": 5,
+        "strike": 15,
+        "flee": 15
+      }
+    ],
+    "hits": ["La pointe t'entre dans l'épaule.", "Le bois de la pique te frappe au menton."],
+    "fall": "Le piquier lâche tout et tombe à genoux dans la boue. Il a peut-être dix-huit ans.",
+    "death": {
+      "text": "La pique te traverse. La bataille continue autour de toi, puis plus loin.",
+      "epitaph": "{Mort|Morte} à la bataille de la colline d'en face."
+    }
+  },
+  {
+    "id": "fallen_soldier",
+    "name": "Le soldat mort",
+    "noun": "le soldat",
+    "gender": "male",
+    "kind": "dead",
+    "vigor": 34,
+    "skill": 43,
+    "flee": 65,
+    "refusal": "Il ne sait plus ce que veut dire « se rendre ».",
+    "moves": [
+      {
+        "text": "Le soldat lève son épée comme on lui a appris, lentement.",
+        "harm": 20,
+        "parry": 8,
+        "strike": 4
+      },
+      {
+        "text": "Le soldat avance sans se protéger. Il a déjà une flèche dans le ventre.",
+        "harm": 16,
+        "strike": 12,
+        "parry": -6
+      },
+      { "text": "Le soldat t'attrape par le col et tire.", "harm": 15, "strike": -6, "feint": 10 },
+      {
+        "text": "Le soldat s'arrête et cherche son rang des yeux.",
+        "harm": 0,
+        "weight": 5,
+        "strike": 15,
+        "flee": 20
+      }
+    ],
+    "hits": ["Son épée est émoussée, mais elle est lourde.", "Il te frappe avec le bord de son bouclier."],
+    "fall": "Le soldat s'écroule, se met au garde-à-vous couché sur le dos, et ne bouge plus.",
+    "death": {
+      "text": "Il te frappe plusieurs fois, sans colère. Au matin, tu te relèves dans son rang.",
+      "epitaph": "{Tué|Tuée} une nuit par l'armée de la veille."
+    }
   }
 ]

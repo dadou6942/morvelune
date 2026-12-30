@@ -1,7 +1,9 @@
 // Moves between the title, the creation of a character and the life itself,
 // and keeps the saved life up to date.
 
-import { chooseAction, chooseInFight, chooseOption, createLife, proceed, setWish, succeed } from '../engine/life.js';
+import {
+  chooseAction, chooseInFight, chooseJob, chooseOption, createLife, openShop, proceed, setWish, startJourney, succeed,
+} from '../engine/life.js';
 import { heirsOf } from '../engine/lineage.js';
 import { buyGear } from '../engine/gear.js';
 import { parseSave, serializeLife } from '../engine/save.js';
@@ -32,7 +34,10 @@ export function startApp(root, content) {
       onAction: (id) => commit(chooseAction(life, content, id)),
       onOption: (option) => commitDraw(chooseOption(life, content, option.index), option),
       onFight: (option) => commitDraw(chooseInFight(life, content, option.index), option),
-      onBuy: (id) => commit(buyGear(life, content, id)),
+      onBuy: (id) => commit(buyGear(life, content, id), { panel: 'village' }),
+      onJob: (id) => commit(chooseJob(life, content, id), { panel: 'village' }),
+      onShop: () => commit(openShop(life, content), { panel: 'village' }),
+      onJourney: leaveOnJourney,
       onContinue: () => commit(proceed(life, content)),
       onHeir: (id) => commit(succeed(life, content, id)),
       onWish: (wishes) => commit(setWish(life, wishes), { panel: 'family' }),
@@ -63,6 +68,13 @@ export function startApp(root, content) {
     keep(next);
     if (option.check) await lifeScreen.playRoll(option, next.roll);
     showLife();
+  }
+
+  // Nothing is drawn when the year itself kills before the end of the road.
+  function leaveOnJourney(id, option) {
+    const next = startJourney(life, content, id);
+    const drawn = next.phase === 'event' || next.result?.check;
+    commitDraw(next, drawn ? option : { ...option, check: null });
   }
 
   function showLife({ panel = 'life' } = {}) {

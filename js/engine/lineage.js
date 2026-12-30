@@ -116,7 +116,7 @@ function familyOf(life, content, heir) {
 function remember(life, heir) {
   const { name, gender, race } = life.character;
   return {
-    name, gender, race, born: life.born, age: life.age, epitaph: life.death.epitaph,
+    name, gender, race, born: life.born, age: life.age, epitaph: life.death.epitaph, job: life.job,
     children: life.family.people.filter((p) => p.parent === null)
       .map((p) => ({ name: p.name, gender: p.gender, age: p.age, state: p.state, heir: p === heir })),
   };
@@ -164,6 +164,8 @@ export function startHeirLife(previous, content, heirId, tell) {
     gear: inheritGear(dead.gear, heir),
     battles: { fought: 0, won: 0 },
     fight: null,
+    job: null,
+    journey: null,
     family: familyOf(dead, content, heir),
     lineage: {
       generation: generation + 1,

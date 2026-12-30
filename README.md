@@ -6,7 +6,7 @@ Morvelune est un jeu à choix qui se joue dans le navigateur. On y vit la vie d'
 
 **Jouer :** https://dadou6942.github.io/morvelune/
 
-On naît, on se marie, on se bat, on a des enfants, on meurt, et on continue avec un héritier. Sans descendant, la lignée s'arrête et la partie aussi. Les métiers, les guildes et le reste viendront par étapes. La partie est enregistrée dans le navigateur, et le menu permet de l'exporter dans un fichier.
+On naît, on se marie, on se bat, on a des enfants, on meurt, et on continue avec un héritier. Sans descendant, la lignée s'arrête et la partie aussi. Au village, on choisit un métier, on part vendre des marchandises et on ouvre une boutique que les enfants garderont. Les guildes et le reste viendront par étapes. La partie est enregistrée dans le navigateur, et le menu permet de l'exporter dans un fichier.
 
 ## Lancer le jeu chez soi
 

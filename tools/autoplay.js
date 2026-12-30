@@ -1,10 +1,13 @@
 // Plays whole lives without a page. Used by the balance report and by the tests.
 
 import {
-  chooseAction, chooseInFight, chooseOption, createLife, currentEvent, fightOptions, listActions, listChoices, previewAction, previewUpkeep, proceed, succeed,
+  chooseAction, chooseInFight, chooseJob, chooseOption, createLife, currentEvent, fightOptions, listActions, listChoices, openDeals, openShop,
+  previewAction, previewJourney, previewUpkeep, proceed, startJourney, succeed,
 } from '../js/engine/life.js';
 import { birthChanceWith, household } from '../js/engine/family.js';
 import { buyGear, smithOffers } from '../js/engine/gear.js';
+import { listJobs } from '../js/engine/jobs.js';
+import { shopOffer } from '../js/engine/trade.js';
 import { heirsOf, heirStats } from '../js/engine/lineage.js';
 
 const pickFrom = (list, random) => list[Math.floor(random() * list.length)];
@@ -66,6 +69,23 @@ function buyWell(life, content) {
   return offer?.item.id ?? null;
 }
 
+// Any trade one is fit for, and the fields when nothing better comes.
+function findJob(life, content, random) {
+  if (life.job) return null;
+  const open = listJobs(life, content).filter(({ enabled }) => enabled);
+  const chosen = open.filter(({ job }) => job.needs || life.age >= 18);
+  return chosen.length ? pickFrom(chosen, random).job.id : null;
+}
+
+// What a journey should bring, when half of the goods are saved from most troubles.
+const journeyWorth = ({ sale, cost, safe }) => sale * (safe + 0.5 * (100 - safe)) / 100 - cost;
+
+function bestJourney(life, content, share = 0.5) {
+  const offers = openDeals(life, content)
+    .filter((offer) => offer.enabled && offer.cost <= life.stats.gold * share && !previewJourney(life, content, offer).fatal);
+  return offers.length ? best(offers, journeyWorth) : null;
+}
+
 function optionValue(option, life) {
   if (!option.check) return branchValue(option.branches[0], life);
   const p = option.check.chance / 100;
@@ -82,12 +102,15 @@ export const players = {
     option: (life, options, random) => pickFrom(options, random),
     fight: (life, options, random) => pickFrom(options, random),
     buy: (life, content, random) => (random() < 0.2 ? pickFrom(smithOffers(life, content).filter((offer) => offer.enabled), random)?.item.id : null),
+    job: (life, content, random) => (random() < 0.1 ? pickFrom(listJobs(life, content).filter(({ enabled }) => enabled), random)?.job.id : null),
+    shop: (life, content, random) => random() < 0.5,
+    journey: (life, content, random) => (random() < 0.15 ? pickFrom(openDeals(life, content).filter(({ enabled }) => enabled), random)?.deal.id : null),
     heir: (heirs, random) => pickFrom(heirs, random),
   },
   careful: {
     action(life, content, random) {
       const { stats } = life;
-      const can = (id) => !previewAction(life, content, content.actions.find((a) => a.id === id)).fatal;
+      const can = (id) => !previewAction(life, content, listActions(life, content).find((a) => a.id === id)).fatal;
       const drain = previewUpkeep(life, content).changes.find((c) => c.stat === 'health')?.delta ?? 0;
       if (stats.gold < 4 && can('work')) return 'work';
       if (stats.health + drain < 30) return 'rest';
@@ -106,11 +129,44 @@ export const players = {
     },
     fight: fightWell,
     buy: buyWell,
+    job: findJob,
+    shop: (life, content) => life.stats.gold - shopOffer(life, content).next.price >= 12,
+    journey(life, content, random) {
+      const { health, sanity } = life.stats;
+      const offer = health > 50 && sanity > 30 && random() < 0.3 ? bestJourney(life, content) : null;
+      return offer && journeyWorth(offer) > 8 ? offer.deal.id : null;
+    },
     heir: (heirs, random, statsOf) => best(heirs, (heir) => (heir.state === 'home' ? 30 : 0) - Math.abs(heir.age - 22) + statsOf(heir).gold),
   },
 };
 
 players.curious = { ...players.careful, option: players.random.option };
+
+// Two people who only want gold: they show whether the rules let anyone get rich too fast.
+const greedy = (earn) => ({
+  ...players.careful,
+  action(life, content, random) {
+    const wanted = players.careful.action(life, content, random);
+    return ['train', 'study', 'pray', 'hunt'].includes(wanted) ? 'work' : wanted;
+  },
+  journey(life, content, random) {
+    if (earn === 'work' || ['match', 'kin', 'rest', 'tavern'].includes(players.careful.action(life, content, random))) return null;
+    return bestJourney(life, content, 0.8)?.deal.id;
+  },
+});
+players.worker = greedy('work');
+players.merchant = greedy('trade');
+
+// What one does in the village before the year begins.
+function shopAround(before, content, player, random) {
+  let life = before;
+  const job = player.job(life, content, random);
+  if (job) life = chooseJob(life, content, job);
+  const wanted = life.age >= content.combat.minAge ? player.buy(life, content, random) : null;
+  if (wanted) life = buyGear(life, content, wanted);
+  if (shopOffer(life, content).enabled && player.shop(life, content, random)) life = openShop(life, content);
+  return life;
+}
 
 export function playLife(content, { player = players.random, random = Math.random, character, start, onStep } = {}) {
   let life = start ?? createLife(content, character ?? randomCharacter(content, random), Math.floor(random() * 2 ** 32));
@@ -119,9 +175,9 @@ export function playLife(content, { player = players.random, random = Math.rando
     onStep?.(life);
     const before = life;
     if (life.phase === 'actions') {
-      const wanted = life.age >= content.combat.minAge ? player.buy(life, content, random) : null;
-      if (wanted) life = buyGear(life, content, wanted);
-      life = chooseAction(life, content, player.action(life, content, random));
+      life = shopAround(life, content, player, random);
+      const journey = player.journey(life, content, random);
+      life = journey ? startJourney(life, content, journey) : chooseAction(life, content, player.action(life, content, random));
     } else if (life.phase === 'event') {
       const options = listChoices(life, content, currentEvent(life, content))
         .filter((option) => option.enabled && (life.current.seized === null || life.current.seized === option.index));
