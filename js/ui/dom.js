@@ -43,6 +43,11 @@ export function blocks(value, max = 100, className = '') {
     h('span', { class: 'blocks-fill', style: { '--share': `${share}%` } }));
 }
 
+// Green for what succeeds, red for what does not.
+export const oddsBar = (chance) => h('span', { class: 'odds-bar', 'aria-hidden': 'true', style: { '--share': `${chance}%` } });
+
+export const deadlyMark = () => h('span', { class: 'end-mark' }, icon('skull'), h('span', {}, 'Mortel'));
+
 export function confirmDialog({ title, text, confirm, cancel = 'Annuler' }) {
   return new Promise((resolve) => {
     const dialog = h('dialog', { class: 'dialog', 'aria-labelledby': 'dialog-title' },

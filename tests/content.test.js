@@ -295,8 +295,9 @@ test('the market always has three journeys, each with a danger that exists', () 
   shop.forEach(({ income }, level) => assert.ok(income > (shop[level - 1]?.income ?? 0)));
 });
 
-test('every number, action and stage of the Pallor has its icon', () => {
-  for (const { id, name, icon } of [...content.stats, ...content.actions, ...content.balance.pallorStages]) {
+test('every number, action, trade, journey and stage of the Pallor has its icon', () => {
+  const { stats, actions, jobs, trade, balance } = content;
+  for (const { id, name, icon } of [...stats, ...actions, ...jobs, ...trade.deals, ...balance.pallorStages]) {
     assert.ok(hasIcon(icon), `${id ?? name}: no icon named ${icon}`);
   }
 });

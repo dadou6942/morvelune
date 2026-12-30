@@ -6,12 +6,18 @@
 // `years` counts the years worked since the last grade. Enough of them, and the next
 // year of work brings an exam: an event of stage 'exam'.
 
+import { effectiveStat } from './stats.js';
+import { fillText } from './text.js';
+
 const byId = (list, id) => list.find((item) => item.id === id);
 
 export const jobOf = (life, content) => byId(content.jobs, life.job?.id) ?? null;
 
 // What the trade changes outside of work: cheaper gear, safer relatives, better fights.
 export const perkOf = (life, content) => jobOf(life, content)?.perk ?? {};
+
+// "Compagnonne", for the character or for an ancestor.
+export const gradeName = (content, { id, grade }, gender) => fillText(byId(content.jobs, id).grades[grade].name, gender);
 
 const TOP = 2;
 
@@ -33,7 +39,7 @@ export function atWork(life, content, action) {
     icon: job.icon,
     effects,
     texts: job.texts,
-    ...(examDue(life, content) && { opens: 'exam', hint: 'Cette année, tu passes une épreuve' }),
+    ...(examDue(life, content) && { opens: 'exam' }),
   };
 }
 
@@ -48,7 +54,7 @@ const knows = ({ helps = [] }, { origin, school }) => helps.includes(origin) || 
 
 export function listJobs(life, content) {
   return content.jobs.map((job) => {
-    const has = job.needs ? life.stats[job.needs.stat] : null;
+    const has = job.needs ? effectiveStat(life, content, job.needs.stat) : null; // the number shown on the sheet
     return {
       job,
       current: life.job?.id === job.id,

@@ -10,6 +10,7 @@ import { talentsRow } from './talents.js';
 import { openPanelDialog } from './cards.js';
 import { explainer } from './explainer.js';
 import { gearLeft } from './fight-panel.js';
+import { gradeName } from '../engine/jobs.js';
 
 const LOW_BOND = 30;
 const MOODS = [[75, 'très bonne'], [50, 'bonne'], [LOW_BOND, 'correcte'], [-1, 'mauvaise']];
@@ -63,29 +64,29 @@ function lifeSpan({ born, age }) {
   return `an ${born} à an ${born + age}`;
 }
 
-function ancestorCard(ancestor, index) {
+function ancestorCard(content, ancestor, index) {
   const others = ancestor.children.map((child) =>
     `${child.name}${child.heir ? ` (${byGender(child, 'héritier', 'héritière')})` : child.state === 'dead' ? ` (${byGender(child, 'mort', 'morte')} à ${ageOf(child)})` : ''}`);
   return h('li', {}, h('h3', {}, `${index + 1}. ${ancestor.name}`),
-    h('p', {}, `${sentence(lifeSpan(ancestor))} ${ancestor.epitaph}`),
+    h('p', {}, `${sentence(lifeSpan(ancestor) + (ancestor.job ? `, ${gradeName(content, ancestor.job, ancestor.gender).toLowerCase()}` : ''))} ${ancestor.epitaph}`),
     others.length > 0 && h('p', { class: 'soft' }, `Enfants : ${others.join(', ')}.`));
 }
 
-function lineageList(life) {
+function lineageList(life, content) {
   const { ancestors, generation } = life.lineage;
   const { name, gender } = life.character;
   const current = life.phase === 'dead' && {
-    name, gender, born: life.born, age: life.age, epitaph: life.death.epitaph,
+    name, gender, born: life.born, age: life.age, epitaph: life.death.epitaph, job: life.job,
     children: life.family.people.filter((p) => p.parent === null),
   };
   return h('ol', { class: 'lineage' },
-    ancestors.map(ancestorCard),
-    current ? ancestorCard(current, generation - 1)
+    ancestors.map((ancestor, index) => ancestorCard(content, ancestor, index)),
+    current ? ancestorCard(content, current, generation - 1)
       : h('li', {}, h('h3', {}, `${generation}. ${name}`), h('p', {}, `${byGender({ gender }, 'Né', 'Née')} en l'an ${life.born}.`)));
 }
 
-const lineageButton = (life) => h('button', {
-  class: 'button', type: 'button', onclick: () => openPanelDialog({ title: 'Ta lignée', content: lineageList(life) }),
+const lineageButton = (life, content) => h('button', {
+  class: 'button', type: 'button', onclick: () => openPanelDialog({ title: 'Ta lignée', content: lineageList(life, content) }),
 }, 'Voir ta lignée');
 
 // A face to touch, with its name. The crown marks who may inherit.
@@ -194,7 +195,7 @@ export function createFamilyPanel({ content, handlers, onResize }) {
         children.length > 0 && h('div', { class: 'brood' }, children),
         younger.length > 0 && h('div', { class: 'younger' }, younger)),
       box,
-      life.lineage.ancestors.length > 0 && lineageButton(life),
+      life.lineage.ancestors.length > 0 && lineageButton(life, content),
     ].filter(Boolean));
 
     const first = faces.find(({ id }) => id === picked) ?? faces.find(({ id }) => id === spouse?.id) ?? faces[0];
@@ -262,7 +263,7 @@ export function heirChoice(life, content, onHeir, onResize) {
   ];
 }
 
-export function lineageEnd(life) {
+export function lineageEnd(life, content) {
   const { ancestors, generation } = life.lineage;
   if (generation === 1) {
     return h('p', { class: 'lineage-end' }, 'Il ne reste personne pour porter ton nom. Ta lignée s\'arrête avec toi.');
@@ -270,5 +271,5 @@ export function lineageEnd(life) {
   return h('div', { class: 'lineage-end' },
     h('h3', {}, 'La lignée s\'éteint'),
     h('p', {}, `Elle a duré ${generation} générations et ${yearOf(life) - ancestors[0].born} ans. Il ne reste personne pour porter ton nom.`),
-    lineageButton(life));
+    lineageButton(life, content));
 }

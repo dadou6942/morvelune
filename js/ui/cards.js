@@ -2,6 +2,7 @@
 // what happened is read first, what to do next comes after.
 
 import { h } from './dom.js';
+import { createFitter } from './fit.js';
 import { icon } from './icons.js';
 
 const DOUBLE_TAP_GUARD = 250;
@@ -42,13 +43,21 @@ export function showCards(cards) {
   });
 }
 
-// A panel over the page, closed when one is done with it. `fill` may be called again later.
-export function openPanelDialog({ title, content, close = 'Fermer', onClose }) {
+// A panel over the page, closed when one is done with it. `aside` stands next to the title.
+// `fitted` tightens it until it shows whole. `fill` may be called again with new contents.
+export function openPanelDialog({ title, aside, content, close = 'Fermer', fitted = false, onClose }) {
+  const heading = h('h2', {}, title);
+  const side = h('div', {}, aside);
   const body = h('div', { class: 'pop-body' }, content);
   const dialog = h('dialog', { class: 'pop', 'aria-label': title },
-    h('div', { class: 'pop-head' }, h('h2', {}, title)),
+    h('div', { class: 'pop-head' }, heading, side),
     body,
     h('button', { class: 'button is-main', type: 'button', onclick: () => dialog.close() }, close));
+  const openedAt = performance.now();
+  // The second half of a double tap must not choose something in what it has just opened.
+  dialog.addEventListener('click', (event) => {
+    if (performance.now() - openedAt < DOUBLE_TAP_GUARD) event.stopPropagation();
+  }, true);
   dialog.addEventListener('close', () => {
     dialog.remove();
     onClose?.();
@@ -56,5 +65,15 @@ export function openPanelDialog({ title, content, close = 'Fermer', onClose }) {
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
   document.body.append(dialog);
   dialog.showModal();
-  return { fill: (...parts) => body.replaceChildren(...parts.flat(Infinity).filter(Boolean)), close: () => dialog.close() };
+  const fit = fitted ? createFitter(dialog, [body]) : () => {};
+  fit();
+  return {
+    fill(next) {
+      heading.replaceChildren(next.title);
+      side.replaceChildren(...[next.aside].flat(Infinity).filter(Boolean));
+      body.replaceChildren(...[next.content].flat(Infinity).filter(Boolean));
+      fit();
+    },
+    close: () => dialog.close(),
+  };
 }

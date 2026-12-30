@@ -4,6 +4,9 @@ import { effectiveStat, healthCap, pallorStage, statInfo } from '../engine/stats
 import { yearOf } from '../engine/lineage.js';
 import { armourOf, weaponOf } from '../engine/gear.js';
 import { TALENTS } from '../engine/family.js';
+import { gradeName, jobOf } from '../engine/jobs.js';
+import { shopIncome, shopLevel } from '../engine/trade.js';
+import { tell } from '../engine/life.js';
 import { blocks, changeList, h, signed } from './dom.js';
 import { icon } from './icons.js';
 import { portrait } from './portrait.js';
@@ -11,6 +14,7 @@ import { explainer } from './explainer.js';
 import { raceName } from './creation.js';
 import { gearHistory, gearRules } from './fight-panel.js';
 import { generationOf, years } from './family-panel.js';
+import { examWords } from './village-panel.js';
 
 const find = (list, id) => list.find((item) => item.id === id);
 
@@ -58,7 +62,14 @@ export function sheetPanel(life, content, onResize) {
 
   const weapon = weaponOf(life, content);
   const armour = armourOf(life, content);
-  const slot = (image, item, told) => ask('slot', told, icon(image), h('span', {}, h('b', {}, item?.name ?? "Pas d'armure"), h('small', {}, item ? gearRules(item, { short: true }) : 'Rien ne te protège')));
+  const slot = (image, name, note, told) => ask('slot', told, icon(image), h('span', {}, h('b', {}, name), h('small', {}, note)));
+  const short = (item) => gearRules(item, { short: true });
+  const job = jobOf(life, content);
+  const shop = shopLevel(life, content);
+  const living = [
+    job && slot(job.icon, gradeName(content, life.job, gender), 'Ton métier', () => ({ title: tell(life, content, job.name), body: [tell(life, content, job.perkText), examWords(life, content)] })),
+    shop && slot('shop', shop.name, `+${shopIncome(life, content)} or par an`, () => ({ title: `Chez ${life.shop.founder}`, body: 'Ta boutique rapporte chaque année, même quand tu fais autre chose. Elle passera à ton héritier.' })),
+  ].filter(Boolean);
   const mark = (tone, title, body) => ask(`mark is-${tone}`, () => ({ title, body }), h('span', {}, title));
 
   return [
@@ -71,8 +82,9 @@ export function sheetPanel(life, content, onResize) {
     h('div', { class: 'stat-rows' }, ['health', 'sanity', 'corruption', 'reputation'].map(row)),
     h('div', { class: 'talents' }, TALENTS.map(talent)),
     life.age >= content.combat.minAge && h('div', { class: 'slots' },
-      slot('sword', weapon, () => ({ title: weapon.name, body: [`${gearRules(weapon)}. Ta force ajoute 1 dégât tous les 10 points.`, life.gear.weapon && gearHistory(life.gear.weapon)] })),
-      slot('shield', armour, () => ({ title: armour?.name ?? "Pas d'armure", body: armour ? `${gearRules(armour)}.` : "Le forgeron en vend, au début de chaque année." }))),
+      slot('sword', weapon.name, short(weapon), () => ({ title: weapon.name, body: [`${gearRules(weapon)}. Ta force ajoute 1 dégât tous les 10 points.`, life.gear.weapon && gearHistory(life.gear.weapon)] })),
+      slot('shield', armour?.name ?? "Pas d'armure", armour ? short(armour) : 'Rien ne te protège', () => ({ title: armour?.name ?? "Pas d'armure", body: armour ? `${gearRules(armour)}.` : "Le forgeron du village en vend." }))),
+    living.length > 0 && h('div', { class: 'slots' }, living),
     h('div', { class: 'marks' },
       mark('plain', raceName(raceInfo, gender), [raceInfo.text, raceInfo.rule]),
       mark('plain', originInfo.name, originInfo.text),
