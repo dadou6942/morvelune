@@ -2,6 +2,8 @@
   {
     "id": "dust_tax",
     "title": "L'impôt sur la poussière",
+    "place": "doorstep",
+    "with": ["taxman"],
     "repeat": 14,
     "weight": 14,
     "text": "Le percepteur, un Orque, vient peser la poussière de lune tombée sur ton toit. Il en trouve quatre livres. Comme chaque livre est taxée, tu lui dois 6 pièces d'or.",
@@ -43,6 +45,8 @@
   {
     "id": "saint_bone",
     "title": "L'os du saint",
+    "place": "market",
+    "with": ["monk", "bones"],
     "text": "Au marché, un moine vend les doigts de saint Orvin. Il jure qu'ils protègent de la Pâleur. Il en a onze sur son étal.",
     "choices": [
       {
@@ -86,6 +90,8 @@
   {
     "id": "hired_duel",
     "title": "Le duel d'un autre",
+    "place": "doorstep",
+    "with": ["noble"],
     "requires": { "age": [16, 50] },
     "text": "Un jeune noble doit se battre en duel demain à l'aube, et il a peur. Il te propose 15 pièces pour mettre son armure et te battre à sa place.",
     "choices": [
@@ -146,6 +152,8 @@
   {
     "id": "new_bell",
     "title": "La nouvelle cloche",
+    "place": "market",
+    "with": ["priest", "bell"],
     "text": "La lune grince toutes les nuits, et le village n'en dort plus. On a acheté une cloche pour couvrir le bruit. Il faut la hisser en haut du clocher, mais la corde a l'air très usée.",
     "choices": [
       {
@@ -183,6 +191,8 @@
   {
     "id": "white_winter",
     "title": "L'hiver blanc",
+    "place": "doorstep",
+    "with": ["dwarf_guide"],
     "repeat": 14,
     "weight": 12,
     "text": "En une semaine, la poussière est montée jusqu'aux fenêtres. Ceux qui la respirent trop longtemps tombent malades. Les Nains louent des places dans leurs galeries, et le prix augmente toutes les heures.",
@@ -235,6 +245,8 @@
   {
     "id": "legally_dead",
     "title": "Une erreur au registre",
+    "place": "archive",
+    "with": ["clerk"],
     "requires": { "age": [18, 70] },
     "text": "Au bureau des impôts, l'employé t'annonce que tu es {mort|morte} depuis l'an dernier. C'est écrit dans le registre, avec ton nom et la date. Il refuse de continuer la conversation, parce qu'il ne reçoit pas les morts.",
     "choices": [
@@ -272,6 +284,8 @@
   {
     "id": "angry_mob",
     "title": "Les voisins en colère",
+    "place": "doorstep",
+    "with": ["torch_man", "torch_woman", "neighbour"],
     "repeat": 9,
     "weight": 40,
     "requires": { "age": [16, 120], "stats": { "reputation": { "max": -30 } } },
@@ -322,6 +336,8 @@
   {
     "id": "lords_table",
     "title": "À la table du seigneur",
+    "place": "palace",
+    "with": ["lord", "table"],
     "weight": 24,
     "requires": { "age": [16, 120], "stats": { "reputation": { "min": 15 } } },
     "text": "Ta bonne réputation te vaut une invitation à dîner chez le seigneur de Valcendre. En t'asseyant, tu découvres qu'il n'a plus de nez : la Pâleur le lui a pris l'hiver dernier. Toute la table attend ta réaction.",
@@ -374,6 +390,8 @@
   {
     "id": "grey_fever",
     "title": "La fièvre grise",
+    "place": "home",
+    "with": ["doctor"],
     "repeat": 12,
     "weight": 12,
     "text": "Tu as de la fièvre depuis neuf jours, et ta peau devient grise. Le médecin veut te saigner. Il saigne tous ses malades, et la moitié environ guérit.",
@@ -427,6 +445,8 @@
   {
     "id": "elf_dice",
     "title": "Les dés de l'Elfe",
+    "place": "tavern",
+    "with": ["old_elf"],
     "repeat": 12,
     "text": "À la taverne, un vieil Elfe joue aux dés. Le patron te raconte qu'il vient tous les soirs depuis deux cents ans, et qu'il n'a jamais gagné une partie. Il cherche un adversaire.",
     "choices": [
@@ -479,6 +499,8 @@
   {
     "id": "widows_ring",
     "title": "La bague de la veuve",
+    "place": "graveyard",
+    "with": ["widow"],
     "requires": { "age": [15, 65] },
     "text": "Une veuve te paie pour récupérer une bague. Elle est au doigt de son mari, enterré la semaine dernière. Elle préfère te prévenir : la nuit, on l'entend gratter.",
     "choices": [
@@ -530,6 +552,8 @@
   {
     "id": "moon_shard",
     "title": "Un morceau de lune",
+    "place": "field",
+    "with": ["shard"],
     "weight": 12,
     "text": "Un morceau de lune gros comme un veau est tombé dans un champ, près de chez toi. Il est tiède. Quand tu poses la main dessus, tu sens battre quelque chose, comme un cœur.",
     "choices": [
@@ -577,6 +601,8 @@
   {
     "id": "moon_war",
     "title": "La guerre contre la lune",
+    "place": "market",
+    "with": ["recruiter"],
     "requires": { "age": [16, 40] },
     "text": "Le roi a déclaré la guerre à la lune. Un recruteur passe dans les villages. Il ne sait pas encore comment l'armée montera là-haut, mais la solde est bonne.",
     "choices": [
@@ -629,6 +655,8 @@
   {
     "id": "bridge_toll",
     "title": "Le péage du pont",
+    "place": "river",
+    "with": ["bridge_thing"],
     "text": "Une créature vit sous le pont et fait payer le passage. Elle accepte trois choses : une pièce d'or, un doigt ou une bonne histoire. Elle attend ta réponse en se curant les dents avec un os.",
     "choices": [
       {
@@ -671,6 +699,8 @@
   {
     "id": "reserved_plot",
     "title": "Une place au cimetière",
+    "place": "graveyard",
+    "with": ["gravedigger"],
     "weight": 20,
     "requires": { "age": [42, 120] },
     "text": "Le fossoyeur passe te voir. À ton âge, dit-il, il vaut mieux choisir sa place tant qu'il en reste. Il t'emmène visiter un emplacement au soleil.",
@@ -715,6 +745,8 @@
   {
     "id": "hanged_wood",
     "title": "Le bois des pendus",
+    "place": "wood",
+    "with": ["bandit"],
     "repeat": 11,
     "weight": 19,
     "requires": { "age": [16, 70] },
@@ -762,6 +794,8 @@
   {
     "id": "stray_dog",
     "title": "Le tueur de moutons",
+    "place": "field",
+    "with": ["stray_dog", "sheep"],
     "repeat": 15,
     "weight": 15,
     "requires": { "age": [16, 70] },
@@ -811,6 +845,8 @@
   {
     "id": "sow_escape",
     "title": "La truie du meunier",
+    "place": "field",
+    "with": ["sow"],
     "weight": 15,
     "requires": { "age": [16, 70] },
     "text": "La truie du meunier s'est échappée. Elle pèse plus de deux cents kilos. Elle a mangé le chien, les poules et une partie du valet. Le meunier s'est enfermé dans le moulin et demande de l'aide par la fenêtre.",
@@ -859,6 +895,8 @@
   {
     "id": "fair_wrestler",
     "title": "Le lutteur de la foire",
+    "place": "market",
+    "with": ["wrestler"],
     "repeat": 12,
     "weight": 15,
     "requires": { "age": [16, 55] },
@@ -902,6 +940,8 @@
   {
     "id": "road_dead",
     "title": "Le mort à la pelle",
+    "place": "road",
+    "with": ["dead_shovel"],
     "repeat": 14,
     "weight": 19,
     "requires": { "age": [16, 70], "armed": true },
@@ -951,6 +991,8 @@
   {
     "id": "duellist_list",
     "title": "Le carnet du duelliste",
+    "place": "doorstep",
+    "with": ["duellist"],
     "weight": 20,
     "requires": { "age": [18, 60], "won": 2 },
     "text": "Un homme bien habillé demande à te voir. Il a entendu parler de tes combats. Il a tué trente et une personnes en duel et il note leurs noms dans un carnet. Il voudrait savoir comment s'écrit le tien.",
@@ -996,6 +1038,8 @@
   {
     "id": "field_sword",
     "title": "Une épée dans le champ",
+    "place": "field",
+    "with": ["pit"],
     "weight": 12,
     "requires": { "age": [15, 70], "armed": false },
     "text": "En labourant, tu accroches une main, puis un bras, puis une épée. Le mort est un soldat, enterré là depuis longtemps. Il serre encore la poignée.",
@@ -1027,6 +1071,8 @@
   {
     "id": "old_soldier",
     "title": "Le vieux soldat",
+    "place": "doorstep",
+    "with": ["veteran"],
     "weight": 12,
     "requires": { "age": [17, 65] },
     "text": "Un vieux soldat s'est effondré devant ta porte. Il tousse du sang et il ne passera pas la semaine. Il possède une cotte de mailles, un chapeau et une lettre. Il demande un lit.",
@@ -1059,6 +1105,8 @@
   {
     "id": "collector",
     "title": "Le collectionneur",
+    "place": "doorstep",
+    "with": ["noble"],
     "weight": 12,
     "requires": { "age": [18, 80], "armed": true, "won": 1 },
     "text": "Un noble collectionne les armes qui ont servi. Il a entendu parler de toi et il te propose 20 pièces pour {weapon}. Il voudrait aussi savoir où se trouvait le sang.",

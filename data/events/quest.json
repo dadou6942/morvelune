@@ -3,6 +3,8 @@
     "id": "quest_hill",
     "stage": "quest",
     "title": "Le pied de l'échelle",
+    "place": "hill",
+    "with": ["ladder", "hill_sentinel"],
     "text": "En haut de la colline, deux montants de bois sortent de la neige. C'est le pied d'une échelle. Elle monte dans la poussière, et tu n'en vois pas la fin. Un soldat mort garde le premier barreau, une lance à la main.",
     "choices": [
       {
@@ -58,6 +60,8 @@
     "id": "quest_archives",
     "stage": "quest",
     "title": "Les archives du palais",
+    "place": "archive",
+    "with": ["clerk"],
     "text": "Les archives occupent trois étages de cave. Un employé très pâle tient le guichet. Il te faut une autorisation, et le bureau des autorisations est fermé depuis cent douze ans.",
     "choices": [
       {
@@ -114,6 +118,8 @@
     "id": "quest_chapel",
     "stage": "quest",
     "title": "L'escalier derrière l'autel",
+    "place": "crypt",
+    "with": ["first_digger"],
     "text": "L'escalier descend plus bas que toutes les tombes. En bas, un fossoyeur mort est assis devant une porte, sa pelle sur les genoux. Derrière la porte, quelque chose gratte contre du bois.",
     "choices": [
       {
@@ -165,6 +171,8 @@
     "id": "quest_choice",
     "stage": "quest",
     "title": "Le dernier choix",
+    "place": "crypt",
+    "with": ["crate"],
     "text": "Elle te regarde depuis sa caisse. Là-haut, le boucher scie toujours. Ce que tu décides maintenant ne pourra plus être défait, ni par toi, ni par ceux qui viendront après.",
     "choices": [
       {
@@ -213,6 +221,8 @@
     "id": "town_carpenter",
     "stage": "town",
     "title": "Une vieille facture",
+    "place": "tavern",
+    "with": ["carpenter"],
     "text": "À l'auberge de la ville, un charpentier te montre une facture encadrée. Son ancêtre a construit une échelle de neuf cents pieds pour le roi. La famille attend toujours d'être payée.",
     "choices": [
       {
@@ -244,6 +254,8 @@
     "id": "town_gallows",
     "stage": "town",
     "title": "Trois cordes",
+    "place": "market",
+    "with": ["gallows", "old_man"],
     "text": "Sur la place de la ville, une potence porte trois cordes neuves et personne au bout. Le gardien les change tous les ans, depuis toujours. Il ne sait pas pour qui.",
     "choices": [
       {
@@ -274,6 +286,8 @@
     "id": "town_princess",
     "stage": "town",
     "title": "Les dessins d'enfant",
+    "place": "shop",
+    "with": ["dealer"],
     "text": "Un brocanteur vend les meubles d'une aile du palais. Dans un tiroir, il y a des dessins d'enfant vieux de trois cents ans. Sur tous les dessins, une petite fille tend les bras vers la lune.",
     "choices": [
       {
@@ -305,6 +319,8 @@
     "id": "town_paper",
     "stage": "town",
     "title": "Le papier du poissonnier",
+    "place": "market",
+    "with": ["fishmonger"],
     "text": "Le poissonnier de la ville achète au poids les vieux papiers du palais, pour emballer ses harengs. Ton hareng porte le sceau du roi.",
     "choices": [
       {

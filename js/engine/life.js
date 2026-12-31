@@ -508,7 +508,13 @@ function finish(life, content, result, { death, stageBefore, story = result.line
   } else if (isFatal(life)) {
     fatal = { epitaph: tell(life, content, death.epitaph), pallor };
   }
-  life.result = { title, ...result, notices: stageNotice(life, content, stageBefore), fatal };
+  // Where this happened and with whom, for the picture that goes with the outcome.
+  const from = {
+    eventId: life.current.eventId,
+    cast: life.current.cast,
+    foe: life.fight && currentFoe(life, content, currentEvent(life, content)).id,
+  };
+  life.result = { title, ...result, notices: stageNotice(life, content, stageBefore), fatal, from };
   life.current = null;
   life.fight = null;
   life.journey = null;

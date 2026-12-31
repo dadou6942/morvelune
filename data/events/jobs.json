@@ -3,6 +3,8 @@
     "id": "exam_farmer_1",
     "stage": "exam",
     "title": "Le champ de Guérin",
+    "place": "field",
+    "with": ["old_man"],
     "requires": { "job": { "id": "farmer", "grade": 0 } },
     "text": "Le vieux Guérin te prête un champ pour l'été. Si la récolte est bonne, tu deviens {son fermier|sa fermière}. Personne n'y a rien fait pousser depuis dix ans, à cause de la poussière.",
     "choices": [
@@ -49,6 +51,8 @@
     "id": "exam_farmer_2",
     "stage": "exam",
     "title": "La ferme aux enchères",
+    "place": "field",
+    "with": ["merchant", "heir"],
     "requires": { "job": { "id": "farmer", "grade": 1 } },
     "text": "Guérin est mort cet hiver. Son neveu vend la ferme, et un marchand de Vaudroue veut la raser pour y mettre un entrepôt. Tu travailles cette terre depuis des années.",
     "choices": [
@@ -95,6 +99,8 @@
     "id": "farmer_graves",
     "stage": "job",
     "title": "Sous le champ",
+    "place": "field",
+    "with": ["pit", "coffin"],
     "requires": { "job": { "id": "farmer" } },
     "text": "Ta bêche tape sur du bois. C'est un cercueil, et il y en a d'autres à côté. Ton meilleur champ est un ancien cimetière.",
     "choices": [
@@ -130,6 +136,8 @@
     "id": "farmer_hail",
     "stage": "job",
     "title": "La grêle de lune",
+    "place": "field",
+    "with": ["shard"],
     "requires": { "job": { "id": "farmer" } },
     "text": "En juin, des morceaux de lune gros comme des œufs tombent sur tes champs. Ils cassent les tiges et les tuiles. La récolte est encore dehors.",
     "choices": [
@@ -169,6 +177,8 @@
     "id": "farmer_cow",
     "stage": "job",
     "title": "La vache grise",
+    "place": "field",
+    "with": ["cow"],
     "requires": { "job": { "id": "farmer" } },
     "text": "Ta vache a attrapé la Pâleur. Elle mange, elle marche et elle donne toujours du lait. La nuit, le lait brille un peu dans le seau.",
     "choices": [
@@ -204,6 +214,8 @@
     "id": "exam_smith_1",
     "stage": "exam",
     "title": "Cent clous",
+    "place": "forge",
+    "with": ["smith"],
     "requires": { "job": { "id": "smith", "grade": 0 } },
     "text": "Maître Osric pose une barre de fer devant toi. Il veut cent clous pareils avant le lever du soleil. S'il y en a un seul de tordu, tu resteras {apprenti|apprentie}.",
     "choices": [
@@ -250,6 +262,8 @@
     "id": "exam_smith_2",
     "stage": "exam",
     "title": "Le chef-d'œuvre",
+    "place": "forge",
+    "with": ["smith", "glazier"],
     "requires": { "job": { "id": "smith", "grade": 1 } },
     "text": "Pour passer {maître|maîtresse}, il faut forger une pièce que personne n'a jamais faite. Trois forgerons de la ville viennent la juger. Deux d'entre eux se détestent.",
     "choices": [
@@ -296,6 +310,8 @@
     "id": "smith_axe",
     "stage": "job",
     "title": "La hache du bourreau",
+    "place": "forge",
+    "with": ["hangman"],
     "requires": { "job": { "id": "smith" } },
     "text": "Le bourreau commande une hache qui coupe du premier coup. Le condamné est Colin, un ancien voisin. Il a volé un mouton.",
     "choices": [
@@ -331,6 +347,8 @@
     "id": "smith_armour",
     "stage": "job",
     "title": "Trop serrée",
+    "place": "forge",
+    "with": ["dead_armoured"],
     "requires": { "job": { "id": "smith" } },
     "text": "Un homme en armure entre dans la forge. Il est mort dedans il y a trente ans, et il demande poliment si tu peux la lui retirer. Elle lui fait mal aux épaules.",
     "choices": [
@@ -366,6 +384,8 @@
     "id": "smith_knife",
     "stage": "job",
     "title": "Un couteau pour ce soir",
+    "place": "forge",
+    "with": ["battered_woman"],
     "requires": { "job": { "id": "smith" } },
     "text": "Agnès entre dans la forge à la tombée de la nuit. Elle a un œil fermé et la lèvre ouverte. Elle veut un couteau, tout de suite. Tout le village connaît son mari.",
     "choices": [
@@ -405,6 +425,8 @@
     "id": "exam_healer_1",
     "stage": "exam",
     "title": "{Seul|Seule} avec le blessé",
+    "place": "home",
+    "with": ["patient:fall", "big_boy:stand", "boy"],
     "requires": { "job": { "id": "healer", "grade": 0 } },
     "text": "Dame Hermance est partie à Pontfroid. Deux garçons t'apportent leur père : une poutre lui a ouvert la cuisse, et le sang coule vite. Il n'y a personne d'autre que toi.",
     "choices": [
@@ -442,6 +464,8 @@
     "id": "exam_healer_2",
     "stage": "exam",
     "title": "L'examen des professeurs",
+    "place": "palace",
+    "with": ["professor", "doctor", "clerk"],
     "requires": { "job": { "id": "healer", "grade": 1 } },
     "text": "À la ville, trois professeurs t'interrogent pour savoir si tu mérites le titre de médecin. Ils n'ont pas vu un malade depuis vingt ans. Pour eux, tout se soigne par une saignée.",
     "choices": [
@@ -488,6 +512,8 @@
     "id": "healer_fever",
     "stage": "job",
     "title": "La fièvre du bas quartier",
+    "place": "doorstep",
+    "with": ["bailiff", "torch_man"],
     "requires": { "job": { "id": "healer" } },
     "text": "Une fièvre se répand près de la rivière. Dans certaines maisons, plus personne ne se lève. Le bailli parle de clouer les portes.",
     "choices": [
@@ -522,6 +548,8 @@
     "id": "healer_dead_patient",
     "stage": "job",
     "title": "Pas de pouls",
+    "place": "home",
+    "with": ["dead_man"],
     "requires": { "job": { "id": "healer" } },
     "text": "Ton nouveau patient a mal au dos. Tu lui prends le poignet, et tu ne sens rien. Il est mort depuis au moins une semaine, et il ne le sait pas.",
     "choices": [
@@ -557,6 +585,8 @@
     "id": "healer_one_dose",
     "stage": "job",
     "title": "Une seule dose",
+    "place": "home",
+    "with": ["bailiff:weary", "neighbour_woman:weary"],
     "requires": { "job": { "id": "healer" } },
     "text": "Deux personnes meurent de la même fièvre : le bailli, et Odile, qui lave le linge et élève cinq enfants. Il te reste de quoi en soigner une.",
     "choices": [
@@ -592,6 +622,8 @@
     "id": "exam_soldier_1",
     "stage": "exam",
     "title": "La garde de nuit",
+    "place": "camp",
+    "with": ["fallen_soldier", "tired_soldier"],
     "requires": { "job": { "id": "soldier", "grade": 0 } },
     "text": "Tes six camarades dorment pendant leur garde. Vers trois heures, des morts sortent du fossé et grattent à la porte du fort. La porte n'est pas très épaisse.",
     "choices": [
@@ -629,6 +661,8 @@
     "id": "exam_soldier_2",
     "stage": "exam",
     "title": "Le plan du général",
+    "place": "camp",
+    "with": ["general"],
     "requires": { "job": { "id": "soldier", "grade": 1 } },
     "text": "Le général veut attaquer la colline de face, à midi, avec des tambours. Il a déjà perdu trois armées de cette façon. Il te demande ton avis devant tout le monde.",
     "choices": [
@@ -684,6 +718,8 @@
     "id": "soldier_hill",
     "stage": "job",
     "title": "La colline d'en face",
+    "place": "field",
+    "with": ["pikeman"],
     "requires": { "age": [16, 120], "job": { "id": "soldier" } },
     "repeat": 5,
     "weight": 14,
@@ -736,6 +772,8 @@
     "id": "soldier_dead_army",
     "stage": "job",
     "title": "Les morts d'hier",
+    "place": "camp",
+    "with": ["fallen_soldier", "dead_sergeant"],
     "requires": { "age": [16, 120], "job": { "id": "soldier" } },
     "repeat": 7,
     "weight": 11,
@@ -788,6 +826,8 @@
     "id": "soldier_order",
     "stage": "job",
     "title": "Un ordre",
+    "place": "doorstep",
+    "with": ["general", "soldier"],
     "requires": { "job": { "id": "soldier" } },
     "weight": 8,
     "text": "On t'ordonne de brûler les greniers d'un village qui a caché des déserteurs. C'est le début de l'hiver. Une centaine de personnes y vivent.",
@@ -826,6 +866,8 @@
     "id": "exam_scribe_1",
     "stage": "exam",
     "title": "Le registre mouillé",
+    "place": "archive",
+    "with": ["clerk"],
     "requires": { "job": { "id": "scribe", "grade": 0 } },
     "text": "Il a plu dans les archives. Le registre des impôts n'est plus qu'une pâte bleue. Tu as une semaine pour le réécrire avant l'arrivée du bailli.",
     "choices": [
@@ -863,6 +905,7 @@
     "id": "exam_scribe_2",
     "stage": "exam",
     "title": "Le livre enchaîné",
+    "place": "archive",
     "requires": { "job": { "id": "scribe", "grade": 1 } },
     "text": "L'archiviste est mort à son bureau il y a trois jours, et on vient de s'en apercevoir. Pour prendre sa place, il faut lire en entier le livre qu'il gardait attaché à une chaîne.",
     "choices": [
@@ -909,6 +952,8 @@
     "id": "scribe_will",
     "stage": "job",
     "title": "Le testament",
+    "place": "palace",
+    "with": ["lord", "heir"],
     "requires": { "job": { "id": "scribe" } },
     "text": "Un vieux seigneur te dicte son testament. Il laisse tout à sa servante. Son fils t'attend dans le couloir avec une bourse et une autre version.",
     "choices": [
@@ -944,6 +989,8 @@
     "id": "scribe_letters",
     "stage": "job",
     "title": "Les deux clients",
+    "place": "archive",
+    "with": ["baker"],
     "requires": { "job": { "id": "scribe" } },
     "text": "Le boulanger te paie pour écrire des lettres d'amour à la veuve Aubin. La veuve Aubin te paie pour lui répondre. Aucun des deux ne sait lire.",
     "choices": [
@@ -979,6 +1026,8 @@
     "id": "scribe_list",
     "stage": "job",
     "title": "La liste du bailli",
+    "place": "archive",
+    "with": ["bailiff"],
     "requires": { "job": { "id": "scribe" } },
     "weight": 8,
     "text": "Le bailli te donne une liste à recopier. Ce sont les gens qu'on pendra à la foire, pour l'exemple. Il y a neuf noms, et tu connais bien le sixième. Il n'a rien fait.",
@@ -1017,6 +1066,8 @@
     "id": "scribe_trial",
     "stage": "job",
     "title": "Un très vieux procès",
+    "place": "archive",
+    "with": ["clerk"],
     "requires": { "job": { "id": "scribe" } },
     "text": "On te donne à recopier un procès vieux de trois cents ans, parce que l'encre s'efface. Trois hommes ont été pendus pour avoir tué la lune.",
     "choices": [
@@ -1048,6 +1099,8 @@
     "id": "exam_gravedigger_1",
     "stage": "exam",
     "title": "Sous la glace",
+    "place": "graveyard",
+    "with": ["coffins", "gravedigger"],
     "requires": { "job": { "id": "gravedigger", "grade": 0 } },
     "text": "La terre est gelée sur un mètre, et trois cercueils attendent dans la remise. Dans celui du milieu, on commence à frapper. Le vieux Barnabé te laisse faire.",
     "choices": [
@@ -1085,6 +1138,8 @@
     "id": "exam_gravedigger_2",
     "stage": "exam",
     "title": "L'enterrement du baron",
+    "place": "graveyard",
+    "with": ["dead_baron", "widow"],
     "requires": { "job": { "id": "gravedigger", "grade": 1 } },
     "text": "Le baron est mort mardi. Il s'est relevé mercredi, jeudi et vendredi. Sa famille est fatiguée, et elle promet la garde du cimetière à qui l'enterrera pour de bon.",
     "choices": [
@@ -1136,6 +1191,8 @@
     "id": "digger_body",
     "stage": "job",
     "title": "Le client de la ville",
+    "place": "graveyard",
+    "with": ["doctor", "bier"],
     "requires": { "job": { "id": "gravedigger" } },
     "text": "Un médecin de la ville t'offre 14 pièces pour un corps frais. Il étudie le cœur. Il dit que personne ne le saura.",
     "choices": [
@@ -1171,6 +1228,8 @@
     "id": "digger_pit",
     "stage": "job",
     "title": "La fosse",
+    "place": "graveyard",
+    "with": ["bier", "digger"],
     "requires": { "job": { "id": "gravedigger" } },
     "weight": 8,
     "text": "Après la fièvre, on t'apporte trente et un corps en deux jours. Il n'y a pas assez de bois pour les cercueils. Onze sont des enfants.",
@@ -1207,6 +1266,8 @@
     "id": "digger_leak",
     "stage": "job",
     "title": "Le mort poli",
+    "place": "doorstep",
+    "with": ["polite_dead"],
     "requires": { "job": { "id": "gravedigger" } },
     "text": "On frappe à ta cabane. C'est un mort de l'an dernier, avec son chapeau à la main. Il s'excuse de déranger : sa tombe prend l'eau, et son voisin ronfle.",
     "choices": [

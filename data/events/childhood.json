@@ -2,6 +2,8 @@
   {
     "id": "first_winter",
     "title": "La poussière de lune",
+    "place": "home",
+    "with": ["guardian"],
     "requires": { "age": [4, 8] },
     "text": "C'est ton premier gros hiver. La poussière de lune tombe depuis trois jours, et les adultes ont cloué les volets parce que ceux qui en respirent trop tombent malades. Par une fente, tu vois la cour toute blanche. Tu as {age} ans et tu as très envie d'y aller.",
     "choices": [
@@ -31,6 +33,8 @@
   {
     "id": "elder_returns",
     "title": "Elle est rentrée",
+    "place": "home",
+    "with": ["elder", "guardian"],
     "requires": { "age": [4, 10] },
     "text": "{Elder} a été enterrée mardi. Jeudi soir, vous la trouvez assise à table, de la terre plein les cheveux. Elle demande pourquoi on ne lui a pas mis d'assiette.",
     "choices": [
@@ -73,6 +77,8 @@
   {
     "id": "white_dog",
     "title": "Le chien blanc",
+    "place": "doorstep",
+    "with": ["white_dog"],
     "requires": { "age": [4, 11] },
     "text": "Un chien blanc te suit depuis trois jours. Il a trop respiré de poussière : il ne mange plus, et il est froid comme une pierre. À part ça, c'est un bon chien.",
     "choices": [
@@ -102,6 +108,8 @@
   {
     "id": "market_forgotten",
     "title": "{Oublié|Oubliée} au marché",
+    "place": "market",
+    "with": ["merchant"],
     "requires": { "age": [7, 11] },
     "text": "{Guardian} t'emmène au marché pour vendre une chèvre. Le soir, il rentre à la maison avec la chèvre et sans toi. Il fait nuit, les marchands s'en vont et tu ne connais pas la route.",
     "choices": [
@@ -141,6 +149,8 @@
   {
     "id": "well_voice",
     "title": "La voix du puits",
+    "place": "doorstep",
+    "with": ["well"],
     "requires": { "age": [7, 13] },
     "text": "Une voix monte du vieux puits du village et t'appelle par ton prénom. Les adultes disent qu'un enfant y est tombé il y a longtemps, et qu'il ne faut pas lui répondre.",
     "choices": [
@@ -180,6 +190,8 @@
   {
     "id": "arithmetic",
     "title": "La leçon de calcul",
+    "place": "chapel",
+    "with": ["monk", "boy"],
     "requires": { "age": [7, 13] },
     "text": "Un moine de passage apprend à compter aux enfants. Pour les exercices, il se sert de la liste des morts de l'hiver. « Quarante et un morts, plus six en mars, combien cela fait-il ? » demande-t-il en te regardant.",
     "choices": [
@@ -222,6 +234,8 @@
   {
     "id": "millers_son",
     "title": "Le fils du meunier",
+    "place": "doorstep",
+    "with": ["big_boy", "boy"],
     "requires": { "age": [9, 13] },
     "text": "Le fils du meunier a deux ans de plus que toi, et il est venu avec trois amis. Il veut tes chaussures. C'est ta seule paire et l'hiver commence.",
     "choices": [
@@ -269,6 +283,8 @@
   {
     "id": "lantern_child",
     "title": "La lanterne des morts",
+    "place": "graveyard",
+    "with": ["priest", "coffin"],
     "requires": { "age": [9, 13] },
     "text": "Au village, c'est un enfant qui marche devant les cercueils avec une lanterne. Celui de l'an dernier est mort de la Pâleur, la maladie de la poussière. Il faut quelqu'un pour le remplacer.",
     "choices": [

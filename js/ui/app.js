@@ -12,8 +12,9 @@ import { readSaved, writeSaved } from '../storage.js';
 import { confirmDialog, h, toast } from './dom.js';
 import { createCreationScreen } from './creation.js';
 import { generationOf, years } from './family-panel.js';
-import { createLifeScreen, sceneFor } from './life-screen.js';
-import { MoonScene } from './moon.js';
+import { createLifeScreen } from './life-screen.js';
+import { sceneFor } from './scene/cast.js';
+import { Stage } from './scene/stage.js';
 
 const IMPORT_ERRORS = {
   unreadable: "Ce fichier n'est pas une vie de Morvelune. Choisis un fichier créé avec « Exporter cette vie ».",
@@ -22,8 +23,8 @@ const IMPORT_ERRORS = {
 };
 
 export function startApp(root, content) {
-  const canvas = h('canvas', { class: 'scene', role: 'img', 'aria-label': 'Un village sous une lune qui s’effrite' });
-  const scene = new MoonScene(canvas);
+  const canvas = h('canvas', { class: 'scene', role: 'img' });
+  const scene = new Stage(canvas);
   let life = null;
   let storageWarned = false;
 
@@ -110,7 +111,8 @@ export function startApp(root, content) {
             life.phase !== 'dead' ? 'Reprendre cette vie' : isOver() ? 'Relire cette vie' : 'Choisir un héritier', h('small', {}, describeLife())),
           h('button', { class: `button ${life ? '' : 'is-main'}`, onclick: startCreation }, 'Commencer une nouvelle vie'),
           h('button', { class: 'button', onclick: importLife }, 'Importer une vie')))));
-    scene.show(life ? { ...sceneFor(life, content), figure: null, quiet: 0 } : { decay: 0.5, pallor: 20, figure: null, quiet: 0 });
+    const { decay, pallor, sky } = life ? sceneFor(life, content) : { decay: 0.5, pallor: 20, sky: null };
+    scene.show({ place: 'hill', decay, pallor, sky });
   }
 
   // A dead character with descendants still has a story to go on with.

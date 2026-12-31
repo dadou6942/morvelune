@@ -83,6 +83,10 @@ function isFatalNote(value) {
   return value === null || (isObject(value) && isText(value.epitaph));
 }
 
+// Lives saved before the pictures came do not say where an outcome took place.
+const isOrigin = (value, content) => value === undefined
+  || (isObject(value) && hasId(content.events, value.eventId) && isObject(value.cast) && (value.foe === null || hasId(content.foes, value.foe)));
+
 function isResult(value, content) {
   return isObject(value)
     && isTextList(value.lines)
@@ -90,7 +94,8 @@ function isResult(value, content) {
     && isNoteList(value.notes)
     && isNoticeList(value.notices)
     && isFatalNote(value.fatal)
-    && isPages(value.pages, content);
+    && isPages(value.pages, content)
+    && isOrigin(value.from, content);
 }
 
 const isGender = (value) => ['male', 'female'].includes(value);

@@ -16,6 +16,7 @@ import { portrait } from './portrait.js';
 import { pallorRules, sheetPanel } from './sheet-panel.js';
 import { createVillagePanel } from './village-panel.js';
 import { isSearchOpen, notebookPages, pageCards } from './notebook.js';
+import { sceneFor } from './scene/cast.js';
 
 // The game itself stands in the middle, under the thumb.
 const TABS = [
@@ -436,14 +437,6 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
 
 function credits() {
   return h('div', { class: 'small' },
-    h('p', {}, 'Décor, icônes et portraits en pixel art original, dessinés par le code du jeu.'),
+    h('p', {}, 'Lieux, personnages, icônes et portraits en pixel art original, dessinés par le code du jeu.'),
     h('p', {}, 'Polices sous licence libre OFL : Grenze Gotisch (Omnibus-Type) et Alegreya Sans (Juan Pablo del Peral, Huerta Tipográfica).'));
-}
-
-export function sceneFor(life, content) {
-  const { age, phase } = life;
-  let figure = age < content.balance.adultAge ? 'child' : age < 50 ? 'adult' : 'elder';
-  if (phase === 'birth') figure = null;
-  if (phase === 'dead' && !life.death.pallor) figure = 'grave';
-  return { decay: 0.3 + (Math.min(age, 75) / 75) * 0.6, pallor: life.stats.corruption, figure, sky: life.lineage.notebook.ending?.id ?? null };
 }
