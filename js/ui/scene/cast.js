@@ -3,6 +3,7 @@
 
 import { currentFoe } from '../../engine/combat.js';
 import { findPerson } from '../../engine/family.js';
+import { heirsOf } from '../../engine/lineage.js';
 import { FOES } from './foes.js';
 import { FOLK } from './folk.js';
 import { PROPS } from './props.js';
@@ -26,6 +27,9 @@ export const PLACES = {
   crypt: 'Une cave où l’on range les cercueils',
   shop: 'Une boutique, son comptoir et ses étagères',
 };
+
+const GRAVES = 3; // the most one sees of the older ones
+const DUSK = 0.4;
 
 // Family parts that an event may ask for, besides those of its own "cast".
 const HOUSEHOLD = ['guardian', 'elder', 'parent'];
@@ -98,6 +102,22 @@ function aftermath(life, { foe, cast, spared }, { kind }) {
   return [foeOf(life, foe, cast, { pose: spared ? 'weary' : 'fall', weapon: 'fists', turned: spared })];
 }
 
+// The day itself, once it has been decided.
+function celebration(life, { moment, cast }, draw) {
+  if (moment === 'newborn') {
+    return { hero: { ...heroOf(life, { pose: 'cradle', slung: false }), weapon: 'bundle' }, others: draw(['spouse', 'midwife:stand']) };
+  }
+  if (moment === 'wedding') {
+    if (!life.family.spouse) return null;
+    const others = [{ id: 'spouse', who: picture(life.family.spouse), pose: 'together' }, ...draw(['priest'])];
+    return { place: 'chapel', hero: heroOf(life, { pose: 'together' }), others, couple: ['hero', 'spouse'] };
+  }
+  const child = findPerson(life, cast.child);
+  if (!child?.partner) return null;
+  const pair = [{ id: 'child', who: picture(child), pose: 'together' }, { id: 'partner', who: picture(child.partner), pose: 'together' }];
+  return { place: 'chapel', others: [...pair, ...draw(['priest'])], couple: ['child', 'partner'] };
+}
+
 export function sceneFor(life, content) {
   const { age, phase, result } = life;
   const scene = {
@@ -110,14 +130,18 @@ export function sceneFor(life, content) {
   };
   const draw = (ids, cast) => ids.map((id) => figureOf(life, content, id, cast)).filter(Boolean);
 
-  if (phase === 'birth') {
-    return age > 0 ? { ...scene, place: 'graveyard', others: draw(['mound']) }
-      : { ...scene, place: 'home', hero: null, others: draw(['guardian:cradle', 'midwife']) };
-  }
+  if (phase === 'birth' && !age) return { ...scene, place: 'home', hero: null, others: draw(['guardian:cradle', 'midwife']) };
+  // Those whom the dust takes walk away, and nobody digs a grave for them.
+  const grave = (taken, older = []) => (taken ? { others: draw(['tracks']) } : { place: 'graveyard', others: draw(['mound', ...older]) });
+  const { ancestors, generation } = life.lineage;
+  // An heir begins where the one before them lies.
+  const begins = generation > 1 && life.log.length === 1;
+  if (phase === 'birth' || (phase === 'actions' && begins)) return { ...scene, ...grave(ancestors.at(-1)?.taken) };
   if (phase === 'dead') {
-    // Those whom the dust takes walk away, and nobody digs a grave for them.
-    return life.death.pallor ? { ...scene, hero: heroOf(life, { pose: 'walkA' }) }
-      : { ...scene, place: 'graveyard', hero: null, others: draw(['mound']) };
+    // The last of a lineage lies among the others, and nobody comes to light the lantern.
+    const last = !heirsOf(life).length;
+    const older = last ? ancestors.filter(({ taken }) => !taken).slice(-GRAVES).map(() => 'stone') : [];
+    return { ...scene, dusk: last ? DUSK : 0, hero: null, ...grave(life.death.pallor, older) };
   }
   if (phase === 'actions') return scene;
 
@@ -131,6 +155,8 @@ export function sceneFor(life, content) {
     if (!event) return { ...scene, place: result.fatal?.pallor ? 'hill' : result.fatal ? 'home' : 'market' };
   }
   scene.place = event.place;
+  const day = from.moment && celebration(life, from, draw);
+  if (day) return { ...scene, ...day };
   if (phase === 'fight') {
     const { id } = currentFoe(life, content, event);
     const stance = life.fight.stage === 'mercy' ? beaten(id) : FOES[id].moves[life.fight.moves[0]];

@@ -488,13 +488,20 @@ export function chooseOption(previous, content, index) {
     lines: [tell(life, content, killed ? outcome.death.text : wording(outcome, variant))],
     changes,
     notes,
-  }, { death: outcome.death, stageBefore });
+  }, { death: outcome.death, stageBefore, moment: momentIn(outcome) });
   life.result.pages = newPages(previous, life);
   return life;
 }
 
+// The great days of a family have a picture of their own.
+function momentIn({ family = {} }) {
+  if (family.marry) return 'wedding';
+  if (family.weds) return 'child_wedding';
+  return family.birth !== undefined ? 'newborn' : undefined;
+}
+
 // Closes an event: writes the result, the chronicle, and the death if there is one.
-function finish(life, content, result, { death, stageBefore, story = result.lines, spared }) {
+function finish(life, content, result, { death, stageBefore, story = result.lines, spared, moment }) {
   const title = tell(life, content, currentEvent(life, content).title);
   const pallor = life.stats.corruption >= 100;
   record(life, `${result.choice}. ${story.join(' ')}`, title);
@@ -514,6 +521,7 @@ function finish(life, content, result, { death, stageBefore, story = result.line
     cast: life.current.cast,
     foe: life.fight && currentFoe(life, content, currentEvent(life, content)).id,
     ...(spared !== undefined && { spared }),
+    ...(moment && !fatal && { moment }),
   };
   life.result = { title, ...result, notices: stageNotice(life, content, stageBefore), fatal, from };
   life.current = null;

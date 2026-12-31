@@ -2,7 +2,7 @@
 
 import { effectiveStat, statInfo } from '../engine/stats.js';
 import { currentEvent, eventText, listActions, listChoices, previewAction, previewUpkeep, tell } from '../engine/life.js';
-import { heirsOf } from '../engine/lineage.js';
+import { heirsOf, yearOf } from '../engine/lineage.js';
 import { changeList, deadlyMark, h, oddsBar, signed } from './dom.js';
 import { icon } from './icons.js';
 import { movesAllowed, rollBar, runRoll } from './roll.js';
@@ -18,6 +18,7 @@ import { createVillagePanel } from './village-panel.js';
 import { isSearchOpen, notebookPages, pageCards } from './notebook.js';
 import { sceneFor } from './scene/cast.js';
 import { createDuel } from './scene/duel.js';
+import { createMoments, momentOf } from './scene/moments.js';
 
 // The game itself stands in the middle, under the thumb.
 const TABS = [
@@ -28,7 +29,7 @@ const HUD = ['health', 'sanity', 'corruption', 'gold'];
 const DOUBLE_TAP_GUARD = 250;
 const ROLL_TIME = 1500;
 const FIGHT_ROLL_TIME = 700;
-const LONGEST_ROUND = 5000; // a page in the background gets no frames
+const LONGEST_PLAY = 5000; // a page in the background gets no frames
 const ENDINGS = { won: 'Victoire', calmed: 'Victoire', fled: 'Tu t’échappes', yielded: 'Fin du combat' };
 const BRANCH_NAMES = { success: 'Réussite', failure: 'Échec' };
 const BRANCH_MARKS = { success: 'tick', failure: 'cross' }; // when there is no room for these names
@@ -64,7 +65,9 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
   let shownAt = 0;
   let toldFor = null; // the moment whose cards have been read
   let skipRoll = null; // ends at once what is being played
+  let playedAt = 0;
   const duel = createDuel(scene, showHit);
+  const moments = createMoments(scene);
 
   function openPanel(id) {
     root.dataset.panel = id;
@@ -78,8 +81,21 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
 
   // Ignores the second half of a double tap, which would hit the next screen.
   const guarded = (action) => () => {
-    if (!skipRoll && performance.now() - shownAt > DOUBLE_TAP_GUARD) action();
+    if (performance.now() - Math.max(shownAt, skipRoll ? playedAt : 0) <= DOUBLE_TAP_GUARD) return;
+    if (skipRoll) skipRoll();
+    else action();
   };
+
+  // While something is played, one touch or one key calls `skip`. Answers what to call at the end.
+  function playing(skip) {
+    skipRoll = skip;
+    playedAt = performance.now();
+    const guard = setTimeout(skip, LONGEST_PLAY);
+    return () => {
+      clearTimeout(guard);
+      if (skipRoll === skip) skipRoll = null;
+    };
+  }
 
   function createVital(id) {
     const info = statInfo(content, id);
@@ -355,6 +371,39 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
     setTimeout(() => hit.remove(), 900);
   }
 
+  // The new year, over the night that goes by, and the new age.
+  function markYear() {
+    who.classList.add('is-new');
+    const mark = h('p', { class: 'year-mark', 'aria-hidden': 'true' }, `An ${yearOf(life)}`);
+    stage.append(mark);
+    setTimeout(() => mark.remove(), 900);
+    return mark;
+  }
+
+  // Shows the next moment of the life. What deserves it is played in the picture, while the
+  // words are already there to be read; then come the cards. One touch goes to the end.
+  async function arrive(next, { panel = 'life', moves = true } = {}) {
+    const moment = moves && panel === 'life' && movesAllowed() ? momentOf(life, next) : null;
+    if (!moment) {
+      update(next, panel);
+      tellCards();
+      return;
+    }
+    let hurried = false;
+    const over = playing(() => {
+      hurried = true;
+      scene.motion.skip();
+    });
+    if (life && root.dataset.panel === 'life') await moments.nightFalls(moment);
+    update(next, panel);
+    const mark = moment === 'year' && markYear();
+    if (hurried) scene.clear();
+    else await moments.play(moment, next);
+    over();
+    if (hurried && mark) mark.remove();
+    if (life === next) tellCards();
+  }
+
   // The cursor, then the blows. One touch skips both.
   async function playRound(option, next) {
     if (!movesAllowed()) return;
@@ -364,12 +413,10 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
       await playRoll(option, next.roll, () => { hurried = true; });
     }
     if (hurried) return;
-    const guard = setTimeout(() => scene.motion.skip(), LONGEST_ROUND);
-    skipRoll = () => scene.motion.skip();
+    const over = playing(() => scene.motion.skip());
     for (const button of story.querySelectorAll('.choice')) button.disabled = true;
     await duel.play({ ...roundOf(life, option, next), next: sceneFor(next, content) });
-    clearTimeout(guard);
-    skipRoll = null;
+    over();
   }
 
   const rollHead = (choice, { chance }) => h('div', { class: 'roll-head' }, h('h2', {}, choice), h('b', {}, `${chance} %`));
@@ -387,15 +434,15 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
       list.replaceWith(h('div', { class: 'roll-place', style: { height: `${height}px` } }, head, bar));
     } else fillStory([head, bar, h('div', { class: 'roll-stakes' }, option.branches.map(branchLine))]);
     const { done, finish } = runRoll(bar, drawn, fighting ? FIGHT_ROLL_TIME : ROLL_TIME);
-    skipRoll = () => {
+    const over = playing(() => {
       onSkip();
       finish();
-    };
+    });
     await done;
-    skipRoll = null;
+    over();
   }
   root.addEventListener('pointerdown', () => {
-    if (skipRoll && performance.now() - shownAt > DOUBLE_TAP_GUARD) skipRoll();
+    if (skipRoll && performance.now() - playedAt > DOUBLE_TAP_GUARD) skipRoll();
   });
 
   // ---------- other panels ----------
@@ -442,6 +489,7 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
 
   function update(next, panel) {
     life = next;
+    who.classList.remove('is-new');
     shownAt = performance.now();
     if (life.phase === 'fight') {
       plates.show(life, viewFight(life, content));
@@ -462,7 +510,6 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
     fillStory(STORIES[life.phase]());
     openPanel(panel);
     scene.show({ ...scenery, quiet: 0.5 });
-    tellCards();
   }
 
   root.addEventListener('app-key', ({ detail }) => {
@@ -473,7 +520,7 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
     (target ?? story.querySelectorAll('[data-choice]')[detail - 1])?.click();
   });
 
-  return { element: root, stage, update, playRoll, playRound };
+  return { element: root, stage, arrive, playRoll, playRound };
 }
 
 function credits() {

@@ -25,7 +25,7 @@ Le jeu est alors sur http://localhost:8000.
 | `data/` | Tous les textes et les réglages, en JSON (`quest.json` raconte la fin de l'enquête : ne l'ouvre pas si tu joues) |
 | `js/engine/` | Les règles du jeu, sans rien savoir de l'affichage |
 | `js/ui/` | Les écrans |
-| `js/ui/scene/` | Les images : lieux, personnages, objets, animaux, adversaires et leurs coups |
+| `js/ui/scene/` | Les images : lieux, personnages, objets, animaux, adversaires et leurs coups, grands moments (`moments.js`) |
 | `tests/` | Les tests automatiques |
 | `tools/` | La simulation de vies et les essais dans un vrai navigateur |
 

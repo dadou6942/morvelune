@@ -46,3 +46,19 @@ export function withFamily(life, childAges = [4]) {
   family.siblings = [person({ gender: 'female', age: 25, bond: 20 })];
   return copy;
 }
+
+const FRAME = 30;
+
+// Runs what `play` starts, frame after frame, and says how long it took.
+export async function run(motion, play) {
+  let over = false;
+  let time = 0;
+  const done = play().then(() => { over = true; });
+  while (!over && time < 20000) {
+    motion.step(time, 40);
+    time += FRAME;
+    await new Promise(setImmediate);
+  }
+  await done;
+  return time;
+}

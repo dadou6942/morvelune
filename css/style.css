@@ -387,6 +387,12 @@ dialog::backdrop { background: rgb(18 26 33 / 0.84); }
 .hit.is-you { color: var(--blood); }
 @keyframes rise { 60% { opacity: 1; } to { opacity: 0; translate: -50% calc(-100% - 1.75rem); } }
 
+/* A year goes by: its number in the dark, and the age that has changed. */
+.year-mark { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; margin: 0; padding-top: calc(var(--clear) + 1.75rem); color: var(--dust); font: 600 2.25rem/1 var(--display); text-shadow: 0 2px 0 var(--deep), 0 0 8px var(--deep); pointer-events: none; animation: year 0.9s ease-out forwards; }
+@keyframes year { from { opacity: 0; } 20%, 50% { opacity: 1; } to { opacity: 0; } }
+.life-top.is-new .life-age { animation: new-age 1.6s ease-out; }
+@keyframes new-age { 20%, 60% { color: var(--coin); } }
+
 /* Two who fight need room: here the words are the first to give way. */
 .life[data-phase="fight"] { --scene: 42%; }
 .life[data-phase="fight"][data-fit="1"] { --scene: 34%; }
