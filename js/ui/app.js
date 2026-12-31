@@ -90,12 +90,12 @@ export function startApp(root, content) {
     commitDraw(next, drawn ? option : { ...option, check: null });
   }
 
-  function showLife({ panel = 'life' } = {}) {
+  function showLife(options) {
     if (!lifeScreen.element.isConnected) {
       lifeScreen.stage.prepend(canvas);
       root.replaceChildren(lifeScreen.element);
     }
-    lifeScreen.update(life, panel);
+    lifeScreen.arrive(life, options);
   }
 
   function describeLife() {
@@ -114,7 +114,7 @@ export function startApp(root, content) {
         h('p', { class: 'title-line' }, 'La lune est morte il y a trois cents ans. Depuis, sa poussière tombe sur le royaume.'),
         broken === true && h('p', { class: 'title-line' }, 'La vie enregistrée dans ce navigateur est abîmée. Une nouvelle vie la remplacera.'),
         h('div', { class: 'title-buttons' },
-          life && h('button', { class: 'button is-main', onclick: () => showLife() },
+          life && h('button', { class: 'button is-main', onclick: () => showLife({ moves: false }) },
             life.phase !== 'dead' ? 'Reprendre cette vie' : isOver() ? 'Relire cette vie' : 'Choisir un héritier', h('small', {}, describeLife())),
           h('button', { class: `button ${life ? '' : 'is-main'}`, onclick: startCreation }, 'Commencer une nouvelle vie'),
           h('button', { class: 'button', onclick: importLife }, 'Importer une vie')))));
@@ -162,7 +162,7 @@ export function startApp(root, content) {
         toast(IMPORT_ERRORS[result.error]);
         return;
       }
-      if (await mayReplaceLife('Remplacer cette vie ?', 'Remplacer')) commit(result.life);
+      if (await mayReplaceLife('Remplacer cette vie ?', 'Remplacer')) commit(result.life, { moves: false });
     });
     input.click();
   }

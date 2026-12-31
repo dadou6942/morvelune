@@ -119,6 +119,7 @@ function remember(life, heir) {
   const { name, gender, race } = life.character;
   return {
     name, gender, race, born: life.born, age: life.age, epitaph: life.death.epitaph, job: life.job, guild: life.guild?.rank ?? null,
+    ...(life.death.pallor && { taken: true }), // by the dust, so there is no grave
     children: life.family.people.filter((p) => p.parent === null)
       .map((p) => ({ name: p.name, gender: p.gender, age: p.age, state: p.state, heir: p === heir })),
   };

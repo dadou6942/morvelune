@@ -146,6 +146,25 @@ const fightLives = async (change = () => {}) => {
   return saves;
 };
 
+// Lives just before a great moment.
+const greatDays = async () => {
+  const { adult, content, withFamily } = await import('../tests/helpers.js');
+  const { chooseOption, proceed, withEvent } = await import('../js/engine/life.js');
+  const { serializeLife } = await import('../js/engine/save.js');
+  const someone = (ages) => {
+    const life = withFamily(adult({ name: 'Wilhelmine Morne', gender: 'female' }), ages);
+    life.gear.weapon = { id: 'axe', kills: 12, bearers: ['Wilhelmine'] };
+    return life;
+  };
+  const year = chooseOption(withEvent(someone([8]), content, 'dust_tax'), content, 0);
+  const alone = someone([]);
+  alone.family.spouse = null;
+  const last = structuredClone(year);
+  last.family.people[0].age = 19;
+  last.result.fatal = { epitaph: 'Morte de froid.', pallor: false };
+  return { year: serializeLife(year), wedding: serializeLife(withEvent(alone, content, 'matchmaking')), death: serializeLife(proceed(last, content)) };
+};
+
 const goOut = async (page) => {
   await page.waitForTimeout(260);
   await page.locator('[data-village]').click();
@@ -315,10 +334,78 @@ const checks = {
     await button(page, /Reprendre cette vie/).click();
     await page.waitForTimeout(400);
     await button(page, /^Frapper/).click();
-    await page.waitForTimeout(150);
+    await page.waitForTimeout(300);
     await page.locator('.stage').click();
     await page.locator('.story [data-choice]').first().waitFor({ timeout: 400 });
     assert.deepEqual(await plates(), await inSave());
+    return page;
+  },
+
+  async 'a year goes by, a wedding and an heir, seen in the picture'(browser, address) {
+    const { year, wedding, death } = await greatDays();
+    const page = await openWith(browser, address, { ...SAFARI, reducedMotion: 'no-preference' }, year);
+    const picture = () => page.locator('.stage canvas').evaluate((canvas) => {
+      const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+      return data.reduce((sum, value, index) => (index % 4 === 3 ? sum : sum + value), 0) / data.length;
+    });
+    const resume = async (text) => {
+      await page.evaluate((save) => localStorage.setItem('morvelune.life', save), text);
+      await page.reload();
+      await button(page, /Reprendre cette vie|Choisir un héritier/).click();
+      await page.waitForTimeout(300);
+    };
+    await button(page, /Reprendre cette vie/).click();
+    await page.waitForTimeout(300);
+    const day = await picture();
+    const { age } = await savedLife(page);
+    await page.locator('[data-continue]').click();
+    await page.waitForTimeout(420);
+    assert.ok(await picture() < day / 2, 'no night goes by');
+    assert.match(await page.locator('.year-mark').textContent(), /^An \d+$/);
+    assert.match(await page.locator('.life-age').textContent(), new RegExp(`^${age + 1}.ans`));
+    assert.ok(await page.locator('.story [data-choice]').first().isVisible(), 'the words wait for the picture');
+    await shot(page, 'safari-year');
+    await page.waitForTimeout(1200);
+    assert.equal(await page.locator('.year-mark').count(), 0);
+    const spring = await picture();
+    assert.ok(spring > 10, 'the night stays');
+    await assertOneScreen(page, 'after a year');
+
+    // Nothing is played again when one comes back to a life.
+    await page.reload();
+    await button(page, /Reprendre cette vie/).click();
+    await page.waitForTimeout(150);
+    assert.equal(await page.locator('.year-mark').count(), 0);
+    assert.ok(Math.abs(await picture() - spring) < 6, 'a night goes by when one comes back');
+
+    // One touch ends what is played, and presses no button.
+    await resume(year);
+    await page.locator('[data-continue]').click();
+    await page.waitForTimeout(450);
+    await page.locator('.stage').click();
+    await page.waitForTimeout(160);
+    assert.ok(await picture() > spring / 2, 'the night goes on');
+    assert.equal(await page.locator('.year-mark').count(), 0);
+    assert.equal((await savedLife(page)).phase, 'actions');
+
+    await resume(wedding);
+    await page.locator('.story [data-choice]').nth(1).click();
+    await page.waitForTimeout(1300);
+    await shot(page, 'safari-wedding');
+    assert.equal((await savedLife(page)).result.from.moment, 'wedding');
+    await page.waitForTimeout(900);
+    await assertOneScreen(page, 'at a wedding');
+
+    // The cards wait until the picture has been seen.
+    await resume(death);
+    await button(page, 'Choisir ton héritier').click();
+    await page.waitForTimeout(300);
+    await page.locator('.heirs .relative').first().click();
+    await button(page, /^Continuer avec/).click();
+    await page.waitForTimeout(900);
+    assert.equal(await page.locator('dialog[open]').count(), 0);
+    await shot(page, 'safari-heir');
+    await page.locator('dialog[open]').waitFor({ timeout: 3000 });
     return page;
   },
 

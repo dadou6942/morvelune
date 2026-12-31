@@ -104,6 +104,8 @@ export const POSES = {
   // moments when nothing threatens
   inspect: pose({ lean: 4, head: 18, armF: [26, 100], armB: [16, 88], weapon: 0, legF: [7, 2], legB: [-7, -8] }),
   lookup: pose({ lean: -7, head: -22, armF: [20, 80], armB: [-6, 4], weapon: -90, legF: [7, 2], legB: [-7, -8] }),
+  present: pose({ lean: -4, head: -10, armF: [70, 122], armB: [66, 118], weapon: 0, legF: [5, 2], legB: [-5, -6] }),
+  together: pose({ lean: 2, head: 4, armF: [58, 82], armB: [-6, 4], weapon: 62, legF: [7, 2], legB: [-7, -8] }),
   // blows, at the moment they land
   grab: pose({ lean: 20, armF: [84, 92], armB: [76, 98], weapon: 20, legF: [40, 4], legB: [-32, -44], x: 8 }),
   bash: pose({ lean: 30, armF: [16, 60], armB: [40, 80], weapon: 40, legF: [44, 4], legB: [-38, -52], x: 10 }),

@@ -1,28 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { adult, content, situation, withFamily } from './helpers.js';
+import { adult, content, run, situation, withFamily } from './helpers.js';
 import { chooseInFight, chooseOption, currentEvent, fightOptions, listChoices, withEvent } from '../js/engine/life.js';
 import { roundOf } from '../js/ui/fight-panel.js';
 import { sceneFor } from '../js/ui/scene/cast.js';
 import { createDuel } from '../js/ui/scene/duel.js';
 import { FOES } from '../js/ui/scene/foes.js';
 import { Motion } from '../js/ui/scene/motion.js';
-
-const FRAME = 30;
-
-// Runs what `play` starts, frame after frame, and says how long it took.
-async function run(motion, play) {
-  let over = false;
-  let time = 0;
-  const done = play().then(() => { over = true; });
-  while (!over && time < 20000) {
-    motion.step(time, 40);
-    time += FRAME;
-    await new Promise(setImmediate);
-  }
-  await done;
-  return time;
-}
 
 // Two who fight, without a canvas: poses are kept by name.
 function fakeStage({ hero, others: [foe] }) {

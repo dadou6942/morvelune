@@ -86,7 +86,8 @@ function isFatalNote(value) {
 // Lives saved before the pictures came do not say where an outcome took place.
 const isOrigin = (value, content) => value === undefined
   || (isObject(value) && hasId(content.events, value.eventId) && isObject(value.cast) && (value.foe === null || hasId(content.foes, value.foe))
-    && ['undefined', 'boolean'].includes(typeof value.spared));
+    && ['undefined', 'boolean'].includes(typeof value.spared)
+    && [undefined, 'wedding', 'child_wedding', 'newborn'].includes(value.moment));
 
 function isResult(value, content) {
   return isObject(value)
@@ -178,7 +179,7 @@ function isAncestor(value, content) {
   return isObject(value)
     && isText(value.name) && isGender(value.gender) && hasId(content.races, value.race)
     && Number.isInteger(value.born) && isAge(value.age) && isText(value.epitaph) && isJob(value.job, content)
-    && (value.guild === null || isRank(value.guild, content))
+    && (value.guild === null || isRank(value.guild, content)) && [undefined, true].includes(value.taken)
     && isListOf(value.children, (child) => isObject(child) && isText(child.name) && isGender(child.gender)
       && isAge(child.age) && isText(child.state));
 }
