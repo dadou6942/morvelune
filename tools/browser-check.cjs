@@ -478,7 +478,7 @@ const checks = {
     await button(page, /Reprendre cette vie/).click();
     await openTab(page, 'Chronique');
     await page.locator('[data-view="notebook"]').click();
-    await page.getByText('aucun indice sur 12').waitFor();
+    await page.getByText('aucun des 12 indices').waitFor();
     for (const index of [0, 11]) await page.locator('.clue').nth(index).click();
     await page.getByRole('heading', { name: 'Un indice manque ici' }).waitFor();
     assert.equal(await page.locator('[data-search]').count(), 0);
@@ -553,7 +553,7 @@ const checks = {
       await readCards(page);
       await openTab(page, 'Chronique');
       await page.locator('[data-view="notebook"]').click();
-      await page.getByText('aucun indice sur 12').waitFor();
+      await page.getByText('aucun des 12 indices').waitFor();
       await openTab(page, 'Vie');
       await step(page);
       await assertFits(page);

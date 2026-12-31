@@ -71,7 +71,9 @@ export function notebookPages(life, content, { onSearch, onResize }) {
 
   return [
     h('h2', {}, quest.title),
-    h('p', { class: 'soft' }, `Ta famille a trouvé ${clues.length ? clueCount(clues.length) : 'aucun indice'} sur ${quest.clues.length}${generation > 1 ? `, en ${generation} générations` : ''}.`),
+    h('p', { class: 'soft' }, clues.length
+      ? `Ta famille a trouvé ${clueCount(clues.length)} sur ${quest.clues.length}${generation > 1 ? `, en ${generation} générations` : ''}.`
+      : `Ta famille n'a encore trouvé aucun des ${quest.clues.length} indices.`),
     h('div', { class: 'clues' }, quest.clues.map(tile)),
     recall,
     box,
