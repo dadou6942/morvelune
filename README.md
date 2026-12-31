@@ -25,7 +25,7 @@ Le jeu est alors sur http://localhost:8000.
 | `data/` | Tous les textes et les réglages, en JSON (`quest.json` raconte la fin de l'enquête : ne l'ouvre pas si tu joues) |
 | `js/engine/` | Les règles du jeu, sans rien savoir de l'affichage |
 | `js/ui/` | Les écrans |
-| `js/ui/scene/` | Les images : lieux, personnages, objets, animaux |
+| `js/ui/scene/` | Les images : lieux, personnages, objets, animaux, adversaires et leurs coups |
 | `tests/` | Les tests automatiques |
 | `tools/` | La simulation de vies et les essais dans un vrai navigateur |
 
@@ -57,7 +57,7 @@ Les événements sont dans `data/events/` : enfance, âge adulte, famille, chass
 }
 ```
 
-- `place` est le lieu de l'image (la liste est dans `js/ui/scene/cast.js`). `with` dit qui et quoi l'on y voit, trois au plus : un habitant ou un adversaire de `folk.js`, un objet ou un animal de `props.js`, ou un rôle de la famille (`spouse`, `child`…). `"monk:fall"` impose une pose.
+- `place` est le lieu de l'image (la liste est dans `js/ui/scene/cast.js`). `with` dit qui et quoi l'on y voit, trois au plus : un habitant de `folk.js`, un adversaire de `foes.js`, un objet ou un animal de `props.js`, ou un rôle de la famille (`spouse`, `child`…). `"monk:fall"` impose une pose.
 - `{Écrasé|Écrasée}` s'accorde au genre du personnage. `{guardian}` et `{elder}` désignent l'adulte et l'aïeule de sa famille d'origine.
 - La chance de réussite vaut 50 + statistique − difficulté, entre 5 et 95 %.
 - `requires` limite un événement ou un choix (âge, statistiques, race, origine). `needsGold` est le prix à avoir en poche.
@@ -88,7 +88,7 @@ Un événement de famille appelle des proches avec `cast`. Il n'arrive que si qu
 
 ## Ajouter un combat
 
-Un résultat qui contient `fight` lance un combat au lieu de terminer l'événement. Les adversaires sont dans `data/foes.json`, les armes et armures dans `data/weapons.json` et `data/armours.json`, les règles et les phrases communes dans `data/combat.json`.
+Un résultat qui contient `fight` lance un combat au lieu de terminer l'événement. Les adversaires sont dans `data/foes.json`, les armes et armures dans `data/weapons.json` et `data/armours.json`, les règles et les phrases communes dans `data/combat.json`. Le dessin de chaque adversaire est dans `js/ui/scene/foes.js` : une pose d'attente et un coup pour chaque attaque, dans le même ordre que dans `data/foes.json`.
 
 ```json
 {

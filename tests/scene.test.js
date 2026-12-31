@@ -1,10 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { adult, content, newLife, withFamily } from './helpers.js';
-import { chooseInFight, chooseOption, currentEvent, listChoices, withEvent } from '../js/engine/life.js';
+import { chooseInFight, chooseOption, currentEvent, fightOptions, listChoices, withEvent } from '../js/engine/life.js';
 import { parseSave, serializeLife } from '../js/engine/save.js';
 import { isKnown, PLACES, sceneFor } from '../js/ui/scene/cast.js';
-import { FOES, FOLK } from '../js/ui/scene/folk.js';
+import { FOES } from '../js/ui/scene/foes.js';
+import { FOLK } from '../js/ui/scene/folk.js';
+import { BEAST_POSES } from '../js/ui/scene/beast.js';
 import { makeFigure, POSES, WEAPONS } from '../js/ui/scene/figure.js';
 import { OUTDOORS } from '../js/ui/scene/outdoors.js';
 import { INDOORS } from '../js/ui/scene/indoors.js';
@@ -42,6 +44,19 @@ test('every foe, weapon and armour of the game is drawn', () => {
   const plain = makeFigure({ name: 'Aldric' })(POSES.stand).pixels;
   for (const { id } of content.armours) {
     assert.notDeepEqual(makeFigure({ name: 'Aldric', armour: id })(POSES.stand).pixels, plain, id);
+  }
+});
+
+test('every blow of a foe is drawn before it lands, and what does no harm has no blow', () => {
+  for (const { id, moves } of content.foes) {
+    const { beast, down, moves: drawn } = FOES[id];
+    const poses = beast ? BEAST_POSES : POSES;
+    assert.equal(drawn.length, moves.length, id);
+    assert.ok(down in poses, id);
+    drawn.forEach(({ pose, blow, weapon = 'fists' }, index) => {
+      assert.ok(pose in poses && weapon in WEAPONS, `${id} ${index}: ${pose}`);
+      assert.equal(blow in poses, moves[index].harm > 0, `${id} ${index}: ${blow}`);
+    });
   }
 });
 
@@ -85,11 +100,32 @@ test('a fight shows its foe, with the weapon in hand', () => {
   for (let round = 0; life.phase === 'fight' && round < 200; round += 1) {
     const { place, hero, others } = sceneFor(life, content);
     assert.deepEqual([place, hero.slung, others.map(({ id }) => id)], ['wood', false, ['bandit']]);
+    const { stage, moves } = life.fight;
+    assert.equal(others[0].pose, stage === 'round' ? FOES.bandit.moves[moves[0]].pose : FOES.bandit.down);
     life.stats.health = 100;
     life = chooseInFight(life, content, 0);
   }
   assert.equal(life.phase, 'outcome');
   assert.equal(sceneFor(life, content).place, 'wood');
+});
+
+test('mercy is seen in the picture, and stays so once saved', () => {
+  let life = withEvent(armed(), content, 'hanged_wood');
+  life = chooseOption(life, content, listChoices(life, content, currentEvent(life, content)).find(({ branches }) => branches[0].foe).index);
+  for (let round = 0; life.fight.stage === 'round' && round < 200; round += 1) {
+    life.stats.health = 100;
+    life = chooseInFight(life, content, 0);
+  }
+  assert.equal(life.fight.stage, 'mercy');
+  const seen = fightOptions(life, content).map(({ index }) => {
+    const after = parseSave(serializeLife(chooseInFight(life, content, index)), content).life;
+    return `${after.gear.weapon.kills > life.gear.weapon.kills ? 'killed' : 'spared'}: ${sceneFor(after, content).others[0].pose}`;
+  });
+  assert.deepEqual([...new Set(seen)].sort(), ['killed: fall', 'spared: weary']);
+
+  const broken = chooseInFight(life, content, 0);
+  broken.result.from.spared = 'maybe';
+  assert.equal(parseSave(serializeLife(broken), content).error, 'invalid');
 });
 
 test('relatives are drawn from the family, whatever part they play', () => {

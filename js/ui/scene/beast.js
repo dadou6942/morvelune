@@ -18,6 +18,7 @@ KINDS.sow.spots = true;
 export const BEAST_POSES = {
   guard: { dip: 0, neck: 0, step: 0, x: 0, y: 0, turn: 0, jaw: 0 },
   charge: { dip: 3, neck: 5, step: 0.8, x: -2, y: 1, turn: 0, jaw: 0 },
+  prowl: { dip: 1, neck: 3, step: 0.5, x: 0, y: 0, turn: 0, jaw: 1 },
   strike: { dip: -2, neck: 1, step: -1, x: 14, y: -2, turn: 0, jaw: 1 },
   hurt: { dip: -3, neck: -3, step: 0.4, x: -6, y: 0, turn: 0, jaw: 1 },
   rest: { dip: 1, neck: 8, step: 0.1, x: 0, y: 0, turn: 0, jaw: 0 },

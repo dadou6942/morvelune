@@ -277,6 +277,7 @@ function countKill(life) {
 
 // Plays one option on `life`. Returns null while the fight goes on, or { ending, lines, story }:
 // `lines` for the screen, which has shown the rest, and `story` for the chronicle.
+// `spared` tells what became of a foe who begged for mercy.
 export function playFightOption(life, content, event, index, tell) {
   const { fight } = life;
   const foe = currentFoe(life, content, event);
@@ -293,7 +294,7 @@ export function playFightOption(life, content, event, index, tell) {
     promise(life, outcome);
     if (kills) countKill(life);
     const lines = [tell(life, content, outcome.text), tell(life, content, spec.win.text)];
-    return { ending: 'won', lines, story: [tell(life, content, foe.fall), ...lines] };
+    return { ending: 'won', spared: !kills, lines, story: [tell(life, content, foe.fall), ...lines] };
   }
 
   const { way, check } = roundOptions(life, content, event)[index];

@@ -1,10 +1,9 @@
-// The people one meets, and the foes: who they are, what they hold and how they stand.
-// Events name them in their "with" list. Original artwork made for this game.
+// The people one meets: who they are, what they hold and how they stand. Events name them in their "with" list. Original artwork made for this game.
 
-const BLACK = '#2a3238';
-const person = (who, pose = 'stand', weapon = 'fists') => ({ who, pose, weapon });
-const man = (name, age, look = {}, more = {}) => ({ name, age, gender: 'male', look: { beard: false, bald: false, ...look }, ...more });
-const woman = (name, age, look = {}, more = {}) => ({ name, age, gender: 'female', look, ...more });
+export const BLACK = '#2a3238';
+export const person = (who, pose = 'stand', weapon = 'fists') => ({ who, pose, weapon });
+export const man = (name, age, look = {}, more = {}) => ({ name, age, gender: 'male', look: { beard: false, bald: false, ...look }, ...more });
+export const woman = (name, age, look = {}, more = {}) => ({ name, age, gender: 'female', look, ...more });
 
 export const FOLK = {
   // the village
@@ -88,35 +87,4 @@ export const FOLK = {
   saint: person(man('Orvin', 70, { cloth: '#e3e6de', skin: '#e3e6de', trousers: '#cfd4cc', boots: '#cfd4cc', bald: true, ribs: true }, { dead: true })),
   pale_customer: person(man('Silvere', 55, { cloth: BLACK, long: true, helm: 'topper' }, { dead: true }), 'hold', 'purse'),
   elder_dead: person(woman('Mahaut', 71, { cloth: '#54636d', long: true }, { dead: true }), 'sit'),
-};
-
-// Those one fights. `sibling` is drawn from the family instead.
-export const FOES = {
-  stray_dog: { beast: 'stray_dog' },
-  sow: { beast: 'sow' },
-  chalk_giant: person({ name: 'Geant', look: { build: 'giant', dusty: true, short: true, skin: '#c3c9c1', cloth: '#b5bcb6', trousers: '#a3aca9', boots: '#8a969b' } }, 'guard'),
-  old_baudry: person(man('Baudry', 64, { cloth: '#7a6248', beard: true, build: 'orc', skin: '#c9b8a4' }, { dead: true }), 'guard', 'stool'),
-  dead_shovel: person(man('Mort', 44, { ribs: true, bald: true, cloth: '#6b6354', trousers: '#4f4b44' }, { dead: true }), 'guard', 'spade'),
-  dead_bride: person(woman('Blanche', 24, { cloth: '#d8d4c6', long: true, helm: 'veil', hair: '#5a4238' }, { dead: true }), 'reach'),
-  drowned: person(man('Noel', 41, { skin: '#6f8f94', cloth: '#35525c', trousers: '#2a3f47', longHair: true, hair: '#2f463f', wet: true }, { dead: true }), 'guard'),
-  headsman: person(man('Bourreau', 45, { cloth: '#4a3a36', helm: 'sack', build: 'orc', trousers: BLACK }, { dead: true }), 'guard', 'axe'),
-  ice_knight: person(man('Chevalier', 38, { plume: '#cfe4ea', shield: '#46586b' }, { dead: true, armour: 'frozen' }), 'guard', 'ice_sword'),
-  bandit: person(man('Bandit', 32, { helm: 'hood', hood: '#6a5a46', cloth: '#7a4d3e', cloak: '#54463a', beard: true, hair: '#3d2f2c', skin: '#d0a98c' }), 'guard', 'cudgel'),
-  servant: person(man('Valet', 30, { plume: '#6a5a78' }, { armour: 'plate' }), 'guard', 'sword'),
-  butcher: person(man('Boucher', 46, { build: 'orc', apron: '#c9b0a0', cloth: '#8a4a44', bald: true, beard: true, hair: '#3d2f2c' }), 'guard', 'cleaver'),
-  brother: person(man('Aine', 27, { cloth: '#a89c82', trousers: '#5d4836', hair: '#c69a5a' }), 'guard'),
-  wrestler: person(man('Lutteur', 35, { build: 'orc', cloth: '#d0a98c', skin: '#d0a98c', trousers: '#8a4a44', bald: true, beard: true, hair: '#3d2f2c' }), 'guard'),
-  duellist: person(man('Duelliste', 44, { cloth: BLACK, cloak: '#54415c', helm: 'feather', beard: true, hair: '#3d2f2c' }), 'guard', 'rapier'),
-  avenger: person(woman('Vengeresse', 23, { cloth: '#8a5a52', short: true, hair: '#a86a42' }), 'guard', 'axe'),
-  sibling: person(man('Frere', 35), 'guard', 'poker'),
-  highwayman: person(man('Chef', 43, { cloth: '#54483c', cloak: '#6b6354', helm: 'feather', hood: '#8a4a44', beard: true, build: 'orc', hair: '#3d2f2c' }), 'guard', 'cudgel'),
-  pikeman: person(man('Piquier', 29, { helm: 'kettle' }, { armour: 'padded' }), 'guard', 'spear'),
-  fallen_soldier: person(man('Soldat', 26, { arrow: true, helm: 'kettle' }, { dead: true, armour: 'old_mail' }), 'guard', 'rusty_sword'),
-  barefoot_tanner: person(man('Tanneur', 49, { apron: '#5d4836', cloth: '#8a806b', boots: '#93a59f', bald: true }, { dead: true }), 'guard', 'knife'),
-  dead_sergeant: person(man('Sergent', 51, { cloth: '#8a4a44', helm: 'kettle', beard: true, shield: '#54636d' }, { dead: true }), 'guard', 'sword'),
-  dead_dean: person(man('Doyen', 82, { cloth: BLACK, long: true, helm: 'hat', hood: '#1f272d', beard: true, hair: '#cfd4cc' }, { dead: true }), 'guard', 'spade'),
-  dead_ploughman: person(man('Laboureur', 48, { cloth: '#86795a', helm: 'hat', hood: '#a8935c' }, { dead: true }), 'guard', 'fork'),
-  old_king: person(man('Roi', 78, { cloth: '#6a4a72', long: true, cloak: '#8a4a44', helm: 'crown', beard: true, hair: '#e3e6de' }, { dead: true }), 'guard', 'sceptre'),
-  hill_sentinel: person(woman('Sentinelle', 28, { helm: 'kettle', cloak: '#46586b' }, { dead: true, armour: 'mail' }), 'guard', 'spear'),
-  first_digger: person(man('Fossoyeur', 57, { cloth: '#3f4a52', long: true, helm: 'hood', hood: '#2f3e49', ribs: true }, { dead: true }), 'guard', 'spade'),
 };

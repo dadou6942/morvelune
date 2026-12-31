@@ -10,13 +10,14 @@ import { showCards } from './cards.js';
 import { createFitter } from './fit.js';
 import { raceName } from './creation.js';
 import { shareEffects } from './effects.js';
-import { fightStory, fightVerdict, foeLines, openingWords, roundBranches } from './fight-panel.js';
+import { createPlates, fightStory, fightVerdict, foeLines, openingWords, roundBranches, roundOf, viewFight } from './fight-panel.js';
 import { createFamilyPanel, heirChoice, lineageEnd, personLines, years } from './family-panel.js';
 import { portrait } from './portrait.js';
 import { pallorRules, sheetPanel } from './sheet-panel.js';
 import { createVillagePanel } from './village-panel.js';
 import { isSearchOpen, notebookPages, pageCards } from './notebook.js';
 import { sceneFor } from './scene/cast.js';
+import { createDuel } from './scene/duel.js';
 
 // The game itself stands in the middle, under the thumb.
 const TABS = [
@@ -26,13 +27,16 @@ const TABS = [
 const HUD = ['health', 'sanity', 'corruption', 'gold'];
 const DOUBLE_TAP_GUARD = 250;
 const ROLL_TIME = 1500;
-const FIGHT_ROLL_TIME = 850;
+const FIGHT_ROLL_TIME = 700;
+const LONGEST_ROUND = 5000; // a page in the background gets no frames
 const ENDINGS = { won: 'Victoire', calmed: 'Victoire', fled: 'Tu t’échappes', yielded: 'Fin du combat' };
 const BRANCH_NAMES = { success: 'Réussite', failure: 'Échec' };
+const BRANCH_MARKS = { success: 'tick', failure: 'cross' }; // when there is no room for these names
 
 export function createLifeScreen({ content, canvas, scene, handlers }) {
   const who = h('header', { class: 'life-top' });
   const stage = h('div', { class: 'stage' }, canvas, who);
+  const plates = createPlates();
   const story = h('section', { class: 'story', tabindex: -1, 'aria-label': 'Vie' });
   const family = createFamilyPanel({ content, handlers, onResize: () => fit() });
   const village = createVillagePanel({ content, handlers, onLeave: () => openPanel('life') });
@@ -59,7 +63,8 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
   let chronicleView = 'life'; // or 'notebook'
   let shownAt = 0;
   let toldFor = null; // the moment whose cards have been read
-  let skipRoll = null;
+  let skipRoll = null; // ends at once what is being played
+  const duel = createDuel(scene, showHit);
 
   function openPanel(id) {
     root.dataset.panel = id;
@@ -111,7 +116,9 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
       branch.sequel && h('span', { class: 'sequel' }, 'Aura des suites'),
     ].filter(Boolean);
     if (!name && !shown.length) return null;
-    return h('span', { class: `branch ${name ? 'is-named' : ''}` },
+    const mark = life.phase === 'fight' && BRANCH_MARKS[branch.kind];
+    return h('span', { class: `branch ${name ? 'is-named' : ''} is-${branch.kind}` },
+      mark && icon(mark, 'branch-mark'),
       name && h('span', { class: 'branch-name' }, name),
       h('span', { class: 'branch-body' }, shown.length ? shown : changeList(content, [])));
   }
@@ -339,22 +346,51 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
 
   // ---------- the draw ----------
 
+  // Words that rise above whoever has just been hit, or missed.
+  function showHit({ side, text, harm = 0 }) {
+    plates.lose(side, harm);
+    const { left, top } = scene.spotOf(side === 'you' ? scene.hero : scene.foe);
+    const hit = h('span', { class: `hit is-${side}`, 'aria-hidden': 'true', style: { left: `${left * 100}%`, top: `${Math.max(0.2, top) * 100}%` } }, text);
+    stage.append(hit);
+    setTimeout(() => hit.remove(), 900);
+  }
+
+  // The cursor, then the blows. One touch skips both.
+  async function playRound(option, next) {
+    if (!movesAllowed()) return;
+    let hurried = false;
+    if (option.check) {
+      duel.ready(option.way);
+      await playRoll(option, next.roll, () => { hurried = true; });
+    }
+    if (hurried) return;
+    const guard = setTimeout(() => scene.motion.skip(), LONGEST_ROUND);
+    skipRoll = () => scene.motion.skip();
+    for (const button of story.querySelectorAll('.choice')) button.disabled = true;
+    await duel.play({ ...roundOf(life, option, next), next: sceneFor(next, content) });
+    clearTimeout(guard);
+    skipRoll = null;
+  }
+
   const rollHead = (choice, { chance }) => h('div', { class: 'roll-head' }, h('h2', {}, choice), h('b', {}, `${chance} %`));
 
   // Shows the number drawn before what comes of it. `option` is what was chosen on the current screen.
-  async function playRoll(option, { chance, drawn }) {
+  async function playRoll(option, { chance, drawn }, onSkip = () => {}) {
     if (!movesAllowed()) return;
     if (root.dataset.panel !== 'life') openPanel('life');
     const bar = rollBar(chance, 0);
     const fighting = life.phase === 'fight';
     const list = story.querySelector('.choice-list');
-    const parts = [rollHead(option.text, { chance }), bar, h('div', { class: 'roll-stakes' }, option.branches.map(branchLine))];
-    if (fighting) {
+    const head = rollHead(option.text, { chance });
+    if (fighting) { // what is at stake has just been read, and the picture must keep its size
       const { height } = list.getBoundingClientRect();
-      list.replaceWith(h('div', { class: 'roll-place', style: { 'min-height': `${height}px` } }, parts));
-    } else fillStory(parts);
+      list.replaceWith(h('div', { class: 'roll-place', style: { height: `${height}px` } }, head, bar));
+    } else fillStory([head, bar, h('div', { class: 'roll-stakes' }, option.branches.map(branchLine))]);
     const { done, finish } = runRoll(bar, drawn, fighting ? FIGHT_ROLL_TIME : ROLL_TIME);
-    skipRoll = finish;
+    skipRoll = () => {
+      onSkip();
+      finish();
+    };
     await done;
     skipRoll = null;
   }
@@ -407,9 +443,14 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
   function update(next, panel) {
     life = next;
     shownAt = performance.now();
-    who.replaceChildren(
-      h('p', { class: 'life-name' }, life.character.name), ' ',
-      h('p', { class: 'life-age' }, life.age > 0 && years(life.age)));
+    if (life.phase === 'fight') {
+      plates.show(life, viewFight(life, content));
+      who.replaceChildren(plates.element);
+    } else {
+      who.replaceChildren(
+        h('p', { class: 'life-name' }, life.character.name), ' ',
+        h('p', { class: 'life-age' }, life.age > 0 && years(life.age)));
+    }
     HUD.forEach((id, index) => vitals[index].update(life.stats[id]));
     family.update(life);
     panels.sheet.replaceChildren(...sheetPanel(life, content, fit));
@@ -432,7 +473,7 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
     (target ?? story.querySelectorAll('[data-choice]')[detail - 1])?.click();
   });
 
-  return { element: root, stage, update, playRoll };
+  return { element: root, stage, update, playRoll, playRound };
 }
 
 function credits() {
