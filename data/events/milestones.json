@@ -4,6 +4,8 @@
     "stage": "matchmaking",
     "repeat": 1,
     "title": "Trois partis",
+    "place": "market",
+    "with": ["suitorA", "suitorB", "suitorC"],
     "cast": {
       "suitorA": { "ages": [2, 10], "bond": [28, 40], "income": [0, 1], "dowry": [12, 20] },
       "suitorB": { "ages": [-3, 5], "bond": [40, 52], "income": [2, 3], "dowry": [0, 5] },
@@ -64,6 +66,8 @@
     "stage": "birth",
     "repeat": 1,
     "title": "Une naissance",
+    "place": "home",
+    "with": ["midwife:cradle", "spouse"],
     "cast": { "newborn": {} },
     "texts": [
       "{newborn:Ton fils est né|Ta fille est née} cette nuit, après quinze heures de travail. Tout le monde a survécu. La sage-femme demande 2 pièces et un nom.",
@@ -119,6 +123,8 @@
     "stage": "school",
     "repeat": 1,
     "title": "Que va apprendre {child} ?",
+    "place": "home",
+    "with": ["child"],
     "cast": { "child": {} },
     "texts": [
       "{child} a {childAge}. C'est l'âge où l'on choisit ce qu'un enfant va apprendre. Il faut décider avant l'hiver.",
@@ -178,6 +184,8 @@
     "stage": "danger",
     "repeat": 4,
     "title": "La fièvre {de child}",
+    "place": "home",
+    "with": ["child:weary", "doctor"],
     "cast": { "child": { "age": [1, 6] } },
     "text": "{child} a de la fièvre depuis hier. {child:Il|Elle} a joué dans la poussière pendant que tu travaillais. Le médecin demande 10 pièces.",
     "choices": [
@@ -238,6 +246,8 @@
     "stage": "danger",
     "repeat": 5,
     "title": "Le trou dans la glace",
+    "place": "river",
+    "with": ["hole", "girl"],
     "cast": { "child": { "age": [5, 12] } },
     "text": "{child} joue sur l'étang gelé avec d'autres enfants. Tu entends un craquement, puis des cris. Quand tu arrives, il y a un trou dans la glace, et {child} n'est pas sur le bord.",
     "choices": [
@@ -297,6 +307,8 @@
     "stage": "danger",
     "repeat": 5,
     "title": "{child} n'est pas {child:rentré|rentrée}",
+    "place": "hill",
+    "with": ["goats"],
     "cast": { "child": { "age": [5, 12] } },
     "text": "La tempête de poussière s'est levée dans l'après-midi. {child} gardait les chèvres sur la colline. Les chèvres viennent de rentrer, toutes seules.",
     "choices": [
@@ -348,6 +360,8 @@
     "stage": "danger",
     "repeat": 6,
     "title": "{child} marche la nuit",
+    "place": "doorstep",
+    "with": ["child"],
     "cast": { "child": { "age": [6, 12] } },
     "text": "Depuis une semaine, {child} se lève la nuit et marche vers les collines, les yeux ouverts. Les malades de la Pâleur partent comme ça, et on ne les revoit pas.",
     "choices": [
@@ -399,6 +413,8 @@
     "stage": "danger",
     "repeat": 5,
     "title": "La morsure",
+    "place": "doorstep",
+    "with": ["child", "white_dog"],
     "cast": { "child": { "age": [2, 9] } },
     "text": "Un chien blanc a mordu {child} à la jambe. C'est un chien malade de la Pâleur, et la plaie devient blanche aussi.",
     "choices": [

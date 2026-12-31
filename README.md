@@ -24,7 +24,8 @@ Le jeu est alors sur http://localhost:8000.
 |---|---|
 | `data/` | Tous les textes et les réglages, en JSON (`quest.json` raconte la fin de l'enquête : ne l'ouvre pas si tu joues) |
 | `js/engine/` | Les règles du jeu, sans rien savoir de l'affichage |
-| `js/ui/` | Les écrans et le décor |
+| `js/ui/` | Les écrans |
+| `js/ui/scene/` | Les images : lieux, personnages, objets, animaux |
 | `tests/` | Les tests automatiques |
 | `tools/` | La simulation de vies et les essais dans un vrai navigateur |
 
@@ -36,6 +37,8 @@ Les événements sont dans `data/events/` : enfance, âge adulte, famille, chass
 {
   "id": "new_bell",
   "title": "La nouvelle cloche",
+  "place": "market",
+  "with": ["priest", "bell"],
   "requires": { "age": [16, 60], "stats": { "reputation": { "min": 10 } } },
   "text": "Le village a acheté une cloche. Il faut la hisser en haut du clocher.",
   "choices": [
@@ -54,6 +57,7 @@ Les événements sont dans `data/events/` : enfance, âge adulte, famille, chass
 }
 ```
 
+- `place` est le lieu de l'image (la liste est dans `js/ui/scene/cast.js`). `with` dit qui et quoi l'on y voit, trois au plus : un habitant ou un adversaire de `folk.js`, un objet ou un animal de `props.js`, ou un rôle de la famille (`spouse`, `child`…). `"monk:fall"` impose une pose.
 - `{Écrasé|Écrasée}` s'accorde au genre du personnage. `{guardian}` et `{elder}` désignent l'adulte et l'aïeule de sa famille d'origine.
 - La chance de réussite vaut 50 + statistique − difficulté, entre 5 et 95 %.
 - `requires` limite un événement ou un choix (âge, statistiques, race, origine). `needsGold` est le prix à avoir en poche.
@@ -128,6 +132,6 @@ npm run simulate
 
 ## Crédits
 
-- Décor en pixel art : original, dessiné par le code du jeu.
+- Lieux, personnages, objets et icônes en pixel art : originaux, dessinés par le code du jeu.
 - [Grenze Gotisch](https://github.com/Omnibus-Type/Grenze-Gotisch), Omnibus-Type, licence OFL (`fonts/OFL-GrenzeGotisch.txt`).
 - [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans), Juan Pablo del Peral pour Huerta Tipográfica, licence OFL (`fonts/OFL-AlegreyaSans.txt`).

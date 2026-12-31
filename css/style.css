@@ -316,7 +316,7 @@ dialog::backdrop { background: rgb(18 26 33 / 0.84); }
 .stage { container-type: size; position: relative; flex: 1 0 var(--scene); min-height: 0; overflow: hidden; background: var(--deep); }
 .stage .scene { position: absolute; inset: 0; height: 100%; }
 @container (max-height: 3.9rem) { .stage .scene { display: none; } }
-.life-top { position: relative; padding: calc(var(--clear) + 0.6rem) var(--side) 0; }
+.life-top { position: relative; padding: calc(var(--clear) + 0.6rem) var(--side) 0.9rem; background: linear-gradient(rgb(20 28 35 / 0.7), rgb(20 28 35 / 0.35) 60%, transparent); text-shadow: 0 1px 2px var(--deep), 0 0 6px var(--deep); }
 .life-name { overflow: hidden; font-family: var(--display); font-size: 1.5rem; font-weight: 600; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
 .life-age { flex: none; line-height: 1.2; white-space: nowrap; }
 

@@ -2,6 +2,8 @@
   {
     "id": "buyer_returns",
     "title": "L'acheteur",
+    "place": "doorstep",
+    "with": ["merchant"],
     "text": "Un marchand frappe à ta porte avec un vieux contrat. Dans ton enfance, un soir de marché, tu t'es {vendu|vendue} à lui pour 8 pièces. Il vient te chercher.",
     "heirText": "Un marchand frappe à ta porte avec un vieux contrat. Dans son enfance, {parent} s'est {parent:vendu|vendue} à lui pour 8 pièces. Comme {parent:il|elle} est {parent:mort|morte} avant d'avoir travaillé, le marchand vient te chercher à sa place.",
     "choices": [
@@ -45,6 +47,8 @@
   {
     "id": "well_calls",
     "title": "La voix est revenue",
+    "place": "doorstep",
+    "with": ["well"],
     "text": "En tirant de l'eau, tu reconnais la voix du puits de ton enfance. C'est pourtant un autre puits, dans un autre village. « Tu avais promis de revenir, dit-elle. Je t'ai {cherché|cherchée} partout. »",
     "heirText": "En tirant de l'eau, tu entends une voix au fond du puits. « {Parent} avait promis de revenir me voir, dit-elle. Tu as la même voix. »",
     "choices": [
@@ -84,6 +88,8 @@
   {
     "id": "saint_assembled",
     "title": "Le saint se relève",
+    "place": "market",
+    "with": ["saint", "monk"],
     "text": "Avec les os que tu lui vendais, le moine a reconstitué un squelette entier. Cette nuit, le squelette s'est levé. Il attend devant le temple et demande qui l'a déterré.",
     "heirText": "Avec les os que {parent} lui vendait, le moine a reconstitué un squelette entier. Cette nuit, le squelette s'est levé. Il attend devant le temple et demande qui l'a déterré.",
     "choices": [
@@ -131,6 +137,8 @@
   {
     "id": "own_funeral",
     "title": "Ton enterrement",
+    "place": "graveyard",
+    "with": ["coffin", "priest", "clerk"],
     "text": "Comme tu es {mort|morte} dans les registres, l'administration a organisé ton enterrement. Il a lieu jeudi. On te demande de venir, parce qu'il faut bien mettre quelqu'un dans le cercueil.",
     "choices": [
       {
@@ -164,6 +172,8 @@
   {
     "id": "shard_opens",
     "title": "Le morceau de lune est ouvert",
+    "place": "home",
+    "with": ["open_shard", "tracks"],
     "text": "Ce matin, le morceau de lune que tu gardais près du feu est ouvert en deux, comme un œuf. Il est vide. Des traces de petits pieds nus, toutes blanches, vont de la cheminée à la porte.",
     "heirText": "Ce matin, le morceau de lune que {parent} gardait près du feu est ouvert en deux, comme un œuf. Il est vide. Des traces de petits pieds nus, toutes blanches, vont de la cheminée à la porte.",
     "choices": [
@@ -204,6 +214,8 @@
   {
     "id": "avenger",
     "title": "La fille du mort",
+    "place": "doorstep",
+    "with": ["avenger"],
     "text": "Quelqu'un donne un grand coup de hache dans ta porte. C'est une jeune femme. Il y a des années, tu as tué son père alors qu'il se rendait. Elle était petite, et on lui a dit ton nom.",
     "heirText": "Quelqu'un donne un grand coup de hache dans ta porte. C'est une jeune femme. Il y a des années, {parent} a tué son père alors qu'il se rendait. Elle sait que {parent} est {parent:mort|morte}. Elle est venue quand même.",
     "choices": [
@@ -256,6 +268,8 @@
   {
     "id": "spared_returns",
     "title": "L'homme que tu as épargné",
+    "place": "doorstep",
+    "with": ["bailiff"],
     "text": "Un homme en manteau propre frappe à ta porte. Il y a des années, il t'a {attaqué|attaquée}, tu l'as battu et tu l'as laissé partir. Il est devenu percepteur. Il voudrait te remercier.",
     "heirText": "Un homme en manteau propre frappe à ta porte. Il y a des années, il a attaqué {parent}, qui l'a battu et l'a laissé partir. Il est devenu percepteur. Il voudrait remercier la famille.",
     "choices": [

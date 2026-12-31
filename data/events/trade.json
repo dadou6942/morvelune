@@ -4,6 +4,8 @@
     "stage": "road",
     "peril": "la neige ferme le col",
     "title": "Le col fermé",
+    "place": "road",
+    "with": ["cart"],
     "text": "La neige tombe trois semaines trop tôt. Le col est encore ouvert, mais on ne voit plus la route. Derrière toi, il y a une auberge pleine.",
     "choices": [
       {
@@ -47,6 +49,8 @@
     "stage": "road",
     "peril": "le chemin casse les roues",
     "title": "La roue cassée",
+    "place": "road",
+    "with": ["broken_cart", "carter"],
     "text": "La roue arrière casse au milieu de nulle part. La charrette penche, et la nuit tombe. Au loin, quelqu'un arrive avec une lanterne.",
     "choices": [
       {
@@ -91,6 +95,8 @@
     "stage": "road",
     "peril": "des bandits tiennent le pont",
     "title": "Les bandits du pont",
+    "place": "river",
+    "with": ["highwayman", "bandit", "fire"],
     "text": "Une chaîne barre le pont. Derrière, il y a trois bandits et un feu. Le plus grand t'explique que le pont est à eux depuis ce matin.",
     "choices": [
       {
@@ -145,6 +151,7 @@
     "stage": "road",
     "peril": "les aubergistes volent les marchands",
     "title": "Une auberge trop aimable",
+    "place": "tavern",
     "text": "L'aubergiste refuse que tu paies ta chambre. La soupe est excellente et le lit est propre. La clé de la remise, par contre, a disparu.",
     "choices": [
       {
@@ -190,6 +197,8 @@
     "stage": "road",
     "peril": "une tempête de poussière arrive",
     "title": "Le mur blanc",
+    "place": "road",
+    "with": ["cart"],
     "text": "Une tempête de poussière avance sur la plaine. C'est un mur blanc, haut comme un clocher. Tu as une bâche, et elle ne couvrira pas tout.",
     "choices": [
       {
@@ -233,6 +242,8 @@
     "stage": "road",
     "peril": "le chargement bouge la nuit",
     "title": "Des bruits dans la charrette",
+    "place": "road",
+    "with": ["cart", "horse"],
     "text": "Depuis deux nuits, le chargement tape contre le bois. Cette nuit, il tape en rythme. Le cheval refuse d'avancer.",
     "choices": [
       {
@@ -272,6 +283,8 @@
     "stage": "road",
     "peril": "la rivière est haute",
     "title": "Le gué",
+    "place": "river",
+    "with": ["cart"],
     "text": "La pluie a fait monter la rivière. Le gué se passe d'habitude avec de l'eau aux genoux. Ce matin, un arbre entier descend le courant.",
     "choices": [
       {
@@ -316,6 +329,8 @@
     "stage": "road",
     "peril": "deux seigneurs réclament un péage",
     "title": "Une route, deux seigneurs",
+    "place": "road",
+    "with": ["barrier", "soldier"],
     "text": "Deux seigneurs se disputent la route depuis vingt ans. Chacun a mis un péage, à dix pas l'un de l'autre. Chacun interdit de payer l'autre.",
     "choices": [
       {
@@ -356,6 +371,8 @@
     "stage": "road",
     "peril": "la route traverse un village affamé",
     "title": "Le village affamé",
+    "place": "market",
+    "with": ["old_woman:sit", "boy:sit", "neighbour:sit"],
     "text": "Tu traverses un village qui n'a plus rien à manger depuis un mois. Personne ne t'attaque. Les gens sont assis devant les portes et regardent passer ta charrette.",
     "choices": [
       {
@@ -394,6 +411,8 @@
     "id": "shop_fire",
     "stage": "adult",
     "title": "Le feu",
+    "place": "doorstep",
+    "with": ["blaze", "neighbour:hands"],
     "repeat": 12,
     "weight": 7,
     "requires": { "shop": 1 },
@@ -443,6 +462,8 @@
     "id": "shop_small_thief",
     "stage": "adult",
     "title": "La petite voleuse",
+    "place": "shop",
+    "with": ["thief_girl"],
     "requires": { "shop": 1 },
     "text": "Il manque un pain, une bougie ou une pomme tous les soirs. Tu te caches derrière le comptoir. C'est une fille d'environ huit ans, pieds nus dans la neige.",
     "choices": [
@@ -473,6 +494,8 @@
     "id": "shop_scales",
     "stage": "adult",
     "title": "L'inspecteur des balances",
+    "place": "shop",
+    "with": ["inspector"],
     "repeat": 9,
     "requires": { "shop": 1 },
     "text": "Un inspecteur vient vérifier tes balances. Il pose dessus un poids de sa poche, et l'aiguille penche. Il a l'air ravi.",
@@ -510,6 +533,8 @@
     "id": "shop_rival",
     "stage": "adult",
     "title": "La boutique d'en face",
+    "place": "market",
+    "with": ["rival"],
     "requires": { "shop": 1 },
     "text": "Un marchand de la ville ouvre juste en face de chez toi. Il vend la même chose que toi, une pièce moins cher. Il te salue tous les matins.",
     "choices": [
@@ -550,6 +575,8 @@
     "id": "shop_slate",
     "stage": "adult",
     "title": "L'ardoise",
+    "place": "shop",
+    "with": ["neighbour_woman:weary", "old_man"],
     "repeat": 15,
     "requires": { "shop": 1 },
     "text": "L'hiver est mauvais, et tout le village achète à crédit. Ton ardoise est pleine des deux côtés. Certains n'osent plus entrer.",
@@ -581,6 +608,8 @@
     "id": "shop_midnight",
     "stage": "adult",
     "title": "Le client de minuit",
+    "place": "shop",
+    "with": ["pale_customer"],
     "requires": { "shop": 1 },
     "text": "Tous les soirs, vers minuit, un homme pâle achète une bougie et repart vers le cimetière. Il paie avec de l'or très ancien. Ses mains sont pleines de terre.",
     "choices": [
@@ -621,6 +650,8 @@
     "id": "shop_share",
     "stage": "adult",
     "title": "Ta part, ma part",
+    "place": "shop",
+    "with": ["sibling"],
     "weight": 14,
     "requires": { "shop": 1, "heir": true, "age": [16, 120] },
     "cast": { "sibling": { "age": [16, 90] } },

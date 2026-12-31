@@ -2,6 +2,8 @@
   {
     "id": "old_road",
     "title": "La vieille route",
+    "place": "graveyard",
+    "with": ["digger"],
     "text": "En creusant des tombes derrière l'église, les hommes trouvent une route pavée. Elle date d'avant la mort de la lune, et elle est assez large pour quatre charrettes. Personne au village ne sait où elle mène.",
     "choices": [
       { "text": "La suivre une heure", "outcome": { "effects": { "cunning": 1 }, "clue": "road", "text": "Elle monte vers la colline. Tu passes une borne, puis une autre. Sur chacune, on a effacé le nom de la ville à coups de burin. Tu fais demi-tour avant la nuit." } },
@@ -12,6 +14,8 @@
   {
     "id": "moon_song",
     "title": "La chanson de la lune",
+    "place": "doorstep",
+    "with": ["linen", "old_woman"],
     "text": "Une vieille femme chante en étendant son linge. Sa chanson parle d'une lune toute ronde, qui éclairait assez pour rentrer chez soi sans lanterne. Elle la tient de sa grand-mère.",
     "choices": [
       { "text": "Apprendre la chanson", "outcome": { "effects": { "sanity": 2 }, "text": "Elle te la chante trois fois. Il manque le dernier couplet, parce que sa grand-mère n'a jamais voulu le lui apprendre." } },
@@ -22,6 +26,8 @@
   {
     "id": "elf_queue",
     "title": "Dans la file du boulanger",
+    "place": "shop",
+    "with": ["elf_woman", "baker"],
     "text": "Une Elfe de quatre cents ans attend derrière toi chez le boulanger. Elle était déjà adulte quand la lune est morte. Tu as le temps de lui poser une question.",
     "choices": [
       { "text": "Demander ce qu'elle a entendu", "outcome": { "effects": { "will": 1 }, "text": "Elle a entendu un grand craquement, puis plus rien pendant onze jours. Pendant ces onze jours, même les chiens n'ont pas aboyé." } },
@@ -32,6 +38,8 @@
   {
     "id": "dwarf_tunnel",
     "title": "Une galerie à visiter",
+    "place": "road",
+    "with": ["dwarf_guide", "neighbour"],
     "text": "Un Nain fait visiter une galerie aux gens du village. Sous terre, il n'y a pas de poussière, et on respire sans tousser. La visite coûte 1 pièce, et la file est longue.",
     "choices": [
       { "text": "Payer la visite", "needsGold": 1, "outcome": { "effects": { "gold": -1, "health": 3 }, "text": "Pendant une heure, tu respires à fond. En remontant, tu tousses de nouveau avant d'arriver à la route." } },
@@ -42,6 +50,8 @@
   {
     "id": "dust_man",
     "title": "Le bonhomme de poussière",
+    "place": "market",
+    "with": ["dust_man", "boy", "girl"],
     "text": "Les enfants du village ont construit un bonhomme avec la poussière de lune. Ils ont les mains grises jusqu'aux coudes, et ils rient. Aucun adulte ne les a vus.",
     "choices": [
       { "text": "Leur laver les mains", "outcome": { "effects": { "reputation": 2, "corruption": 1 }, "text": "Tu frottes leurs mains à l'eau chaude, un enfant après l'autre. Deux d'entre eux gardent les doigts gris." } },
@@ -52,6 +62,8 @@
   {
     "id": "king_portrait",
     "title": "Le portrait du roi",
+    "place": "doorstep",
+    "with": ["rider", "horse"],
     "text": "Un cavalier distribue le portrait du nouveau roi. Chaque maison doit l'accrocher au mur. C'est le même dessin que pour l'ancien roi, avec une moustache en plus.",
     "choices": [
       { "text": "L'accrocher au-dessus de la table", "outcome": { "effects": { "reputation": 1 }, "text": "Le bailli passe vérifier dans la semaine. Il écrit ton nom dans la liste des bonnes maisons." } },
@@ -62,6 +74,8 @@
   {
     "id": "night_watch",
     "title": "Veiller un mort",
+    "place": "chapel",
+    "with": ["bier", "priest"],
     "text": "Un homme sans famille est mort dans la rue. Le prêtre cherche quelqu'un pour passer la nuit à côté du corps, au cas où il se relèverait.",
     "choices": [
       { "text": "Veiller jusqu'au matin", "outcome": { "effects": { "will": 2, "sanity": -1 }, "text": "Vers trois heures, sa main bouge. Tu appelles le prêtre, qui lui attache les poignets. On l'enterre à l'aube." } },
@@ -72,6 +86,8 @@
   {
     "id": "thawed_pilgrims",
     "title": "Six pèlerins",
+    "place": "road",
+    "with": ["monk:fall", "old_woman:fall", "bearer"],
     "text": "Au dégel, on retrouve six pèlerins au bord de la route du col. Ils sont morts de froid en décembre, serrés les uns contre les autres. Il faut les descendre au village.",
     "choices": [
       { "text": "Aider à les porter", "outcome": { "effects": { "strength": 1, "reputation": 1 }, "text": "Vous faites trois voyages. Le dernier corps est celui d'une fille de douze ans. Tu la portes {tout seul|toute seule} jusqu'au cimetière." } },
@@ -82,6 +98,8 @@
   {
     "id": "moon_glass",
     "title": "Le verre de lune",
+    "place": "shop",
+    "with": ["glazier"],
     "text": "Un verrier fabrique des vitres avec de la poussière de lune. La nuit, elles brillent un peu. Il cherche quelqu'un pour tamiser la poussière pendant une semaine.",
     "choices": [
       { "text": "Tamiser toute la semaine", "outcome": { "effects": { "gold": 4, "corruption": 2 }, "text": "Tu travailles avec un linge mouillé sur la bouche. Le soir, tu craches gris." } },
@@ -92,6 +110,8 @@
   {
     "id": "moon_prayers",
     "title": "Ceux qui prient la lune",
+    "place": "field",
+    "with": ["neighbour:kneel", "widow:kneel", "old_woman:kneel"],
     "text": "Derrière le moulin, une douzaine de voisins prient la lune en cachette. Ils pensent qu'elle n'est pas morte, seulement malade. L'un d'eux t'a {vu|vue}.",
     "choices": [
       { "text": "Prier avec eux", "outcome": { "effects": { "sanity": 3, "corruption": 1 }, "text": "Vous restez à genoux dehors jusqu'à minuit. La poussière vous tombe sur les épaules, et personne ne la secoue." } },
@@ -102,6 +122,8 @@
   {
     "id": "grey_remedy",
     "title": "Le remède contre la Pâleur",
+    "place": "market",
+    "with": ["quack"],
     "text": "Un marchand vend une poudre qui guérit la Pâleur en trois jours. Il en vend beaucoup. Il a lui-même les oreilles toutes grises.",
     "choices": [
       { "text": "En acheter un sachet", "needsGold": 2, "outcome": { "effects": { "gold": -2, "corruption": -1 }, "text": "C'est du charbon avec un peu de menthe. Tu en prends pendant trois jours, et tu tousses un peu moins." } },
@@ -117,6 +139,8 @@
   {
     "id": "footprints",
     "title": "Des pas autour de la maison",
+    "place": "doorstep",
+    "with": ["tracks"],
     "text": "Ce matin, il y a des traces de pieds nus autour de ta maison. Quelqu'un en a fait le tour plusieurs fois et s'est arrêté devant chaque fenêtre.",
     "choices": [
       {
@@ -132,6 +156,8 @@
   {
     "id": "army_letter",
     "title": "Une lettre pour la voisine",
+    "place": "doorstep",
+    "with": ["neighbour_woman:weary"],
     "text": "Ta voisine ne sait pas lire. Elle te tend une lettre de l'armée et te demande ce qu'elle dit. Son fils est mort à la guerre contre la lune, en tombant d'une échelle.",
     "choices": [
       { "text": "Lui lire la lettre", "outcome": { "effects": { "will": 1, "reputation": 1 }, "text": "Elle t'écoute jusqu'au bout sans bouger. Elle te demande ensuite de relire la ligne où il y a le nom de son fils." } },
@@ -142,6 +168,8 @@
   {
     "id": "moon_game",
     "title": "Un jeu d'enfants",
+    "place": "market",
+    "with": ["boy", "girl", "big_boy"],
     "text": "Devant le temple, des enfants jouent à tuer la lune. L'un fait le roi, un autre fait le boucher. Il leur manque quelqu'un pour faire la lune.",
     "choices": [
       { "text": "Faire la lune", "outcome": { "effects": { "sanity": 3 }, "text": "Tu montes sur un seau. Le boucher te tue avec un bâton, et tous les enfants tombent par terre : ils font la poussière." } },
@@ -152,6 +180,8 @@
   {
     "id": "hangman_helper",
     "title": "L'aide du bourreau",
+    "place": "market",
+    "with": ["hangman", "gallows"],
     "requires": { "age": [18, 120] },
     "text": "L'aide du bourreau est malade, et il y a un faussaire à pendre à midi. Le bourreau frappe à ta porte. Il paie 4 pièces pour la journée.",
     "choices": [
@@ -163,6 +193,8 @@
   {
     "id": "torn_register",
     "title": "Le registre du temple",
+    "place": "crypt",
+    "with": ["priest"],
     "text": "Tu aides le prêtre à vider la cave du temple. Vous trouvez le registre de l'année où la lune est morte. Les pages de l'automne ont été arrachées.",
     "choices": [
       { "text": "Lire les pages qui restent", "outcome": { "effects": { "cunning": 2 }, "clue": "ladder", "text": "L'été est ordinaire : des baptêmes, un vol de poules, un procès pour un mur. La dernière ligne note que le roi a commandé une échelle de neuf cents pieds." } },
@@ -173,6 +205,8 @@
   {
     "id": "blind_man",
     "title": "L'aveugle",
+    "place": "road",
+    "with": ["blind_man"],
     "requires": { "ending": false },
     "text": "Un aveugle te demande de lui décrire la lune. Il a perdu la vue à deux ans, et les gens lui répondent toujours autre chose.",
     "choices": [
@@ -184,6 +218,8 @@
   {
     "id": "dead_mans_sale",
     "title": "Les affaires du voisin",
+    "place": "doorstep",
+    "with": ["chest", "neighbour_woman", "neighbour"],
     "text": "Ton voisin est mort sans enfants, et on vend ses affaires devant sa porte. Il reste une couverture, un miroir et des meubles à sortir.",
     "choices": [
       { "text": "Acheter la couverture", "needsGold": 2, "outcome": { "effects": { "gold": -2, "health": 4 }, "text": "Elle sent le chien et la fumée. Tu dors au chaud tout l'hiver." } },
@@ -194,6 +230,8 @@
   {
     "id": "under_ice",
     "title": "Sous la glace",
+    "place": "river",
+    "with": ["neighbour:point"],
     "text": "Le fleuve a gelé en une nuit. Sous la glace, on voit un cheval, une charrette et deux personnes assises dessus. Elles étaient en route pour le marché.",
     "choices": [
       { "text": "Aider à casser la glace", "outcome": { "effects": { "strength": 1, "reputation": 1 }, "text": "Il faut deux jours pour les sortir. C'était un couple de potiers, et on les enterre dans la même tombe." } },
@@ -204,6 +242,8 @@
   {
     "id": "tax_mistake",
     "title": "L'erreur du percepteur",
+    "place": "doorstep",
+    "with": ["taxman"],
     "text": "Le percepteur s'est trompé dans son calcul. Il t'a rendu 4 pièces de trop, et il est déjà au bout de la rue.",
     "choices": [
       {
@@ -218,6 +258,8 @@
   {
     "id": "orc_bench",
     "title": "Le banc du vieil Orque",
+    "place": "doorstep",
+    "with": ["old_orc"],
     "text": "Un vieil Orque s'assoit chaque jour devant chez toi. Son ancêtre gardait la porte du palais la nuit où la lune est morte. Il le raconte à tout le monde, et plus personne ne l'écoute.",
     "choices": [
       { "text": "L'écouter jusqu'au bout", "outcome": { "effects": { "cunning": 1 }, "clue": "sack", "text": "Cette nuit-là, un homme est sorti du palais avec un sac trempé. Le garde lui a ouvert la porte, parce que l'homme avait un ordre du roi. Il a toujours juré que le sac bougeait." } },
@@ -228,6 +270,8 @@
   {
     "id": "fortune_teller",
     "title": "La diseuse d'avenir",
+    "place": "market",
+    "with": ["fair_teller"],
     "text": "À la foire, une femme lit l'avenir dans la poussière de lune. À côté d'elle, on peut gagner 3 pièces en lançant des fers à cheval.",
     "choices": [
       { "text": "Payer pour connaître ton avenir", "needsGold": 1, "outcome": { "effects": { "gold": -1, "sanity": 3 }, "text": "Elle voit une dispute, un voyage et une longue vieillesse. La dispute arrive le soir même, et tu te mets à croire au reste." } },
@@ -243,6 +287,8 @@
   {
     "id": "turnip_contest",
     "title": "Le concours de navets",
+    "place": "market",
+    "with": ["turnips", "pig"],
     "text": "Le village organise un concours du plus gros navet. Le gagnant reçoit un cochon. Tu en as un très gros cette année, et tu as aussi des cailloux.",
     "choices": [
       { "text": "Le présenter tel quel", "outcome": { "effects": { "reputation": 1 }, "text": "Tu finis troisième sur quatre. Tu passes l'après-midi à boire avec les perdants." } },
@@ -258,6 +304,8 @@
   {
     "id": "grey_bread",
     "title": "Le pain gris",
+    "place": "shop",
+    "with": ["baker"],
     "text": "La récolte est mauvaise, et le boulanger mélange de la poussière à sa farine. Le pain est gris et il craque sous les dents. Il n'y a rien d'autre à acheter au village.",
     "choices": [
       { "text": "En manger comme tout le monde", "outcome": { "effects": { "health": 1, "corruption": 2 }, "text": "On s'habitue au goût. Au printemps, le boulanger a perdu ses deux plus jeunes fils." } },
@@ -268,6 +316,8 @@
   {
     "id": "tavern_stories",
     "title": "Autour du feu",
+    "place": "tavern",
+    "with": ["old_woman:sit", "neighbour"],
     "text": "Un soir de tempête, vous êtes dix autour du feu de la taverne. Chacun raconte comment la lune est morte, et personne n'est d'accord.",
     "choices": [
       {
@@ -283,6 +333,8 @@
   {
     "id": "market_thief",
     "title": "Le petit voleur",
+    "place": "market",
+    "with": ["grey_boy"],
     "requires": { "stats": { "gold": { "min": 5 } } },
     "text": "Au marché, un enfant te vole 4 pièces et s'enfuit. Il court mal : une de ses jambes est grise jusqu'au genou.",
     "choices": [
@@ -299,6 +351,8 @@
   {
     "id": "ladder_dream",
     "title": "Toujours le même rêve",
+    "place": "hill",
+    "with": ["ladder"],
     "requires": { "stats": { "sanity": { "max": 55 } }, "ending": false },
     "text": "Depuis une semaine, tu fais le même rêve. Tu montes à une échelle très haute, dans le noir. En haut, quelqu'un te demande de ne pas faire de bruit.",
     "choices": [
@@ -315,6 +369,8 @@
   {
     "id": "spouse_wine",
     "title": "Une vieille bouteille",
+    "place": "home",
+    "with": ["spouse", "table"],
     "cast": { "spouse": {  } },
     "text": "{spouse} a trouvé une bouteille de vin derrière le tonneau de sel. Elle date d'avant votre mariage. Ce soir, il n'y a que vous deux à la maison.",
     "choices": [
@@ -326,6 +382,8 @@
   {
     "id": "milk_tooth",
     "title": "La dent {de child}",
+    "place": "home",
+    "with": ["child"],
     "cast": { "child": { "age": [5, 9] } },
     "text": "{child} a perdu une dent de lait. Au village, on les enterre, par peur qu'elles se relèvent comme les morts. {child} voudrait garder la sienne dans une boîte.",
     "choices": [
@@ -337,6 +395,8 @@
   {
     "id": "noisy_moon",
     "title": "{child} ne dort pas",
+    "place": "home",
+    "with": ["child"],
     "cast": { "child": { "age": [4, 10] } },
     "text": "La lune grince depuis le coucher du soleil. {child} ne dort pas et te demande si elle va tomber sur la maison.",
     "choices": [
@@ -348,6 +408,8 @@
   {
     "id": "attic_box",
     "title": "Une caisse au grenier",
+    "place": "home",
+    "with": ["chest"],
     "requires": { "heir": true },
     "text": "Au grenier, tu trouves une caisse qui appartenait à {parent}. Il y a dedans de vieux habits, un carnet et une mèche de cheveux.",
     "choices": [
@@ -359,6 +421,8 @@
   {
     "id": "childhood_friends",
     "title": "Les amis d'enfance",
+    "place": "graveyard",
+    "with": ["neighbour", "dead_man"],
     "requires": { "age": [50, 120] },
     "text": "Ce matin, tu comptes les amis avec qui tu jouais enfant. Ils étaient neuf. Un seul est encore en vie, et un autre s'est relevé du cimetière.",
     "choices": [
@@ -370,6 +434,8 @@
   {
     "id": "midwife_song",
     "title": "Le dernier couplet",
+    "place": "doorstep",
+    "with": ["midwife"],
     "requires": { "lacksClue": "song" },
     "text": "Une vieille sage-femme travaille chez tes voisins et chante pour passer le temps. C'est la chanson de la lune. Elle en connaît le dernier couplet, celui qu'on ne chante plus.",
     "choices": [
@@ -384,6 +450,8 @@
   {
     "id": "small_prints",
     "title": "Des traces devant ta porte",
+    "place": "doorstep",
+    "with": ["tracks"],
     "requires": { "lacksClue": "feet" },
     "text": "Ce matin, il y a des traces de pieds nus dans la poussière, devant ta porte. Elles sont très blanches et minuscules, comme celles d'un enfant de deux ans.",
     "choices": [
@@ -400,6 +468,8 @@
   {
     "id": "elf_confession",
     "title": "L'Elfe veut te parler",
+    "place": "home",
+    "with": ["elf_woman:weary"],
     "requires": { "lacksClue": "cry" },
     "text": "Une Elfe de quatre cents ans est en train de mourir, et elle te fait appeler. Elle dit qu'elle a menti toute sa vie sur les onze jours où le pays est resté silencieux.",
     "choices": [
