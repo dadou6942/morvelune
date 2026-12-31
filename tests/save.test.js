@@ -87,6 +87,40 @@ test('lives begun before trades existed go on, free to choose one', () => {
   }
 });
 
+test('lives begun before the brotherhood existed go on, with an empty notebook', () => {
+  const old = JSON.parse(readFileSync(new URL('./v4-saves.json', import.meta.url), 'utf8'));
+  for (const save of old) {
+    const { life, error } = parseSave(JSON.stringify(save), content);
+    assert.equal(error, undefined, save.life.phase);
+    for (const key of ['stats', 'log', 'job', 'shop', 'journey']) assert.deepEqual(life[key], save.life[key], key);
+    assert.equal(life.guild, null);
+    assert.deepEqual(life.lineage.notebook, { clues: [], step: 0, ending: null });
+    assert.ok(life.lineage.ancestors.every(({ guild }) => guild === null));
+    assert.deepEqual(parseSave(serializeLife(life), content).life, life);
+    if (life.phase === 'actions') assert.ok(chooseAction(life, content, 'rest').log.length > life.log.length);
+  }
+});
+
+test('doctored ranks and notebooks are refused', () => {
+  const parse = (change) => edited((data) => {
+    data.life.guild = { rank: 1, missions: 1, refusals: 0 };
+    data.life.lineage.notebook = { clues: [{ id: 'saw', by: 'Aldric', year: 331 }], step: 1, ending: null };
+    change(data.life);
+  }).error;
+  assert.equal(parse(() => {}), undefined);
+  for (const change of [
+    (life) => { life.guild.rank = 9; },
+    (life) => { life.guild.missions = -1; },
+    (life) => { delete life.guild; },
+    (life) => { life.lineage.notebook.clues[0].id = 'butter'; },
+    (life) => { life.lineage.notebook.clues.push(life.lineage.notebook.clues[0]); },
+    (life) => { life.lineage.notebook.clues[0].by = null; },
+    (life) => { life.lineage.notebook.step = 12; },
+    (life) => { life.lineage.notebook.ending = { id: 'happy', by: 'Aldric', year: 331 }; },
+    (life) => { delete life.lineage.notebook; },
+  ]) assert.equal(parse(change), 'invalid', String(change));
+});
+
 test('doctored fights and weapons are refused', () => {
   let life = adult();
   life.gear = { weapon: { id: 'axe', kills: 2, bearers: ['Aldric'] }, armour: { id: 'leather' } };

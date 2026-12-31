@@ -49,7 +49,7 @@ function assertEffects(effects = {}, where) {
 
 test('identifiers are unique', () => {
   for (const list of [content.events, content.races, content.origins, content.qualities, content.flaws, content.actions, content.quietYears, content.schools,
-    content.foes, content.weapons, content.armours, content.jobs, content.trade.deals]) {
+    content.foes, content.weapons, content.armours, content.jobs, content.trade.deals, content.quest.clues, content.quest.steps, content.quest.endings]) {
     const ids = list.map((item) => item.id);
     assert.equal(new Set(ids).size, ids.length);
   }
@@ -193,7 +193,7 @@ test('every fight is against someone, from sixteen on, and only the fight itself
     for (const fight of fightsOf(event)) {
       const foe = content.foes.find((item) => item.id === fight.foe);
       assert.ok(foe, `${event.id}: ${fight.foe}`);
-      assert.ok(event.sequel || ['hunt', 'road'].includes(event.stage) || event.requires.age[0] >= content.combat.minAge, event.id);
+      assert.ok(event.sequel || ['hunt', 'road', 'mission', 'quest'].includes(event.stage) || event.requires.age[0] >= content.combat.minAge, event.id);
       assert.ok(fight.win, event.id);
       if (foe.relative) assert.ok(event.cast[foe.relative].age[0] >= content.combat.minAge, event.id);
       for (const outcome of fightOutcomes(fight)) {
@@ -296,8 +296,9 @@ test('the market always has three journeys, each with a danger that exists', () 
 });
 
 test('every number, action, trade, journey and stage of the Pallor has its icon', () => {
-  const { stats, actions, jobs, trade, balance } = content;
-  for (const { id, name, icon } of [...stats, ...actions, ...jobs, ...trade.deals, ...balance.pallorStages]) {
+  const { stats, actions, jobs, trade, balance, quest } = content;
+  for (const { id, name, icon } of [...stats, ...actions, ...jobs, ...trade.deals, ...balance.pallorStages,
+    ...quest.clues, ...quest.steps, ...quest.endings]) {
     assert.ok(hasIcon(icon), `${id ?? name}: no icon named ${icon}`);
   }
 });
@@ -312,5 +313,69 @@ test('small scenes stay small, and cover every adult life', () => {
       assert.ok(outcome.effects || outcome.family, event.id);
       for (const [stat, delta] of Object.entries(outcome.effects ?? {})) assert.ok(Math.abs(delta) <= 5, `${event.id}: ${stat}`);
     }
+  }
+});
+
+const everyOutcome = (event) => [...event.choices.flatMap(outcomesOf), ...fightsOf(event).flatMap(fightOutcomes)];
+const inStage = (stage) => content.events.filter((event) => event.stage === stage);
+
+test('the brotherhood always has work, orders and registers to give', () => {
+  const { ranks } = content.guild;
+  assert.equal(ranks.length, 4);
+  ranks.forEach(({ name, perk, hunts, missions }, rank) => {
+    assert.ok(name && perk && hunts > (ranks[rank - 1]?.hunts ?? 0), name);
+    assert.equal(missions > 0, rank < ranks.length - 1, name);
+    const open = inStage('mission').filter((event) => event.requires.guild.rank <= rank);
+    assert.ok(open.length >= ranks.slice(0, rank + 1).reduce((sum, item) => sum + item.missions, 0), `${name}: not enough missions`);
+  });
+  for (const mission of inStage('mission')) {
+    assert.ok(mission.brief && mission.pay > 0 && Number.isInteger(mission.requires.guild.rank), mission.id);
+    assert.ok(everyOutcome(mission).filter(({ guild }) => guild === 'done').length >= 2, mission.id);
+    assert.ok(everyOutcome(mission).every(({ guild }) => guild === undefined || guild === 'done'), mission.id);
+  }
+  assert.ok(inStage('order').length >= 5);
+  for (const order of inStage('order')) {
+    for (const kind of ['done', 'refused']) assert.ok(everyOutcome(order).some(({ guild }) => guild === kind), `${order.id}: ${kind}`);
+  }
+  for (const event of content.events) {
+    if (everyOutcome(event).some(({ guild }) => guild)) assert.ok(event.requires.guild, `${event.id}: not for everybody`);
+  }
+});
+
+test('every clue can be found in several places, and enough of them by anyone', () => {
+  const { clues, steps } = content.quest;
+  assert.equal(clues.length, 12);
+  const sources = (id, stages) => content.events.filter((event) => event.clues.includes(id) && (!stages || stages.includes(event.stage)));
+  for (const { id, name, text, hint } of clues) {
+    assert.ok(name && text && hint, id);
+    assert.ok(sources(id).length >= 1, `${id}: nowhere`);
+  }
+  assert.ok(clues.filter(({ id }) => sources(id).length >= 2).length >= 6);
+  const forAnyone = clues.filter(({ id }) => sources(id, ['scene']).length);
+  assert.ok(forAnyone.length >= steps.at(-1).needs, `${forAnyone.length} clues without leaving the village`);
+  for (const event of content.events) event.clues.forEach((id) => assert.ok(clues.some((clue) => clue.id === id), `${event.id}: ${id}`));
+  assert.ok(inStage('town').every((event) => event.clues.length), 'a town is only worth telling for its clues');
+  assert.ok(inStage('archive').every((event) => event.clues.length));
+});
+
+test('every step of the long quest leads to the next, and the last one to an ending', () => {
+  const { steps, endings } = content.quest;
+  assert.equal(inStage('quest').length, steps.length);
+  steps.forEach(({ event: id, needs, found, known, leaving, text }, index) => {
+    const event = content.events.find((item) => item.id === id);
+    const last = index === steps.length - 1;
+    assert.equal(event.stage, 'quest', id);
+    assert.ok(text && leaving && needs >= (steps[index - 1]?.needs ?? 1), id);
+    assert.equal(Boolean(found && known), !last, id);
+    assert.equal(everyOutcome(event).filter(({ quest }) => quest === 'advance').length >= 3, !last, id);
+    // One may always come out of it alive, without paying nor deciding anything.
+    assert.ok(event.choices.some((choice) => !choice.requires && !choice.needsGold
+      && outcomesOf(choice).every((outcome) => !outcome.ending && !outcome.fight && !outcome.death)), id);
+  });
+  const reached = everyOutcome(content.events.find(({ id }) => id === steps.at(-1).event)).map(({ ending }) => ending).filter(Boolean);
+  assert.deepEqual(reached.sort(), endings.map(({ id }) => id).sort());
+  for (const { name, mark, text, yearly, income } of endings) assert.ok(name && mark && text && (yearly || income), name);
+  for (const { id, stage, choices } of content.events) {
+    if (stage !== 'quest') assert.ok(choices.flatMap(outcomesOf).every((outcome) => !outcome.quest && !outcome.ending), id);
   }
 });

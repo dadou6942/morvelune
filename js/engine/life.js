@@ -18,11 +18,13 @@ import {
   pallorStage,
   yearlyRule,
 } from './stats.js';
-import { drawEvent, drawOf, findEvent, meetsConditions } from './events.js';
+import { drawEvent, drawInTown, drawOf, findEvent, meetsConditions } from './events.js';
 import {
   applyFamily, canCast, castParts, familyGold, findPerson, newFamily, passFamilyYear, proposeNames,
 } from './family.js';
 import { newLineage, startHeirLife } from './lineage.js';
+import { joinGuild, missionFor, registerFor } from './guild.js';
+import { endingOf, newPages, nextStep } from './quest.js';
 import { newGear, weaponOf } from './gear.js';
 import { applyOutcome, promise, sketch } from './outcomes.js';
 import { atWork, countWork, perkOf, takeJob } from './jobs.js';
@@ -116,6 +118,7 @@ export function createLife(content, character, seed) {
     job: null,
     shop: null,
     journey: null,
+    guild: null,
     family: newFamily(character),
     lineage: newLineage(),
   };
@@ -131,10 +134,11 @@ export function createLife(content, character, seed) {
 
 // ---------------------------------------------------------------- the year
 
-// What a year costs in gold, once the family and the shop have brought their share. Below zero, it pays.
+// What a year costs in gold, once the family, the shop and an old secret have brought their share.
+// Below zero, it pays.
 function breadCost(life, content) {
   return Math.max(0, content.balance.upkeep.gold - yearlyRule(life, content, 'gold'))
-    - familyGold(life, content) - shopIncome(life, content);
+    - familyGold(life, content) - shopIncome(life, content) - (endingOf(life, content)?.income ?? 0);
 }
 
 // Bread, family, taxes, dust, sorrow and age. Returns what changed, and what killed, if anything did.
@@ -164,6 +168,8 @@ function runUpkeep(life, content) {
     sanity: upkeep.sanity + yearlyRule(life, content, 'sanity'),
     corruption: upkeep.corruption + yearlyRule(life, content, 'corruption'),
   }, 'exhaustion');
+  // Apart from the rest, so that nobody's traits change what the family was told.
+  step(endingOf(life, content)?.yearly, 'exhaustion');
 
   return { changes: mergeChanges(content, changes), hungry, tax, cause };
 }
@@ -278,6 +284,34 @@ export function chooseAction(previous, content, actionId) {
   return life;
 }
 
+// A whole year for one thing, chosen outside of the year's list, and the event it opens.
+function devoteYear(previous, content, { id, texts }, event) {
+  if (!event) return previous;
+  const life = structuredClone(previous);
+  const prelude = liveYear(life, content, { id }, tell(life, content, pick(life, texts)));
+  if (!prelude) return life;
+  life.quietStreak = 0;
+  life.emptyYear = false;
+  openEvent(life, content, { event }, prelude);
+  return life;
+}
+
+export const startMission = (life, content) =>
+  devoteYear(life, content, { id: 'mission', texts: content.guild.serving }, missionFor(life, content));
+
+export const startReading = (life, content) =>
+  devoteYear(life, content, { id: 'reading', texts: content.guild.reading }, registerFor(life, content));
+
+// The next step of the long quest, once the notebook holds enough.
+export function startSearch(life, content) {
+  const step = nextStep(life, content);
+  return step?.enabled
+    ? devoteYear(life, content, { id: 'search', texts: [step.leaving] }, findEvent(content, step.event)) : life;
+}
+
+// Whether the year itself would kill, whatever one does with it.
+export const isLastYear = (life, content) => runUpkeep(sketch(life), content).cause !== null;
+
 // ---------------------------------------------------------------- the village
 
 export const openDeals = (life, content) => listDeals(life, content, breadCost(life, content));
@@ -313,6 +347,11 @@ export function startJourney(previous, content, dealId) {
   const text = tell(life, content, deal.arrival);
   record(life, text, deal.name);
   life.journey = null;
+  const met = drawInTown(life, content);
+  if (met) {
+    openEvent(life, content, { event: met }, { ...prelude, text, changes: mergeChanges(content, prelude.changes, changes), sale: changes });
+    return life;
+  }
   life.result = {
     ...plainResult([text]),
     title: deal.name,
@@ -329,6 +368,7 @@ export function startJourney(previous, content, dealId) {
 
 export const chooseJob = (life, content, id) => takeJob(life, content, id, tell);
 export const openShop = (life, content) => buyShop(life, content, tell);
+export const enterGuild = (life, content) => joinGuild(life, content, tell);
 
 // ---------------------------------------------------------------- events
 
@@ -341,7 +381,8 @@ function openEvent(life, content, { event, cast: given = {}, inherited = false }
   life.current.variant = randomInt(life, 0, 11);
   const newborn = findPerson(life, life.current.cast.newborn);
   if (newborn) life.current.names = proposeNames(life, content, newborn.gender);
-  if (effectiveStat(life, content, 'sanity') <= 0 && nextRandom(life) < content.balance.seizeChance) {
+  // The long quest waits for someone who knows what they are doing.
+  if (event.stage !== 'quest' && effectiveStat(life, content, 'sanity') <= 0 && nextRandom(life) < content.balance.seizeChance) {
     const open = listChoices(life, content, event).filter((choice) => choice.enabled);
     life.current.seized = pick(life, open).index;
   }
@@ -376,12 +417,12 @@ function previewBranch(life, content, outcome, needsGold = 0) {
   };
 }
 
-// What opens a reserved choice to this character: a race, an origin or a school.
-function specialOf(life, { race = [], origin = [] } = {}) {
+// What opens a reserved choice to this character: a race, an origin, a school, a trade or the brotherhood.
+function specialOf(life, { race = [], origin = [], job, guild } = {}) {
   const { character } = life;
   return race.find((id) => id === character.race)
     ?? origin.find((id) => id === character.origin || id === character.school)
-    ?? null;
+    ?? job?.id ?? (guild ? 'guild' : null);
 }
 
 export function listChoices(life, content, event) {
@@ -448,6 +489,7 @@ export function chooseOption(previous, content, index) {
     changes,
     notes,
   }, { death: outcome.death, stageBefore });
+  life.result.pages = newPages(previous, life);
   return life;
 }
 
@@ -498,6 +540,7 @@ export function chooseInFight(previous, content, index) {
     changes: spent,
     notes: notes.filter(({ delta }) => delta === null),
   }, { death: currentFoe(life, content, event).death, stageBefore: pallorStage(before, content), story: over.story });
+  life.result.pages = newPages(previous, life);
   return life;
 }
 

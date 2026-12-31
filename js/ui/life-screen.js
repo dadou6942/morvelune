@@ -15,6 +15,7 @@ import { createFamilyPanel, heirChoice, lineageEnd, personLines, years } from '.
 import { portrait } from './portrait.js';
 import { pallorRules, sheetPanel } from './sheet-panel.js';
 import { createVillagePanel } from './village-panel.js';
+import { isSearchOpen, notebookPages, pageCards } from './notebook.js';
 
 // The game itself stands in the middle, under the thumb.
 const TABS = [
@@ -46,9 +47,15 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
   const tabs = TABS.map(([id, label, image]) => h('button', { class: `tab ${id === 'life' ? 'is-life' : ''}`, onclick: () => openPanel(id) },
     icon(image), h('span', {}, label)));
   const root = h('div', { class: 'life' }, main, Object.values(panels), village.element, h('nav', { class: 'tabs', 'aria-label': 'Écrans' }, tabs));
-  const fit = createFitter(root, [main, story, panels.family, panels.sheet]);
+  // The chronicle is as long as the life, but its notebook is one page.
+  const notebookBox = {
+    get scrollHeight() { return chronicleView === 'notebook' && root.dataset.panel === 'chronicle' ? panels.chronicle.scrollHeight : 0; },
+    get clientHeight() { return panels.chronicle.clientHeight; },
+  };
+  const fit = createFitter(root, [main, story, panels.family, panels.sheet, notebookBox]);
 
   let life = null;
+  let chronicleView = 'life'; // or 'notebook'
   let shownAt = 0;
   let toldFor = null; // the moment whose cards have been read
   let skipRoll = null;
@@ -109,6 +116,9 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
   }
 
   function specialTag(id) {
+    if (id === 'guild') return 'confrérie';
+    const job = content.jobs.find((item) => item.id === id);
+    if (job) return tell(life, content, job.name).toLowerCase();
     const race = content.races.find((item) => item.id === id);
     return race ? raceName(race, life.character.gender) : [...content.origins, ...content.schools].find((item) => item.id === id).tag;
   }
@@ -256,7 +266,7 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
       !person && !special && !check && !needsGold && text.length < 16
       && branches.every((branch) => !branch.foe && !branch.fatal && !branch.sequel && !branch.changes.length && !branch.notes.length));
     return [
-      prelude && h('p', { class: 'before' }, prelude.text),
+      prelude && h('p', { class: 'before' }, prelude.text, prelude.sale && [' ', changeList(content, prelude.sale)]),
       h('h2', {}, tell(life, content, event.title)),
       h('p', { class: 'told' }, eventText(life, content)),
       seized !== null && h('p', { class: 'sequel' }, "Tu n'as plus toute ta tête. Cette fois, tu ne contrôles pas ce que tu fais."),
@@ -273,7 +283,7 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
     const known = choice && !check && !rounds && !fatal;
     const label = fatal ? 'Fermer les yeux' : life.age < content.balance.adultAge ? 'Grandir' : 'Année suivante';
     const goOn = async () => {
-      if (!fatal && notices.length) await showCards(pallorCards(notices));
+      await showCards([...pageCards(life, content), ...(fatal ? [] : pallorCards(notices))]);
       handlers.onContinue();
     };
     return [
@@ -358,7 +368,21 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
     for (const entry of life.log) byAge.set(entry.age, [...(byAge.get(entry.age) ?? []), entry]);
     const groups = [...byAge.entries()];
     if (life.phase !== 'dead') groups.reverse();
+    const search = isSearchOpen(life, content);
+    tabs[TABS.findIndex(([id]) => id === 'chronicle')].classList.toggle('has-news', search);
+    const view = (id, label, news) => h('button', {
+      class: news ? 'has-news' : '', type: 'button', 'aria-pressed': String(chronicleView === id), 'data-view': id,
+      onclick: () => { chronicleView = id; renderChronicle(); fit(); },
+    }, label, news && h('span', { class: 'unseen' }, ', une suite t\'attend'));
+    const views = h('div', { class: 'segments' }, view('life', 'Cette vie'), view('notebook', 'Le carnet', search));
+    panels.chronicle.classList.toggle('is-notebook', chronicleView === 'notebook');
+    panels.chronicle.scrollTop = 0;
+    if (chronicleView === 'notebook') {
+      panels.chronicle.replaceChildren(...[views, notebookPages(life, content, { onSearch: guarded(handlers.onSearch), onResize: () => fit() })].flat(Infinity).filter(Boolean));
+      return;
+    }
     panels.chronicle.replaceChildren(
+      views,
       h('h2', {}, 'Chronique'),
       h('div', {}, groups.map(([age, entries]) => h('div', { class: 'year' },
         h('h3', { class: 'year-age' }, age > 0 ? years(age) : life.lineage.generation > 1 ? 'Première année' : 'Naissance'),
@@ -392,7 +416,7 @@ export function createLifeScreen({ content, canvas, scene, handlers }) {
     renderMenu();
     root.dataset.phase = life.phase;
     const scenery = sceneFor(life, content);
-    village.update(life, scenery.decay);
+    village.update(life, scenery);
     fillStory(STORIES[life.phase]());
     openPanel(panel);
     scene.show({ ...scenery, quiet: 0.5 });
@@ -421,5 +445,5 @@ export function sceneFor(life, content) {
   let figure = age < content.balance.adultAge ? 'child' : age < 50 ? 'adult' : 'elder';
   if (phase === 'birth') figure = null;
   if (phase === 'dead' && !life.death.pallor) figure = 'grave';
-  return { decay: 0.3 + (Math.min(age, 75) / 75) * 0.6, pallor: life.stats.corruption, figure };
+  return { decay: 0.3 + (Math.min(age, 75) / 75) * 0.6, pallor: life.stats.corruption, figure, sky: life.lineage.notebook.ending?.id ?? null };
 }

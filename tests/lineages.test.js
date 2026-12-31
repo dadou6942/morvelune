@@ -18,8 +18,8 @@ const median = (list) => [...list].sort((a, b) => a - b)[Math.floor(list.length 
 test('every event happens to someone', () => {
   const seen = new Set();
   const random = seeded(11);
-  for (let i = 0; i < 100; i += 1) {
-    for (const life of playLineage(content, { player: players.curious, random, maxGenerations: 8 })) Object.keys(life.seen).forEach((id) => seen.add(id));
+  for (let i = 0; i < 110; i += 1) {
+    for (const life of playLineage(content, { player: i % 3 ? players.curious : players.seeker, random, maxGenerations: 8 })) Object.keys(life.seen).forEach((id) => seen.add(id));
   }
   assert.deepEqual(content.events.map((event) => event.id).filter((id) => !seen.has(id)), []);
 });

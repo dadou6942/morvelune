@@ -6,7 +6,7 @@ Morvelune est un jeu à choix qui se joue dans le navigateur. On y vit la vie d'
 
 **Jouer :** https://dadou6942.github.io/morvelune/
 
-On naît, on se marie, on se bat, on a des enfants, on meurt, et on continue avec un héritier. Sans descendant, la lignée s'arrête et la partie aussi. Au village, on choisit un métier, on part vendre des marchandises et on ouvre une boutique que les enfants garderont. Les guildes et le reste viendront par étapes. La partie est enregistrée dans le navigateur, et le menu permet de l'exporter dans un fichier.
+On naît, on se marie, on se bat, on a des enfants, on meurt, et on continue avec un héritier. Sans descendant, la lignée s'arrête et la partie aussi. Au village, on choisit un métier, on part vendre des marchandises et on ouvre une boutique que les enfants garderont. À la chapelle, la confrérie des fossoyeurs paie bien et donne des ordres. Et dans la chronique, un carnet passe de génération en génération, avec une seule question : qui a tué la lune ? Le reste viendra par étapes. La partie est enregistrée dans le navigateur, et le menu permet de l'exporter dans un fichier.
 
 ## Lancer le jeu chez soi
 
@@ -22,7 +22,7 @@ Le jeu est alors sur http://localhost:8000.
 
 | Dossier | Contenu |
 |---|---|
-| `data/` | Tous les textes et les réglages, en JSON |
+| `data/` | Tous les textes et les réglages, en JSON (`quest.json` raconte la fin de l'enquête : ne l'ouvre pas si tu joues) |
 | `js/engine/` | Les règles du jeu, sans rien savoir de l'affichage |
 | `js/ui/` | Les écrans et le décor |
 | `tests/` | Les tests automatiques |
@@ -104,6 +104,15 @@ Un résultat qui contient `fight` lance un combat au lieu de terminer l'événem
 - `gear` donne une arme ou une armure, `"loses": "weapon"` fait perdre l'arme. `{weapon}` écrit l'arme portée, `{foe}` l'adversaire.
 - `requires` accepte aussi `"armed": true` et `"won": 2` (combats gagnés dans cette vie).
 - Aucun combat ne peut arriver avant 16 ans.
+
+## Confrérie et enquête
+
+Les grades de la confrérie sont dans `data/guild.json`, ses missions, ses ordres et ses registres dans `data/events/guild.json`. L'enquête est dans `data/quest.json` et `data/events/quest.json`.
+
+- `"requires": { "guild": { "rank": 2 } }` réserve un événement ou un choix aux membres de ce grade ou plus. `true` accepte tous les membres, `false` les refuse tous.
+- Une mission a un prix (`pay`) et un résumé pour la chapelle (`brief`). `"guild": "done"` compte une mission faite et la paie, `"guild": "refused"` compte un ordre refusé.
+- `"clue": "torn"` ajoute un indice au carnet. `"requires": { "lacksClue": "torn" }` évite de proposer un indice déjà trouvé.
+- `"quest": "advance"` fait passer l'enquête à l'étape suivante, et `"ending"` la termine.
 
 Les tests vérifient toutes ces règles :
 

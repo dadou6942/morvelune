@@ -7,14 +7,26 @@ import { applyFamily } from './family.js';
 import { equip, loseWeapon } from './gear.js';
 import { changeJob } from './jobs.js';
 import { damageShop, sellCargo } from './trade.js';
+import { changeGuild, huntPay } from './guild.js';
+import { closeQuest, takeStep, writeClue } from './quest.js';
+import { findEvent } from './events.js';
 
-// A copy to try things on. Previews never read the past, which is most of a life's weight.
+// A copy to try things on. Previews never read the past, which is most of a life's weight,
+// except for the notebook.
 export function sketch(life) {
-  return structuredClone({ ...life, log: [], lineage: null, result: null });
+  return structuredClone({ ...life, log: [], lineage: { notebook: life.lineage.notebook }, result: null });
+}
+
+// A mission carried out is paid as announced, and members get more for the dead they hunt.
+function effectsOf(life, content, { effects = {}, guild }) {
+  const { stage, pay = 0 } = findEvent(content, life.current?.eventId) ?? {};
+  if (guild === 'done' && pay) return { ...effects, gold: (effects.gold ?? 0) + pay };
+  if (stage === 'hunt' && effects.gold > 0) return { ...effects, gold: huntPay(life, content, effects.gold) };
+  return effects;
 }
 
 export function applyOutcome(life, content, outcome) {
-  const own = applyEffects(life, content, outcome.effects);
+  const own = applyEffects(life, content, effectsOf(life, content, outcome));
   const { changes, notes } = applyFamily(life, content, outcome.family, life.current?.cast);
   const all = [own, changes];
   if (outcome.loses) notes.push(loseWeapon(life, content));
@@ -26,6 +38,11 @@ export function applyOutcome(life, content, outcome) {
     all.push(sold.changes);
     notes.push(...sold.notes);
   }
+  if (outcome.guild) notes.push(changeGuild(life, content, outcome.guild));
+  if (outcome.quest === 'advance') notes.push(takeStep(life, content));
+  if (outcome.ending) notes.push(closeQuest(life, content, outcome.ending));
+  const clue = outcome.clue && writeClue(life, outcome.clue);
+  if (clue) notes.push(clue);
   return { changes: mergeChanges(content, ...all), notes };
 }
 

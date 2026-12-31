@@ -6,8 +6,9 @@ import { findPerson, newFamily, NO_SCHOOL, TALENTS } from './family.js';
 import { newLineage } from './lineage.js';
 import { newGear } from './gear.js';
 import { currentFoe, fightSpec } from './combat.js';
+import { newNotebook } from './quest.js';
 
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 const PHASES = ['birth', 'actions', 'event', 'fight', 'outcome', 'dead'];
 
 // One function per version jump, for example `1: (life) => upgradedLife`.
@@ -42,6 +43,16 @@ const MIGRATIONS = {
     shop: null,
     journey: null,
     lineage: { ...life.lineage, ancestors: life.lineage.ancestors.map((ancestor) => ({ ...ancestor, job: null })) },
+  }),
+  // Version 5 brought the brotherhood and the notebook of the long quest.
+  4: (life) => ({
+    ...life,
+    guild: null,
+    lineage: {
+      ...life.lineage,
+      ancestors: life.lineage.ancestors.map((ancestor) => ({ ...ancestor, guild: null })),
+      notebook: newNotebook(),
+    },
   }),
 };
 
@@ -78,7 +89,8 @@ function isResult(value, content) {
     && isChangeList(value.changes, content)
     && isNoteList(value.notes)
     && isNoticeList(value.notices)
-    && isFatalNote(value.fatal);
+    && isFatalNote(value.fatal)
+    && isPages(value.pages, content);
 }
 
 const isGender = (value) => ['male', 'female'].includes(value);
@@ -128,9 +140,30 @@ const isShop = (value, content) => value === null
 const isJourney = (value, content) => value === null
   || (isObject(value) && hasId(content.trade.deals, value.id) && isCount(value.sale) && value.sale < 1000);
 
-// A road without goods, or a trade's event without the trade, would lead nowhere.
+const isGuild = (value, content) => value === null
+  || (isObject(value) && isRank(value.rank, content) && isCount(value.missions) && isCount(value.refusals));
+
+const isRank = (value, content) => isCount(value) && value < content.guild.ranks.length;
+
+const isSigned = (value) => isObject(value) && isText(value.by) && Number.isInteger(value.year);
+
+function isNotebook(value, content) {
+  if (!isObject(value)) return false;
+  const { clues, step, ending } = value;
+  return Array.isArray(clues) && clues.every((clue) => isSigned(clue) && hasId(content.quest.clues, clue.id))
+    && new Set(clues.map((clue) => clue.id)).size === clues.length
+    && isCount(step) && step < content.quest.steps.length
+    && (ending === null || (isSigned(ending) && hasId(content.quest.endings, ending.id)));
+}
+
+const isPages = (value, content) => value === undefined || value === null
+  || (isObject(value) && (value.clue === null || hasId(content.quest.clues, value.clue))
+    && (value.step === null || Boolean(content.quest.steps[value.step - 1])) && typeof value.ending === 'boolean');
+
+// A road without goods, or an order without a brotherhood, would lead nowhere.
 function isInPlace(life, { stage, requires = {} }) {
   return (stage !== 'road' || life.journey !== null)
+    && (!requires.guild || life.guild !== null)
     && (!requires.job || life.job?.id === requires.job.id)
     && (!requires.shop || life.shop !== null);
 }
@@ -139,6 +172,7 @@ function isAncestor(value, content) {
   return isObject(value)
     && isText(value.name) && isGender(value.gender) && hasId(content.races, value.race)
     && Number.isInteger(value.born) && isAge(value.age) && isText(value.epitaph) && isJob(value.job, content)
+    && (value.guild === null || isRank(value.guild, content))
     && isListOf(value.children, (child) => isObject(child) && isText(child.name) && isGender(child.gender)
       && isAge(child.age) && isText(child.state));
 }
@@ -147,7 +181,8 @@ function isLineage(value, content) {
   return isObject(value)
     && Array.isArray(value.ancestors) && value.ancestors.every((item) => isAncestor(item, content))
     && value.generation === value.ancestors.length + 1
-    && isObject(value.seen) && Object.values(value.seen).every(Number.isInteger);
+    && isObject(value.seen) && Object.values(value.seen).every(Number.isInteger)
+    && isNotebook(value.notebook, content);
 }
 
 function isHome(value) {
@@ -179,7 +214,8 @@ function isCurrent(life, content) {
   if (!Number.isInteger(variant) || variant < 0) return false;
   return prelude === null
     || (isObject(prelude) && isText(prelude.text) && isChangeList(prelude.changes, content)
-      && isNoteList(prelude.notes) && isNoticeList(prelude.notices));
+      && isNoteList(prelude.notes) && isNoticeList(prelude.notices)
+      && (prelude.sale === undefined || isChangeList(prelude.sale, content)));
 }
 
 function isGear(value, content) {
@@ -221,6 +257,7 @@ function isLife(life, content) {
     && isHome(life.home)
     && isGear(life.gear, content)
     && isJob(life.job, content) && isShop(life.shop, content) && isJourney(life.journey, content)
+    && isGuild(life.guild, content)
     && isObject(life.battles) && isCount(life.battles.fought) && isCount(life.battles.won)
     && Array.isArray(life.news)
     && life.news.every((item) => isObject(item) && isText(item.text) && isChangeList(item.changes, content))

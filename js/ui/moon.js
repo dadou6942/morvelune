@@ -2,7 +2,7 @@
 // that slowly fills with dust. Drawn entirely by code, one low-resolution pixel
 // at a time. Original artwork made for this game.
 
-import { COLORS, dither, paintMoon, randomFrom } from './pixels.js';
+import { COLORS, dither, paintLittleMoon, paintMoon, paintPalace, randomFrom } from './pixels.js';
 
 const SPRITES = {
   child: ['.#.', '###', '.#.', '#.#'],
@@ -17,7 +17,7 @@ const SPRITES = {
 export class MoonScene {
   constructor(canvas) {
     this.canvas = canvas;
-    this.state = { decay: 0.4, pallor: 0, figure: null, quiet: 0 };
+    this.state = { decay: 0.4, pallor: 0, figure: null, quiet: 0, sky: null };
     this.still = matchMedia('(prefers-reduced-motion: reduce)');
     this.observer = new ResizeObserver(() => this.resize());
     this.observer.observe(canvas);
@@ -34,7 +34,8 @@ export class MoonScene {
   }
 
   // decay: 0 (whole) to 1 (gone); pallor: 0 to 100; figure: a sprite name or null;
-  // quiet: how much of the width stays free of falling dust, at the top left
+  // quiet: how much of the width stays free of falling dust, at the top left;
+  // sky: how the long quest ended, which shows for ever, or null
   show(state) {
     this.state = { ...this.state, ...state };
     this.backdrop = null;
@@ -96,6 +97,7 @@ export class MoonScene {
     const radius = Math.max(9, Math.round(Math.min(height * 0.31, w * 0.2)));
     paintMoon(ctx, { radius, cx: Math.round(w * 0.68), cy: Math.round(height * 0.38), decay: this.state.decay });
 
+    if (this.state.sky === 'freed') paintLittleMoon(ctx, { cx: Math.round(w * 0.88), cy: Math.round(height * 0.24), radius: Math.max(3, Math.round(radius / 4)) });
     const cover = Math.round(1 + this.state.pallor / 34);
     for (let x = 0; x < w; x += 1) {
       const top = Math.round(ridge(x));
@@ -106,6 +108,7 @@ export class MoonScene {
         ctx.fillRect(x, top, 1, 1);
       }
     }
+    if (this.state.sky === 'sold') paintPalace(ctx, Math.round(w * 0.44), Math.round(ridge(Math.round(w * 0.44))) + 2);
     const stand = (name, x) => {
       const middle = Math.round(x + SPRITES[name][0].length / 2);
       this.sprite(ctx, name, Math.round(x), Math.round(ground(middle)) + 1);
@@ -137,6 +140,8 @@ export class MoonScene {
     const ctx = this.canvas.getContext('2d');
     ctx.drawImage(this.backdrop, 0, 0);
     const seconds = time / 1000;
+    this.painted = true;
+    if (this.state.sky === 'stopped') return; // nothing falls any more
     for (const speck of this.specks) {
       const y = (speck.y + seconds * speck.fall) % height;
       const x = (speck.x + Math.sin(seconds * 0.4 + speck.sway) * 2 + w) % w;
@@ -144,6 +149,5 @@ export class MoonScene {
       ctx.fillStyle = COLORS.moon[speck.bright ? 2 : 1];
       ctx.fillRect(Math.floor(x), Math.floor(y), 1, 1);
     }
-    this.painted = true;
   }
 }

@@ -3,6 +3,7 @@
 import { nextRandom, pickWeighted } from './rng.js';
 import { effectiveStat } from './stats.js';
 import { canCast, dueFamilyEvent, household, livingChildren } from './family.js';
+import { bringsClue, hasClue } from './quest.js';
 
 const FRESH = 1;
 const SEEN_AGAIN = 0.2;
@@ -24,9 +25,18 @@ function meetsJob({ job }, wanted) {
   return Boolean(job) && wanted.id === job.id && (wanted.grade === undefined || wanted.grade === job.grade);
 }
 
+// `true` for any member, `false` for the others, or { rank }: that rank or above.
+function meetsGuild({ guild }, wanted) {
+  if (typeof wanted === 'boolean') return Boolean(guild) === wanted;
+  return Boolean(guild) && guild.rank >= wanted.rank;
+}
+
+// `false` while the long quest goes on, or the name of one way it may have ended.
+const meetsEnding = ({ lineage }, wanted) => (lineage.notebook.ending?.id ?? false) === wanted;
+
 export function meetsConditions(life, content, conditions) {
   if (!conditions) return true;
-  const { age, stats = {}, race, origin, flags = {}, family, heir, armed, won, job, shop } = conditions;
+  const { age, stats = {}, race, origin, flags = {}, family, heir, armed, won, job, shop, guild, ending, lacksClue } = conditions;
   if (age && !inRange(life.age, { min: age[0], max: age[1] })) return false;
   if (race && !race.includes(life.character.race)) return false;
   // What one learned at school opens the same doors as where one was born.
@@ -37,6 +47,9 @@ export function meetsConditions(life, content, conditions) {
   if (won !== undefined && life.battles.won < won) return false;
   if (job !== undefined && !meetsJob(life, job)) return false;
   if (shop !== undefined && (life.shop?.level ?? 0) < shop) return false;
+  if (guild !== undefined && !meetsGuild(life, guild)) return false;
+  if (ending !== undefined && !meetsEnding(life, ending)) return false;
+  if (lacksClue !== undefined && (hasClue(life, lacksClue) || life.lineage.notebook.ending)) return false;
   if (flags.all && !flags.all.every((flag) => life.flags[flag])) return false;
   if (flags.none && flags.none.some((flag) => life.flags[flag])) return false;
   return Object.entries(stats).every(([stat, range]) => inRange(effectiveStat(life, content, stat), range));
@@ -72,8 +85,9 @@ function takeDueSequel(life, content) {
   return event ? { event, inherited: Boolean(item.inherited) } : null;
 }
 
-// An heir first meets what the family has not lived through yet.
+// An heir first meets what the family has not lived through yet, and what may fill the notebook.
 function weightOf(life, content, event) {
+  if (bringsClue(life, event)) return (event.weight ?? 10) * content.quest.clueWeight;
   const last = life.lineage.seen[event.id];
   const { repeatWeights } = content.balance.inheritance;
   const freshness = last === undefined ? FRESH
@@ -90,6 +104,12 @@ export function drawOf(life, content, stage) {
   const events = content.events.filter((event) => event.stage === stage && meetsConditions(life, content, event.requires));
   const weight = (event) => weightOf(life, content, event) * (event.id in life.seen ? SEEN_AGAIN : FRESH);
   return { event: pickWeighted(life, events, weight) };
+}
+
+// In the towns where goods are sold, people sometimes know things.
+export function drawInTown(life, content) {
+  if (nextRandom(life) >= content.trade.journeys.townChance) return null;
+  return drawFrom(life, content, eligibleEvents(life, content, 'town').filter((event) => bringsClue(life, event)));
 }
 
 // Something small, when nothing big comes: never two empty years in a row.
@@ -117,6 +137,10 @@ export function drawEvent(life, content, stage, { working = false } = {}) {
     }
     if (working && life.job && nextRandom(life) < content.balance.jobs.eventChance) {
       const event = drawFrom(life, content, eligibleEvents(life, content, 'job'));
+      if (event) return { event };
+    }
+    if (life.guild && nextRandom(life) < content.guild.orderChance) {
+      const event = drawFrom(life, content, eligibleEvents(life, content, 'order'));
       if (event) return { event };
     }
     const { eventChance, maxQuietYears } = content.balance;

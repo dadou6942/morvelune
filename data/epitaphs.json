@@ -81,5 +81,31 @@
     "burial": true,
     "text": "On lui a retiré son arme avant de fermer le cercueil, au cas où {il|elle} se relèverait."
   },
-  { "requires": { "won": 4 }, "text": "Au village, plusieurs personnes ont mieux dormi ce soir-là." }
+  { "requires": { "won": 4 }, "text": "Au village, plusieurs personnes ont mieux dormi ce soir-là." },
+  {
+    "requires": { "guild": true },
+    "burial": true,
+    "text": "La confrérie a creusé sa tombe gratuitement et a fait payer la terre."
+  },
+  {
+    "requires": { "guild": { "rank": 3 } },
+    "burial": true,
+    "text": "Tous les frères sont venus, y compris plusieurs qu'on avait déjà enterrés."
+  },
+  {
+    "requires": { "ending": "freed" },
+    "text": "Cette nuit-là, la petite lune est restée au-dessus de sa maison jusqu'au matin."
+  },
+  {
+    "requires": { "ending": "stopped" },
+    "text": "Il ne tombait pas de poussière, et on voyait très bien les gens pleurer."
+  },
+  {
+    "requires": { "ending": "kept" },
+    "text": "On a trouvé dans ses affaires un vieux carnet, et la confrérie est venue le reprendre."
+  },
+  {
+    "requires": { "ending": "sold" },
+    "text": "Le palais a envoyé une couronne de fleurs et une facture pour les fleurs."
+  }
 ]

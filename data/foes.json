@@ -793,5 +793,319 @@
       "text": "Il te frappe plusieurs fois, sans colère. Au matin, tu te relèves dans son rang.",
       "epitaph": "{Tué|Tuée} une nuit par l'armée de la veille."
     }
+  },
+  {
+    "id": "barefoot_tanner",
+    "name": "Le tanneur pieds nus",
+    "noun": "le tanneur",
+    "gender": "male",
+    "kind": "dead",
+    "vigor": 25,
+    "skill": 38,
+    "flee": 60,
+    "refusal": "Les morts n'écoutent pas.",
+    "moves": [
+      {
+        "text": "Le tanneur lève son couteau à cuir et vise ton visage.",
+        "harm": 20,
+        "strike": -4,
+        "parry": 4,
+        "feint": 10
+      },
+      {
+        "text": "Le tanneur se baisse et essaie d'attraper tes chaussures.",
+        "harm": 10,
+        "strike": 10,
+        "parry": -8,
+        "flee": -15
+      },
+      { "text": "Le tanneur te fonce dessus, tête baissée.", "harm": 15, "parry": -6, "feint": 12 },
+      {
+        "text": "Le tanneur regarde ses pieds nus dans la neige.",
+        "harm": 0,
+        "weight": 5,
+        "strike": 15,
+        "flee": 20
+      }
+    ],
+    "hits": ["Le couteau t'ouvre la joue.", "Il t'écrase le pied avec son talon gelé."],
+    "fall": "Le tanneur s'assoit dans la neige et ne bouge plus.",
+    "death": {
+      "text": "Le couteau à cuir t'ouvre la gorge. Le tanneur te retire tes chaussures et les essaie.",
+      "epitaph": "{Tué|Tuée} pour une paire de chaussures."
+    }
+  },
+  {
+    "id": "dead_sergeant",
+    "name": "Le sergent mort",
+    "noun": "le sergent",
+    "gender": "male",
+    "kind": "dead",
+    "vigor": 38,
+    "skill": 48,
+    "flee": 58,
+    "refusal": "Les morts n'écoutent pas.",
+    "moves": [
+      {
+        "text": "Le sergent lève son sabre et compte jusqu'à trois.",
+        "harm": 26,
+        "strike": 2,
+        "parry": -6,
+        "feint": 12
+      },
+      {
+        "text": "Le sergent t'attaque à la pointe, comme à l'exercice.",
+        "harm": 18,
+        "parry": 10,
+        "feint": -8
+      },
+      {
+        "text": "Le sergent t'attrape par le col pour te faire tenir droit.",
+        "harm": 12,
+        "strike": 12,
+        "flee": -25
+      },
+      {
+        "text": "Le sergent s'arrête pour corriger l'alignement du premier rang.",
+        "harm": 0,
+        "weight": 5,
+        "strike": 15,
+        "flee": 20
+      }
+    ],
+    "hits": ["Le sabre t'entaille l'avant-bras.", "Il te frappe avec la poignée, en pleine bouche."],
+    "fall": "Le sergent se met au garde-à-vous, puis il tombe d'un seul bloc.",
+    "death": {
+      "text": "Le sabre te traverse la poitrine. Le sergent te fait porter au bout du troisième rang, où il manquait quelqu'un.",
+      "epitaph": "{Tué|Tuée} par un sergent mort, et {enrôlé|enrôlée} aussitôt."
+    }
+  },
+  {
+    "id": "dead_dean",
+    "name": "Le vieux doyen",
+    "noun": "le doyen",
+    "gender": "male",
+    "kind": "dead",
+    "vigor": 35,
+    "skill": 52,
+    "flee": 60,
+    "refusal": "Les morts n'écoutent pas.",
+    "moves": [
+      {
+        "text": "Le doyen lève sa pelle bien droite, le tranchant vers toi.",
+        "harm": 25,
+        "strike": -4,
+        "parry": -4,
+        "feint": 12
+      },
+      {
+        "text": "Le doyen te jette une pelletée de terre et frappe tout de suite après.",
+        "harm": 16,
+        "parry": -10,
+        "strike": 6
+      },
+      {
+        "text": "Le doyen vise tes genoux, pour te faire tomber dans le trou.",
+        "harm": 18,
+        "feint": -6,
+        "parry": 8
+      },
+      {
+        "text": "Le doyen s'arrête pour noter quelque chose dans son carnet.",
+        "harm": 0,
+        "weight": 5,
+        "strike": 15,
+        "flee": 20
+      }
+    ],
+    "hits": ["Le tranchant de la pelle t'ouvre l'épaule.", "Tu prends le manche dans l'estomac."],
+    "fall": "Le doyen pose sa pelle, s'allonge et croise les mains.",
+    "death": {
+      "text": "La pelle te casse la nuque. Le doyen t'enterre avant midi et remplit le formulaire lui-même.",
+      "epitaph": "{Tué|Tuée} par un doyen de la confrérie, qui a tout noté."
+    }
+  },
+  {
+    "id": "dead_ploughman",
+    "name": "Le laboureur mort",
+    "noun": "le laboureur",
+    "gender": "male",
+    "kind": "dead",
+    "vigor": 47,
+    "skill": 46,
+    "flee": 58,
+    "refusal": "Les morts n'écoutent pas.",
+    "moves": [
+      {
+        "text": "Le laboureur lève sa fourche au-dessus de sa tête.",
+        "harm": 26,
+        "strike": 2,
+        "parry": -8,
+        "feint": 12
+      },
+      {
+        "text": "Le laboureur pousse la charrue droit sur toi.",
+        "harm": 20,
+        "parry": -12,
+        "feint": 6,
+        "flee": 10
+      },
+      {
+        "text": "Le laboureur te serre dans ses bras, très fort.",
+        "harm": 15,
+        "strike": 12,
+        "flee": -25
+      },
+      {
+        "text": "Le laboureur s'arrête pour regarder si la pluie arrive.",
+        "harm": 0,
+        "weight": 5,
+        "strike": 15,
+        "flee": 20
+      }
+    ],
+    "hits": ["Une dent de la fourche te traverse la main.", "Il t'envoie rouler dans le sillon."],
+    "fall": "Le laboureur se couche dans le sillon qu'il vient de faire.",
+    "death": {
+      "text": "La fourche t'entre dans le ventre. Le laboureur attend que tu ne bouges plus, puis il finit son champ.",
+      "epitaph": "{Mort|Morte} dans un champ, sous la fourche d'un laboureur mort."
+    }
+  },
+  {
+    "id": "old_king",
+    "name": "Le roi de la lune morte",
+    "noun": "le roi",
+    "gender": "male",
+    "kind": "dead",
+    "vigor": 52,
+    "skill": 58,
+    "flee": 62,
+    "refusal": "Les morts n'écoutent pas.",
+    "moves": [
+      {
+        "text": "Le roi lève son sceptre à deux mains.",
+        "harm": 30,
+        "strike": 2,
+        "parry": -10,
+        "feint": 12
+      },
+      {
+        "text": "Le roi tend la main pour te prendre à la gorge.",
+        "harm": 22,
+        "strike": 8,
+        "parry": 6,
+        "flee": -20
+      },
+      {
+        "text": "Le roi balaie l'air avec sa traîne de velours et te fauche les jambes.",
+        "harm": 16,
+        "feint": -8,
+        "parry": -4
+      },
+      {
+        "text": "Le roi cherche sa poupée des yeux.",
+        "harm": 0,
+        "weight": 5,
+        "strike": 14,
+        "flee": 20
+      }
+    ],
+    "hits": ["Le sceptre te casse deux côtes.", "Sa bague t'ouvre le front."],
+    "fall": "Le roi tombe à genoux et demande pardon à quelqu'un qui n'est pas là.",
+    "death": {
+      "text": "Le sceptre te fend le crâne. Le roi se rassoit et reprend la poupée sur ses genoux.",
+      "epitaph": "{Tué|Tuée} par un roi mort depuis trois siècles."
+    }
+  },
+  {
+    "id": "hill_sentinel",
+    "name": "La sentinelle",
+    "noun": "la sentinelle",
+    "gender": "female",
+    "kind": "dead",
+    "vigor": 40,
+    "skill": 48,
+    "flee": 64,
+    "refusal": "Les morts n'écoutent pas.",
+    "moves": [
+      {
+        "text": "La sentinelle recule d'un pas et pointe sa lance vers ta poitrine.",
+        "harm": 26,
+        "strike": -6,
+        "parry": 8,
+        "feint": 8
+      },
+      {
+        "text": "La sentinelle fait tourner sa lance pour te frapper avec le bois.",
+        "harm": 16,
+        "parry": -6,
+        "strike": 6
+      },
+      {
+        "text": "La sentinelle te pousse vers le bord de la colline.",
+        "harm": 20,
+        "feint": 12,
+        "flee": -10
+      },
+      {
+        "text": "La sentinelle lève les yeux vers l'échelle, puis se remet en place.",
+        "harm": 0,
+        "weight": 5,
+        "strike": 15,
+        "flee": 20
+      }
+    ],
+    "hits": ["La pointe de la lance te traverse la cuisse.", "Le bois de la lance te casse le nez."],
+    "fall": "La sentinelle s'appuie sur sa lance, glisse jusqu'au sol et ne se relève pas.",
+    "death": {
+      "text": "La lance te traverse. La sentinelle te couche au pied de l'échelle et reprend sa garde.",
+      "epitaph": "{Tué|Tuée} au pied d'une échelle, par une sentinelle morte."
+    }
+  },
+  {
+    "id": "first_digger",
+    "name": "Le premier fossoyeur",
+    "noun": "le fossoyeur",
+    "gender": "male",
+    "kind": "dead",
+    "vigor": 52,
+    "skill": 54,
+    "flee": 62,
+    "refusal": "Les morts n'écoutent pas.",
+    "moves": [
+      {
+        "text": "Le fossoyeur lève sa pelle, lentement, jusqu'au plafond.",
+        "harm": 30,
+        "strike": 2,
+        "parry": -10,
+        "feint": 12
+      },
+      {
+        "text": "Le fossoyeur te bloque contre la porte avec le manche.",
+        "harm": 18,
+        "strike": 10,
+        "parry": 4,
+        "flee": -25
+      },
+      {
+        "text": "Le fossoyeur frappe vite et court, comme on casse des racines.",
+        "harm": 22,
+        "parry": 8,
+        "feint": -8
+      },
+      {
+        "text": "Le fossoyeur tourne la tête vers la porte et écoute.",
+        "harm": 0,
+        "weight": 5,
+        "strike": 15,
+        "flee": 20
+      }
+    ],
+    "hits": ["La pelle t'entaille le dos.", "Il t'écrase la main contre le mur."],
+    "fall": "Le fossoyeur s'assoit contre la porte et laisse tomber sa clé.",
+    "death": {
+      "text": "La pelle t'ouvre la tête. Le fossoyeur te descend une marche plus bas, creuse, puis reprend sa chaise.",
+      "epitaph": "{Mort|Morte} sous une chapelle, dans une tombe qui n'est sur aucun plan."
+    }
   }
 ]

@@ -11,6 +11,7 @@ import { openPanelDialog } from './cards.js';
 import { explainer } from './explainer.js';
 import { gearLeft } from './fight-panel.js';
 import { gradeName } from '../engine/jobs.js';
+import { rankName } from '../engine/guild.js';
 
 const LOW_BOND = 30;
 const MOODS = [[75, 'très bonne'], [50, 'bonne'], [LOW_BOND, 'correcte'], [-1, 'mauvaise']];
@@ -64,11 +65,17 @@ function lifeSpan({ born, age }) {
   return `an ${born} à an ${born + age}`;
 }
 
+// ", forgeronne, veilleuse de la confrérie"
+const standing = (content, { job, guild, gender }) => [
+  job && gradeName(content, job, gender).toLowerCase(),
+  guild !== null && `${rankName(content, guild, gender).toLowerCase()} de la confrérie`,
+].filter(Boolean).map((word) => `, ${word}`).join('');
+
 function ancestorCard(content, ancestor, index) {
   const others = ancestor.children.map((child) =>
     `${child.name}${child.heir ? ` (${byGender(child, 'héritier', 'héritière')})` : child.state === 'dead' ? ` (${byGender(child, 'mort', 'morte')} à ${ageOf(child)})` : ''}`);
   return h('li', {}, h('h3', {}, `${index + 1}. ${ancestor.name}`),
-    h('p', {}, `${sentence(lifeSpan(ancestor) + (ancestor.job ? `, ${gradeName(content, ancestor.job, ancestor.gender).toLowerCase()}` : ''))} ${ancestor.epitaph}`),
+    h('p', {}, `${sentence(lifeSpan(ancestor) + standing(content, ancestor))} ${ancestor.epitaph}`),
     others.length > 0 && h('p', { class: 'soft' }, `Enfants : ${others.join(', ')}.`));
 }
 
@@ -76,7 +83,7 @@ function lineageList(life, content) {
   const { ancestors, generation } = life.lineage;
   const { name, gender } = life.character;
   const current = life.phase === 'dead' && {
-    name, gender, born: life.born, age: life.age, epitaph: life.death.epitaph, job: life.job,
+    name, gender, born: life.born, age: life.age, epitaph: life.death.epitaph, job: life.job, guild: life.guild?.rank ?? null,
     children: life.family.people.filter((p) => p.parent === null),
   };
   return h('ol', { class: 'lineage' },

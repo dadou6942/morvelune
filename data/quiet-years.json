@@ -224,5 +224,65 @@
     "id": "q56",
     "requires": { "heir": true },
     "text": "Au cimetière, tu remets droite la pierre {de parent}. La semaine suivante, elle penche à nouveau."
+  },
+  {
+    "id": "q57",
+    "requires": { "guild": true },
+    "text": "Un frère de la confrérie passe dîner. Il regarde ta famille, puis il mesure la table."
+  },
+  {
+    "id": "q58",
+    "requires": { "guild": true },
+    "text": "Tu enterres onze personnes cette année. Neuf restent couchées, et la confrérie trouve que c'est un bon chiffre."
+  },
+  {
+    "id": "q59",
+    "requires": { "guild": true },
+    "text": "La confrérie t'offre une pelle neuve. Quelqu'un a déjà gravé tes dates, sauf la dernière."
+  },
+  {
+    "id": "q60",
+    "requires": { "guild": { "rank": 2 } },
+    "text": "Un apprenti de la confrérie t'appelle « maître » et te suit partout pendant un mois. Il s'évanouit au premier enterrement."
+  },
+  {
+    "id": "q61",
+    "requires": { "ending": "freed" },
+    "text": "Au printemps, la petite lune passe si près du toit que tu entends sa respiration."
+  },
+  {
+    "id": "q62",
+    "requires": { "ending": "freed" },
+    "text": "Les enfants du village montrent la petite lune du doigt et lui cherchent un nom. Ils n'arrivent pas à se mettre d'accord."
+  },
+  {
+    "id": "q63",
+    "requires": { "ending": "stopped" },
+    "text": "Il neige en décembre, de la vraie neige. Les vieux sortent la toucher, parce qu'elle fond."
+  },
+  {
+    "id": "q64",
+    "requires": { "ending": "stopped" },
+    "text": "Un marchand vend de la poussière de lune en flacons. Depuis qu'il n'en tombe plus, elle vaut cher."
+  },
+  {
+    "id": "q65",
+    "requires": { "ending": "kept" },
+    "text": "La pension de la confrérie arrive le premier du mois, comme toujours. Personne dans ta famille ne demande d'où elle vient."
+  },
+  {
+    "id": "q66",
+    "requires": { "ending": "kept" },
+    "text": "Tu passes devant la chapelle un soir de vent. Quelque chose gratte sous le sol, et tu marches plus vite."
+  },
+  {
+    "id": "q67",
+    "requires": { "ending": "sold" },
+    "text": "Le roi t'invite à son bal d'hiver. On danse sous la fenêtre éclairée, et l'orchestre joue fort pour couvrir les pleurs."
+  },
+  {
+    "id": "q68",
+    "requires": { "ending": "sold" },
+    "text": "Un voyageur te demande quelle bête crie, la nuit, du côté du palais. Tu réponds que tu n'entends rien."
   }
 ]

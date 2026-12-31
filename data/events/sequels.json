@@ -173,6 +173,7 @@
         "success": {
           "effects": { "will": 9, "sanity": -8 },
           "setFlags": ["moon_question"],
+          "clue": "feet",
           "text": "Elles s'arrêtent d'un coup au milieu d'un champ. À cet endroit, un doigt a écrit dans la poussière : « Qui a tué ma mère ? » Tu lèves les yeux vers la lune, et tu mets longtemps à rentrer."
         },
         "failure": {

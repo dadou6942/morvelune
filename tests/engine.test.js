@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { adult, content, inEvent, withFamily } from './helpers.js';
+import { adult, content, inEvent, situation, withFamily } from './helpers.js';
 import { nextRandom, tryLuck } from '../js/engine/rng.js';
 import { fillText, typeset } from '../js/engine/text.js';
 import { applyEffects, chanceOf, effectiveStat, healthCap } from '../js/engine/stats.js';
@@ -92,13 +92,6 @@ test('the yearly preview is what the year really does', () => {
   }
 });
 
-// The trade, the shop or the journey an event is about.
-const working = ({ stage, requires = {} }) => ({
-  job: requires.job ? { id: requires.job.id, grade: requires.job.grade ?? 0, years: 3 } : null,
-  shop: requires.shop ? { level: requires.shop, founder: 'Aldric' } : null,
-  journey: stage === 'road' ? { id: content.trade.deals[0].id, sale: 21 } : null,
-});
-
 // A life in which the event can happen: with the relatives it calls for, or as an heir.
 function playable(event, seed) {
   const cast = event.cast ?? {};
@@ -112,7 +105,7 @@ function playable(event, seed) {
   if (cast.grandchild) kin.family.people.push({ ...child, id: 98, parent: child.id });
   if (cast.late) kin.family.late = { ...kin.family.spouse, id: 99 };
   if (event.requires?.family?.married === false || Object.keys(cast).some((role) => role.startsWith('suitor'))) kin.family.spouse = null;
-  Object.assign(kin, working(event));
+  Object.assign(kin, situation(event));
   if (event.requires?.heir) kin.home = { guardian: 'ton oncle', elder: 'ta mère', parent: 'ta mère', parentGender: 'female' };
   return kin;
 }
@@ -121,7 +114,7 @@ test('choice previews match the real outcome, for every choice of every event', 
   for (const event of content.events) {
     for (let seed = 1; seed <= 6; seed += 1) {
       const life = inEvent(playable(event, seed), event.id);
-      life.stats.gold = 30;
+      life.stats.gold = 60;
       for (const option of listChoices(life, content, event)) {
         const after = chooseOption(life, content, option.index);
         if (after.phase === 'fight') {

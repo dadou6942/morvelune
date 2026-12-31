@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { adult, content, inEvent, withFamily } from './helpers.js';
 import {
-  chooseAction, chooseJob, chooseOption, listActions, listChoices, openDeals, openShop, previewAction, previewJourney, previewUpkeep,
+  chooseAction, chooseJob, chooseOption, currentEvent, listActions, listChoices, openDeals, openShop, previewAction, previewJourney, previewUpkeep,
   proceed, startJourney, succeed,
 } from '../js/engine/life.js';
 import { examDue, jobOf, listJobs, yearsLeft } from '../js/engine/jobs.js';
@@ -132,7 +132,7 @@ test('one only leaves with enough left for bread', () => {
 });
 
 test('a journey takes the year, and what is announced is what happens', () => {
-  let [arrived, troubled] = [0, 0];
+  let [arrived, troubled, met] = [0, 0, 0];
   let expected = 0;
   for (let seed = 1; seed <= 900; seed += 1) {
     const life = rich({}, seed * 7919);
@@ -141,7 +141,12 @@ test('a journey takes the year, and what is announced is what happens', () => {
     const after = startJourney(life, content, offer.deal.id);
     expected += offer.safe / 100;
     const upkeep = previewUpkeep(life, content).changes;
-    if (after.phase === 'event') {
+    if (currentEvent(after, content)?.stage === 'town') {
+      met += 1;
+      assert.equal(after.journey, null);
+      assert.equal(after.stats.gold, 90 - offer.cost + offer.sale + deltaOf(upkeep, 'gold'), 'the goods are sold first');
+      assert.equal(deltaOf(after.current.prelude.changes, 'gold'), after.stats.gold - 90);
+    } else if (after.phase === 'event') {
       troubled += 1;
       assert.equal(after.current.eventId, offer.road.id);
       assert.equal(after.journey.sale, offer.sale);
@@ -157,7 +162,8 @@ test('a journey takes the year, and what is announced is what happens', () => {
       assert.equal(proceed(after, content).age, life.age + 1);
     }
   }
-  assert.ok(Math.abs(arrived - expected) < 45, `${arrived} arrived, ${Math.round(expected)} announced, ${troubled} in trouble`);
+  assert.ok(Math.abs(met / (met + arrived) - content.trade.journeys.townChance) < 0.08, `${met} people met in town`);
+  assert.ok(Math.abs(arrived + met - expected) < 45, `${arrived + met} arrived, ${Math.round(expected)} announced, ${troubled} in trouble`);
 });
 
 test('losing half of the goods, or all of them, is said and counted', () => {

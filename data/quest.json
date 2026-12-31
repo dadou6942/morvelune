@@ -1,0 +1,171 @@
+{
+  "title": "Qui a tué la lune ?",
+  "minAge": 18,
+  "clueWeight": 2.2,
+  "clues": [
+    {
+      "id": "ladder",
+      "icon": "ladder",
+      "name": "L'échelle du roi",
+      "text": "L'année où la lune est morte, le roi a commandé une échelle de neuf cents pieds. Le charpentier n'a jamais été payé, et on ne lui a pas dit à quoi elle servait.",
+      "hint": "Quelqu'un en a peut-être gardé la trace, au temple ou chez un artisan de la ville."
+    },
+    {
+      "id": "torn",
+      "icon": "page",
+      "name": "Les pages arrachées",
+      "text": "Le lendemain de la mort de la lune, le palais a fait arracher le mois de septembre dans tous les registres du pays.",
+      "hint": "Cherche du côté des vieux papiers, en ville ou dans la cave de la confrérie."
+    },
+    {
+      "id": "saw",
+      "icon": "saw",
+      "name": "Le deuxième bruit",
+      "text": "Sous le grincement de la lune, il y a un autre bruit, plus régulier. On dirait quelqu'un qui scie. Il ne s'arrête jamais.",
+      "hint": "Quelqu'un entend peut-être mieux que toi, au village."
+    },
+    {
+      "id": "apron",
+      "icon": "apron",
+      "name": "Le tablier de cuir",
+      "text": "Plusieurs personnes du village font le même rêve. Elles montent à une échelle très haute, et il y a un tablier de boucher sur le dernier barreau.",
+      "hint": "Cet indice vient la nuit, quand la santé mentale baisse."
+    },
+    {
+      "id": "sack",
+      "icon": "sack",
+      "name": "Le sac trempé",
+      "text": "La nuit où la lune est morte, un homme est sorti du palais avec un sac trempé et un ordre du roi. Le garde a vu le sac bouger.",
+      "hint": "Les vieux du village racontent des histoires que plus personne n'écoute."
+    },
+    {
+      "id": "road",
+      "icon": "road",
+      "name": "La route effacée",
+      "text": "Une route pavée passe sous le cimetière et monte vers la colline. Le nom gravé sur les bornes a été effacé au burin.",
+      "hint": "Il y a peut-être quelque chose sous la terre du village."
+    },
+    {
+      "id": "cry",
+      "icon": "tear",
+      "name": "Onze nuits",
+      "text": "On raconte que le pays est resté silencieux pendant onze jours. En vérité, quelque chose de petit pleurait sous la terre, et tout le monde se taisait pour l'écouter.",
+      "hint": "Il faudrait parler à quelqu'un qui était là, ou lire ce que les premiers veilleurs ont écrit."
+    },
+    {
+      "id": "song",
+      "icon": "note",
+      "name": "Le dernier couplet",
+      "text": "Le dernier couplet de la chanson dit que la lune était pleine, et qu'elle est descendue se cacher. On dit aussi « pleine » pour une vache qui attend un veau.",
+      "hint": "La vieille chanson de la lune a un couplet de plus. Quelqu'un le connaît encore."
+    },
+    {
+      "id": "feet",
+      "icon": "feet",
+      "name": "Les petits pieds blancs",
+      "text": "Certaines nuits, des pieds nus et minuscules laissent des traces blanches dans la poussière. Elles vont jusqu'à la chapelle et s'arrêtent devant le mur.",
+      "hint": "Regarde par terre devant ta porte, les matins d'hiver."
+    },
+    {
+      "id": "hanged",
+      "icon": "rope",
+      "name": "Les trois pendus",
+      "text": "Trois hommes se sont vantés d'avoir tué la lune, et le roi les a fait pendre. Ils mentaient. Le juge le savait.",
+      "hint": "Un procès laisse toujours des traces, chez les scribes, en ville ou dans la mémoire d'une Elfe."
+    },
+    {
+      "id": "princess",
+      "icon": "crown",
+      "name": "La princesse",
+      "text": "Le roi avait une fille de six ans. Elle demandait la lune tous les soirs, et son père ne lui avait jamais rien refusé.",
+      "hint": "Les affaires du palais se vendent en ville. Les doyens de la confrérie en savent plus."
+    },
+    {
+      "id": "grave",
+      "icon": "lock",
+      "name": "La tombe sans nom",
+      "text": "Sous la chapelle, il y a une tombe très petite et sans nom. Depuis trois cents ans, quelqu'un reste devant la porte.",
+      "hint": "La confrérie sait où sont toutes les tombes, même celles dont elle ne parle pas."
+    }
+  ],
+  "steps": [
+    {
+      "id": "hill",
+      "needs": 3,
+      "event": "quest_hill",
+      "icon": "ladder",
+      "name": "La colline",
+      "text": "Plusieurs indices mènent à la colline, derrière le village. Plus personne n'y monte, et personne ne sait dire pourquoi.",
+      "leaving": "Un matin d'avril, tu prends du pain, une lanterne et une corde, et tu montes sur la colline.",
+      "found": "La sentinelle gardait une tablette de bois, avec les ordres du roi : « Laisser monter le boucher. Ne laisser descendre personne. » La date est celle de l'année où la lune est morte.",
+      "known": "Le roi a fait monter un boucher à l'échelle. Ensuite, plus personne n'avait le droit de redescendre."
+    },
+    {
+      "id": "archives",
+      "needs": 6,
+      "event": "quest_archives",
+      "icon": "book",
+      "name": "Les archives du palais",
+      "text": "Le roi a donné des ordres, et un palais garde tout. Les papiers de cette année-là sont dans ses caves.",
+      "leaving": "Tu pars pour le palais avec le carnet de ta famille cousu dans ton manteau.",
+      "found": "Tu trouves un deuxième ordre, écrit de la main du roi : « Elle pleure, et elle fait peur à ma fille. Cachez-la. Découpez l'autre jusqu'au dernier morceau, pour que personne ne sache. »",
+      "known": "Le boucher avait rapporté au palais quelque chose de petit, qui pleurait. Le roi l'a fait cacher. Puis il a fait découper la lune, pour que personne ne sache."
+    },
+    {
+      "id": "chapel",
+      "needs": 9,
+      "event": "quest_chapel",
+      "icon": "lock",
+      "name": "Sous la chapelle",
+      "text": "Ce que le roi a fait cacher est tout près. Tout mène à la chapelle du cimetière, et à l'escalier derrière l'autel.",
+      "leaving": "Tu attends une nuit sans vent, et tu entres dans la chapelle.",
+      "found": "Dans une petite caisse, il y a une lune. Elle est blanche, grande comme un enfant de deux ans, et elle respire. Elle ouvre les yeux quand tu approches la lanterne. Sur le couvercle, on a gravé : « Elle a pleuré onze nuits. Pardon. »",
+      "known": "La princesse avait demandé la lune. Cette nuit-là, la lune était pleine : elle est descendue sur la colline pour avoir son petit. Le boucher du roi a tué la mère et rapporté le petit dans un sac. Il pleurait, et la princesse a eu peur. Le roi l'a fait enterrer vivant, puis il a renvoyé le boucher découper la mère. Personne n'a jamais annulé cet ordre. Le boucher est mort, et il scie toujours. La poussière qui tombe, c'est sa sciure."
+    },
+    {
+      "id": "choice",
+      "needs": 9,
+      "event": "quest_choice",
+      "icon": "moon",
+      "name": "Le dernier choix",
+      "text": "Ta famille sait tout. Il reste à décider ce qu'elle en fait. Ce choix marquera tous ceux qui viendront après toi.",
+      "leaving": "Tu passes des mois à y penser. Un soir, tu prends ta lanterne et tu descends sous la chapelle."
+    }
+  ],
+  "endings": [
+    {
+      "id": "freed",
+      "icon": "moon",
+      "name": "La petite lune est libre",
+      "mark": "Ta lignée : +1 santé mentale par an",
+      "text": "Une toute petite lune éclaire les nuits de Morvelune. Elle passe plus lentement au-dessus de ta maison qu'ailleurs.",
+      "yearly": { "sanity": 1 }
+    },
+    {
+      "id": "stopped",
+      "icon": "saw",
+      "name": "Le boucher a posé sa scie",
+      "mark": "Ta lignée : −1 Pâleur par an",
+      "text": "Plus rien ne tombe du ciel. La vieille poussière est encore partout, mais elle ne se renouvelle plus.",
+      "yearly": { "corruption": -1 }
+    },
+    {
+      "id": "kept",
+      "icon": "lock",
+      "name": "Le secret est gardé",
+      "mark": "Ta lignée : +5 or par an",
+      "text": "La caisse est refermée. La confrérie verse une pension à ta famille et ne dit jamais pourquoi.",
+      "income": 5
+    },
+    {
+      "id": "sold",
+      "icon": "crown",
+      "name": "La petite lune est vendue",
+      "mark": "Ta lignée : −1 santé mentale par an, et chaque héritier commence avec +20 de réputation",
+      "text": "La petite lune est dans une cage, au sommet du palais. Les nobles saluent ta famille. La nuit, on l'entend pleurer.",
+      "good": false,
+      "yearly": { "sanity": -1 },
+      "start": { "reputation": 20 }
+    }
+  ]
+}
