@@ -4,13 +4,14 @@
 import { pick, randomInt } from './rng.js';
 import { clamp, healthCap } from './stats.js';
 import { inheritGear } from './gear.js';
+import { endingOf, newNotebook } from './quest.js';
 import { childrenOf, findPerson, livingChildren, newFamily, TALENTS } from './family.js';
 
 const byId = (list, id) => list.find((item) => item.id === id);
 const NAME_MAX = 40;
 
 export function newLineage() {
-  return { generation: 1, ancestors: [], seen: {} };
+  return { generation: 1, ancestors: [], seen: {}, notebook: newNotebook() };
 }
 
 export const yearOf = (life) => life.born + life.age;
@@ -32,7 +33,8 @@ function goldShare(life, content, heir) {
 // The heir's statistics on the first day of their reign.
 export function heirStats(life, content, heir) {
   const { startingStats, adultAge, inheritance } = content.balance;
-  const sources = [byId(content.races, heir.race), byId(content.qualities, heir.quality), byId(content.flaws, heir.flaw)];
+  const sources = [byId(content.races, heir.race), byId(content.qualities, heir.quality), byId(content.flaws, heir.flaw),
+    endingOf(life, content)].filter(Boolean);
   const stats = {};
   for (const { id, min, max } of content.stats) {
     const own = TALENTS.includes(id) ? heir.stats[id]
@@ -116,7 +118,7 @@ function familyOf(life, content, heir) {
 function remember(life, heir) {
   const { name, gender, race } = life.character;
   return {
-    name, gender, race, born: life.born, age: life.age, epitaph: life.death.epitaph, job: life.job,
+    name, gender, race, born: life.born, age: life.age, epitaph: life.death.epitaph, job: life.job, guild: life.guild?.rank ?? null,
     children: life.family.people.filter((p) => p.parent === null)
       .map((p) => ({ name: p.name, gender: p.gender, age: p.age, state: p.state, heir: p === heir })),
   };
@@ -130,7 +132,7 @@ export function startHeirLife(previous, content, heirId, tell) {
 
   const { adultAge, childhoodSlots } = content.balance;
   const origin = byId(content.origins, dead.character.origin);
-  const { generation, ancestors, seen } = dead.lineage;
+  const { generation, ancestors, seen, notebook } = dead.lineage;
   const life = {
     ...dead,
     phase: heir.age < adultAge ? 'birth' : 'actions',
@@ -165,12 +167,14 @@ export function startHeirLife(previous, content, heirId, tell) {
     battles: { fought: 0, won: 0 },
     fight: null,
     job: null,
+    guild: null,
     journey: null,
     family: familyOf(dead, content, heir),
     lineage: {
       generation: generation + 1,
       ancestors: [...ancestors, remember(dead, heir)],
       seen: { ...seen, ...Object.fromEntries(Object.keys(dead.seen).map((id) => [id, generation])) },
+      notebook,
     },
   };
   if (heir.age < adultAge) {

@@ -1,11 +1,12 @@
 // The village, as a picture: every place one can go to without spending the year.
-// The forge, the market, the hall where trades are chosen, and the family shop.
+// The forge, the market, the hall where trades are chosen, the family shop and the gravediggers' chapel.
 
-import { listActions, openDeals, previewAction, previewJourney, tell } from '../engine/life.js';
+import { isLastYear, listActions, openDeals, previewAction, previewJourney, tell } from '../engine/life.js';
 import { effectiveStat, statInfo } from '../engine/stats.js';
 import { smithOffers } from '../engine/gear.js';
 import { gradeName, jobOf, listJobs, perkOf, yearsLeft } from '../engine/jobs.js';
 import { shopIncome, shopOffer } from '../engine/trade.js';
+import { foeOf, joinOffer, missionFor, missionsLeft, rankName, registerFor } from '../engine/guild.js';
 import { fillText } from '../engine/text.js';
 import { openPanelDialog, showCards } from './cards.js';
 import { changeList, deadlyMark, h, oddsBar, signed } from './dom.js';
@@ -24,6 +25,14 @@ export function examWords(life, content) {
   const next = gradeName(content, { ...life.job, grade: life.job.grade + 1 }, life.character.gender).toLowerCase();
   return left === 1 ? `Ta prochaine année de travail sera une épreuve pour devenir ${next}.`
     : `Encore ${left - 1}\u00a0an${left > 2 ? 's' : ''} de travail avant l'épreuve pour devenir ${next}.`;
+}
+
+// What is left to do before the next rank, and what it brings.
+export function rankWords(life, content) {
+  const left = missionsLeft(life, content);
+  if (left === null) return 'Personne n\'est au-dessus de toi.';
+  const next = rankName(content, life.guild.rank + 1, life.character.gender).toLowerCase();
+  return `Encore ${left}\u00a0mission${left > 1 ? 's' : ''} avant de devenir ${next}.`;
 }
 
 export function createVillagePanel({ content, handlers, onLeave }) {
@@ -210,6 +219,76 @@ export function createVillagePanel({ content, handlers, onLeave }) {
     await showCards([{ art: 'shop', over: name, title: shopName(), body: [h('p', {}, life.log.at(-1).text), h('p', {}, `Elle rapporte ${gold(income)} par an.`)] }]);
   }
 
+  // ---------- the chapel, where the brotherhood meets
+
+  function rankBar() {
+    const { ranks } = content.guild;
+    return h('ol', { class: 'ranks' }, ranks.map((_, index) =>
+      h('li', { class: !life.guild || index > life.guild.rank ? '' : index === life.guild.rank ? 'is-now' : 'is-past' }, rankName(content, index, life.character.gender))));
+  }
+
+  function outside() {
+    const { needs, has, headStart, enabled } = joinOffer(life, content);
+    const need = statInfo(content, needs.stat).name;
+    return [
+      say(content.guild.about),
+      rankBar(),
+      h('div', { class: 'about' },
+        h('h3', {}, 'Ce que tu y gagnes'),
+        h('p', {}, content.guild.ranks[0].perk),
+        h('p', {}, 'Chaque année, une mission payée. Avec les grades, de meilleures missions et les vieux registres.'),
+        h('p', { class: has < needs.value ? 'is-bad' : '' }, `Demande ${needs.value} en ${need}. Tu as ${has}.`),
+        headStart > 0 && h('p', { class: 'is-good' }, 'On te connaît déjà : tu entres avec une mission d\'avance.')),
+      h('button', { class: 'button is-main', type: 'button', disabled: !enabled, 'data-join': '', onclick: join },
+        'Entrer dans la confrérie', changeList(content, [{ stat: 'reputation', delta: content.guild.joining.reputation }])),
+      say(`Tu gardes ton métier. La confrérie donne aussi des ordres : après ${content.guild.maxRefusals} refus, tu perds un grade.`),
+    ];
+  }
+
+  // A year given to the brotherhood is started from the chapel, and lived outside of it.
+  const leaveFor = (handler) => () => {
+    visit.dialog.close();
+    handler();
+  };
+  const fatalYear = () => isLastYear(life, content) && deadlyMark();
+
+  function missionCard(mission) {
+    if (!mission) return h('div', { class: 'about' }, h('p', {}, "La confrérie n'a pas de mission pour toi cette année. Les morts se tiennent tranquilles."));
+    const foe = foeOf(mission, content);
+    return h('div', { class: 'mission on-pale' },
+      h('h3', {}, mission.title),
+      h('p', {}, mission.brief),
+      h('p', { class: 'mission-facts' },
+        h('span', {}, 'Payé ', changeList(content, [{ stat: 'gold', delta: mission.pay }])),
+        foe && h('span', {}, 'Ennemi possible : ', h('b', {}, foe.name.charAt(0).toLowerCase() + foe.name.slice(1)))),
+      h('button', { class: 'button is-dark', type: 'button', 'data-mission': '', onclick: leaveFor(handlers.onMission) }, 'Accepter la mission', fatalYear()));
+  }
+
+  function inside() {
+    const register = registerFor(life, content);
+    const { rank, refusals } = life.guild;
+    return [
+      rankBar(),
+      say(rankWords(life, content), ' ', content.guild.ranks[rank].perk),
+      refusals > 0 && h('p', { class: 'say is-bad' }, 'Tu as déjà refusé un ordre. Au prochain refus, tu perds un grade.'),
+      missionCard(missionFor(life, content)),
+      register && h('button', { class: 'button', type: 'button', 'data-register': '', onclick: leaveFor(handlers.onReading) },
+        'Lire les vieux registres', h('small', {}, `Ils parlent de l'année où la lune est morte`), fatalYear()),
+      say(register ? "Une mission ou une lecture prend toute l'année." : "Une mission prend toute l'année."),
+    ];
+  }
+
+  const chapel = () => ({ title: 'La confrérie', content: (life.guild ? inside() : outside()).filter(Boolean) });
+
+  async function join() {
+    handlers.onGuild();
+    if (!life.guild) return;
+    await showCards([{
+      art: 'shovel', over: 'La confrérie des fossoyeurs', title: rankName(content, life.guild.rank, life.character.gender),
+      body: [h('p', {}, life.log.at(-1).text), h('p', {}, rankWords(life, content))],
+    }]);
+  }
+
   // ---------- the forge
 
   const forge = () => {
@@ -229,7 +308,10 @@ export function createVillagePanel({ content, handlers, onLeave }) {
     const { discount } = perkOf(life, content);
     const cheapest = Math.min(...deals.map(({ needs }) => needs));
     const tooYoung = `À partir de ${content.combat.minAge} ans`;
+    const { minAge } = content.guild;
     return [
+      { id: 'chapel', name: 'La chapelle', view: life.age >= minAge && chapel,
+        note: life.age < minAge ? `À partir de ${minAge} ans` : life.guild ? rankName(content, life.guild.rank, life.character.gender) : 'La confrérie' },
       { id: 'hall', name: 'Maison commune', note: job ? gradeName(content, life.job, life.character.gender) : 'Choisir un métier', view: hall },
       { id: 'shop', name: shopName(), note: life.shop ? `+${gold(shopIncome(life, content))} par an` : `À vendre, ${gold(content.trade.shop[0].price)}`, view: store },
       { id: 'market', name: 'Le marché', view: deals.length > 0 && market,
@@ -247,14 +329,14 @@ export function createVillagePanel({ content, handlers, onLeave }) {
 
   return {
     element,
-    update(next, decay) {
+    update(next, { decay, sky }) {
       life = next;
       if (life.phase !== 'actions') {
         visit?.dialog.close();
         places.replaceChildren();
         return;
       }
-      scene.show({ shop: Boolean(life.shop), decay });
+      scene.show({ shop: Boolean(life.shop), decay, sky });
       owned.replaceChildren(purse());
       places.replaceChildren(
         ...listPlaces().map(({ id, name, note, view }) => h('li', { class: `place is-${id}` },

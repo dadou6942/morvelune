@@ -92,7 +92,7 @@ button { cursor: pointer; }
   border: 0;
   clip-path: var(--chipped);
 }
-.choice:not(:disabled), .button.is-main, .card, .radio input:checked + span {
+.choice:not(:disabled), .button.is-main:not(:disabled), .card, .mission, .radio input:checked + span {
   --soft: #3c4a53;
   --good: #2f5f35;
   --bad: #97321f;
@@ -412,8 +412,8 @@ dialog::backdrop { background: rgb(18 26 33 / 0.84); }
 .place { position: absolute; width: 42%; max-width: 17rem; }
 .place button { width: 100%; padding: 6rem 0 0; border: 0; background: none; text-align: left; }
 .is-hall, .is-market, .is-home { right: 4%; }
-.is-shop, .is-forge { left: 4%; }
-.is-hall { top: calc(39.6% - 6rem); }
+.is-chapel, .is-shop, .is-forge { left: 4%; }
+.is-chapel, .is-hall { top: calc(39.6% - 6rem); }
 .is-shop, .is-market { top: calc(66.2% - 6rem); }
 .is-forge, .is-home { bottom: 0.6rem; }
 .place.is-home button { padding-top: 1rem; }
@@ -441,6 +441,19 @@ dialog::backdrop { background: rgb(18 26 33 / 0.84); }
   .place button:hover:not(:disabled) .sign { background: #fff; }
   .place.is-home button:hover .sign { background: var(--slab-lit); }
 }
+
+/* The chapel: four ranks, a mission on pale paper. */
+.ranks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3rem; }
+.ranks li { padding-top: 0.4rem; border-top: 0.4rem solid var(--slab-lit); color: var(--ash); font-size: 0.9375rem; line-height: 1.15; }
+.ranks .is-past { border-color: var(--ash); }
+.ranks .is-now { border-color: var(--coin); color: var(--coin); font-weight: 700; }
+.mission { display: grid; gap: 0.5rem; padding: 0.75rem 0.9rem 0.9rem; clip-path: var(--chipped); line-height: 1.3; }
+.mission h3 { font-size: 1.5rem; line-height: 1.05; }
+.mission-facts { display: flex; flex-wrap: wrap; gap: 0.1rem 1.2rem; color: var(--soft); font-size: 1rem; }
+.mission-facts > span { display: inline-flex; flex-wrap: wrap; gap: 0 0.4em; }
+.mission-facts b { color: var(--deep); }
+.pop .button .changes { justify-content: center; font-size: 1rem; }
+.pop:is([data-fit="3"], [data-fit="4"]) .mission { gap: 0.35rem; padding-block: 0.55rem 0.65rem; font-size: 0.9375rem; line-height: 1.22; }
 
 /* Trades: six to compare, one of them told in full. */
 .trades { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
@@ -514,6 +527,7 @@ dialog::backdrop { background: rgb(18 26 33 / 0.84); }
   background: var(--deep);
 }
 .tab {
+  position: relative;
   display: grid;
   justify-items: center;
   align-content: center;
@@ -551,6 +565,36 @@ dialog::backdrop { background: rgb(18 26 33 / 0.84); }
 .talent-line { display: flex; align-items: center; gap: 0.45rem; font-size: 1.375rem; }
 .talent-line .icon { width: 1.5rem; height: 1.5rem; color: var(--coin); }
 .talent > span:last-child { color: var(--ash); }
+
+/* ---------- the notebook, second page of the chronicle ---------- */
+
+.segments { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; padding: 0.25rem; background: var(--deep); clip-path: var(--chipped); }
+.segments button { position: relative; min-height: 2.75rem; border: 0; background: none; color: var(--ash); font-weight: 700; }
+.segments button[aria-pressed="true"] { background: var(--slab-lit); color: var(--dust); clip-path: var(--chipped); }
+.has-news::after { content: ""; position: absolute; top: 0.45rem; left: calc(50% + 0.85rem); width: 0.6rem; height: 0.6rem; background: var(--coin); }
+.segments .has-news::after { left: auto; right: 0.8rem; top: calc(50% - 0.3rem); }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.clues { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.45rem; }
+.clue { position: relative; display: grid; place-items: center; min-height: 3.75rem; background: var(--slab); color: var(--ash); clip-path: var(--chipped); }
+.clue .icon { width: 2rem; height: 2rem; }
+.clue.is-found { background: var(--slab-lit); color: var(--pallor); }
+.clue-gap { font: 400 1.5rem/1 var(--display); opacity: 0.75; }
+.clue[aria-pressed="true"] { background: var(--dust); color: var(--deep); }
+.next-step { display: grid; gap: 0.5rem; line-height: 1.3; }
+.next-step h3 { display: flex; align-items: center; gap: 0.5rem; }
+.next-step h3 .icon { width: 1.5rem; height: 1.5rem; color: var(--coin); }
+.next-step.is-far { color: var(--ash); }
+.lasting { font-weight: 700; }
+.life:is([data-fit="1"], [data-fit="2"]) .clue { min-height: 3.1rem; }
+.life:is([data-fit="3"], [data-fit="4"]) .clue { min-height: 2.75rem; }
+.life:is([data-fit="3"], [data-fit="4"]) .clue .icon { width: 1.625rem; height: 1.625rem; }
+.life[data-fit="4"] .clue { min-height: 2.25rem; }
+.life[data-fit="4"] .is-notebook .mark { min-height: 1.75rem; }
+.life[data-fit="4"] .is-notebook { gap: 0.35rem; }
+.life[data-fit="4"] .is-notebook .segments button { min-height: 2.25rem; }
+.life[data-fit="4"] .is-notebook .explain { gap: 0.15rem; padding-block: 0.4rem 0.5rem; font-size: 0.9375rem; line-height: 1.18; }
+.life[data-fit="4"] .is-notebook h3 { font-size: 1.25rem; }
+.life[data-fit="4"] .next-step { gap: 0.25rem; font-size: 0.9375rem; line-height: 1.18; }
 
 /* ---------- family ---------- */
 
@@ -686,6 +730,9 @@ dialog::backdrop { background: rgb(18 26 33 / 0.84); }
 .life:is([data-fit="3"], [data-fit="4"]) .slot { padding-block: 0.3rem; line-height: 1.1; }
 .life:is([data-fit="3"], [data-fit="4"]) .slot .icon { width: 1.5rem; height: 1.5rem; }
 .life[data-fit="4"] .stat-row { min-height: 1.75rem; }
+.life:is([data-fit="3"], [data-fit="4"]) .slots.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; }
+.life:is([data-fit="3"], [data-fit="4"]) .is-three .icon { display: none; }
+.life:is([data-fit="3"], [data-fit="4"]) .is-three .slot { padding-inline: 0.5rem; overflow-wrap: anywhere; }
 .life[data-fit="4"] .sheet .explain { min-height: 5.5rem; padding-block: 0.5rem 0.6rem; gap: 0.3rem; }
 .life:is([data-fit="3"], [data-fit="4"]) .if-room { display: none; }
 .life:is([data-fit="3"], [data-fit="4"]) .if-room + .sentence::first-letter { text-transform: uppercase; }
@@ -720,12 +767,16 @@ dialog::backdrop { background: rgb(18 26 33 / 0.84); }
   .story, .life .panel { grid-area: 1 / 2 / 4 / 3; width: min(100%, 46rem); margin-inline: auto; padding: 3.5rem 2.5rem 2rem; overflow-y: auto; }
   .reread { display: none; }
   .life[data-panel] .chronicle { display: block; grid-area: 1 / 3 / 4 / 4; width: auto; margin: 0; padding: 3.5rem 1.5rem 2rem; background: var(--deep); font-size: 1.0625rem; }
+  .life[data-panel] .chronicle.is-notebook { display: grid; }
   .chronicle h2 { margin-bottom: 1rem; }
+  .segments { margin-bottom: 1rem; background: var(--night); }
+  .life[data-panel] .chronicle.is-notebook { gap: 0.8rem; padding-bottom: 1rem; }
+  .is-notebook :is(h2, .segments) { margin-bottom: 0; }
   .village { grid-area: 1 / 2 / 4 / 3; }
   .village-top { padding-top: 1.5rem; }
   .village-top h2 { font-size: 2.5rem; }
   .place button { padding-top: 9rem; }
-  .is-hall { top: calc(39.6% - 9rem); }
+  .is-chapel, .is-hall { top: calc(39.6% - 9rem); }
   .is-shop, .is-market { top: calc(66.2% - 9rem); }
   .is-forge, .is-home { bottom: 1.2rem; }
   .action-grid > .to-village:nth-child(odd) { grid-column: auto; }

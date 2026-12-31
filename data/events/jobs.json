@@ -1014,6 +1014,37 @@
     ]
   },
   {
+    "id": "scribe_trial",
+    "stage": "job",
+    "title": "Un très vieux procès",
+    "requires": { "job": { "id": "scribe" } },
+    "text": "On te donne à recopier un procès vieux de trois cents ans, parce que l'encre s'efface. Trois hommes ont été pendus pour avoir tué la lune.",
+    "choices": [
+      {
+        "text": "Lire avant de recopier",
+        "outcome": {
+          "effects": { "cunning": 3 },
+          "clue": "hanged",
+          "text": "Les trois hommes avouent, et aucun ne raconte la même chose. L'un dit qu'il a tiré une flèche, l'autre qu'il a prié très fort. Le juge a écrit dans la marge : « Ils mentent. Pendre quand même. »"
+        }
+      },
+      {
+        "text": "Recopier sans lire",
+        "outcome": {
+          "effects": { "gold": 9 },
+          "text": "Tu recopies quarante pages en trois jours et tu ne retiens rien. On te donne 9 pièces et on te félicite pour ton sérieux."
+        }
+      },
+      {
+        "text": "Corriger les fautes",
+        "outcome": {
+          "effects": { "reputation": 5, "will": 2 },
+          "text": "Tu corriges soixante-deux fautes, dont une dans le nom d'un des pendus. Un très vieux notaire vient te remercier en personne."
+        }
+      }
+    ]
+  },
+  {
     "id": "exam_gravedigger_1",
     "stage": "exam",
     "title": "Sous la glace",

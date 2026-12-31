@@ -2,7 +2,8 @@
 // and keeps the saved life up to date.
 
 import {
-  chooseAction, chooseInFight, chooseJob, chooseOption, createLife, openShop, proceed, setWish, startJourney, succeed,
+  chooseAction, chooseInFight, chooseJob, chooseOption, createLife, enterGuild, openShop, proceed, setWish, startJourney, startMission,
+  startReading, startSearch, succeed,
 } from '../engine/life.js';
 import { heirsOf } from '../engine/lineage.js';
 import { buyGear } from '../engine/gear.js';
@@ -37,6 +38,10 @@ export function startApp(root, content) {
       onBuy: (id) => commit(buyGear(life, content, id), { panel: 'village' }),
       onJob: (id) => commit(chooseJob(life, content, id), { panel: 'village' }),
       onShop: () => commit(openShop(life, content), { panel: 'village' }),
+      onGuild: () => commit(enterGuild(life, content), { panel: 'village' }),
+      onMission: () => commit(startMission(life, content)),
+      onReading: () => commit(startReading(life, content)),
+      onSearch: () => commit(startSearch(life, content)),
       onJourney: leaveOnJourney,
       onContinue: () => commit(proceed(life, content)),
       onHeir: (id) => commit(succeed(life, content, id)),

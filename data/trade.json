@@ -4,7 +4,8 @@
     "effects": { "health": -2 },
     "cunning": { "from": 30, "share": 0.5 },
     "safest": 90,
-    "riskiest": 25
+    "riskiest": 25,
+    "townChance": 0.5
   },
   "prices": [0.9, 1, 1.15],
   "deals": [

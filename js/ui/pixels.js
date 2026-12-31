@@ -81,3 +81,28 @@ export function paintMoon(ctx, { radius, cx, cy, decay }) {
     ctx.fillRect(px, py, 1, 1);
   }
 }
+
+// The two marks that the end of the long quest may leave on the horizon.
+
+export function paintLittleMoon(ctx, { cx, cy, radius }) {
+  for (let y = -radius - 2; y <= radius + 2; y += 1) {
+    for (let x = -radius - 2; x <= radius + 2; x += 1) {
+      const distance = Math.hypot(x, y);
+      if (distance > radius + 0.4) {
+        if (distance > radius + 2.4 || dither(cx + x, cy + y) > 0.35) continue;
+        ctx.fillStyle = COLORS.moon[1]; // the only light left up there
+      } else ctx.fillStyle = COLORS.moon[distance > radius - 1 && x + y > 0 ? 2 : 3];
+      ctx.fillRect(cx + x, cy + y, 1, 1);
+    }
+  }
+}
+
+const PALACE = ['....#......', '....#......', '...###.....', '...#o#.....', '...#o#...#.', '...###...#.', '...###..###', '.#.###..###', '.#.########', '###########', '###########', '###########', '###########'];
+
+export function paintPalace(ctx, x, bottom) {
+  PALACE.forEach((row, dy) => [...row].forEach((cell, dx) => {
+    if (cell === '.') return;
+    ctx.fillStyle = cell === 'o' ? COLORS.window : COLORS.shape;
+    ctx.fillRect(x + dx, bottom - PALACE.length + dy, 1, 1);
+  }));
+}

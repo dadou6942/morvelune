@@ -4,7 +4,7 @@
     "title": "La vieille route",
     "text": "En creusant des tombes derrière l'église, les hommes trouvent une route pavée. Elle date d'avant la mort de la lune, et elle est assez large pour quatre charrettes. Personne au village ne sait où elle mène.",
     "choices": [
-      { "text": "La suivre une heure", "outcome": { "effects": { "cunning": 1 }, "text": "Tu passes une borne, puis une autre. Sur chacune, on a effacé le nom de la ville à coups de burin. Tu fais demi-tour avant la nuit." } },
+      { "text": "La suivre une heure", "outcome": { "effects": { "cunning": 1 }, "clue": "road", "text": "Elle monte vers la colline. Tu passes une borne, puis une autre. Sur chacune, on a effacé le nom de la ville à coups de burin. Tu fais demi-tour avant la nuit." } },
       { "text": "Emporter quelques pavés", "outcome": { "effects": { "gold": 2 }, "text": "Les pavés sont bien taillés. Un maçon te les achète 2 pièces pour réparer sa cheminée." } },
       { "text": "Rentrer, il fait trop froid", "outcome": { "effects": { "health": 1 }, "text": "Tu rentres te chauffer. La semaine suivante, le prêtre fait recouvrir la route." } }
     ]
@@ -25,7 +25,7 @@
     "text": "Une Elfe de quatre cents ans attend derrière toi chez le boulanger. Elle était déjà adulte quand la lune est morte. Tu as le temps de lui poser une question.",
     "choices": [
       { "text": "Demander ce qu'elle a entendu", "outcome": { "effects": { "will": 1 }, "text": "Elle a entendu un grand craquement, puis plus rien pendant onze jours. Pendant ces onze jours, même les chiens n'ont pas aboyé." } },
-      { "text": "Demander qui l'a tuée", "outcome": { "effects": { "cunning": 1 }, "text": "À l'époque, trois hommes s'en sont vantés, et le roi les a fait pendre tous les trois. Elle ajoute que le premier était son mari, et qu'il mentait." } },
+      { "text": "Demander qui l'a tuée", "outcome": { "effects": { "cunning": 1 }, "clue": "hanged", "text": "À l'époque, trois hommes s'en sont vantés, et le roi les a fait pendre tous les trois. Elle ajoute que le premier était son mari, et qu'il mentait." } },
       { "text": "Lui laisser ta place", "outcome": { "effects": { "reputation": 1 }, "text": "Elle te remercie et achète le dernier pain blanc. Tu rentres avec du pain de son." } }
     ]
   },
@@ -165,7 +165,7 @@
     "title": "Le registre du temple",
     "text": "Tu aides le prêtre à vider la cave du temple. Vous trouvez le registre de l'année où la lune est morte. Les pages de l'automne ont été arrachées.",
     "choices": [
-      { "text": "Lire les pages qui restent", "outcome": { "effects": { "cunning": 2 }, "text": "L'été est ordinaire : des baptêmes, un vol de poules, un procès pour un mur. La dernière ligne note que le roi a commandé une échelle de neuf cents pieds." } },
+      { "text": "Lire les pages qui restent", "outcome": { "effects": { "cunning": 2 }, "clue": "ladder", "text": "L'été est ordinaire : des baptêmes, un vol de poules, un procès pour un mur. La dernière ligne note que le roi a commandé une échelle de neuf cents pieds." } },
       { "text": "En parler à la taverne", "outcome": { "effects": { "reputation": 1 }, "text": "On en discute pendant une semaine. Ensuite, le prêtre annonce que les rats ont mangé le registre." } },
       { "text": "Continuer à porter les caisses", "outcome": { "effects": { "strength": 1 }, "text": "Tu montes quarante caisses de cierges. Quand tu redescends, le prêtre est en train de cacher le registre sous sa robe." } }
     ]
@@ -173,11 +173,12 @@
   {
     "id": "blind_man",
     "title": "L'aveugle",
+    "requires": { "ending": false },
     "text": "Un aveugle te demande de lui décrire la lune. Il a perdu la vue à deux ans, et les gens lui répondent toujours autre chose.",
     "choices": [
       { "text": "Lui dire la vérité", "outcome": { "effects": { "will": 1 }, "text": "Tu lui parles du grand trou, des morceaux qui pendent et de la poussière. Il t'écoute avec attention. Il l'imaginait plus petite." } },
       { "text": "Dire qu'elle est belle", "outcome": { "effects": { "sanity": 2 }, "text": "Il sourit et te serre la main longtemps. Tu fais un détour, les semaines suivantes, pour ne plus passer devant lui." } },
-      { "text": "Demander ce qu'il entend", "outcome": { "effects": { "cunning": 1 }, "text": "Le grincement vient toujours du même côté, dit-il. Dessous, il y a un deuxième bruit, plus régulier, comme quelqu'un qui scie." } }
+      { "text": "Demander ce qu'il entend", "outcome": { "effects": { "cunning": 1 }, "clue": "saw", "text": "Le grincement vient toujours du même côté, dit-il. Dessous, il y a un deuxième bruit, plus régulier, comme quelqu'un qui scie." } }
     ]
   },
   {
@@ -219,7 +220,7 @@
     "title": "Le banc du vieil Orque",
     "text": "Un vieil Orque s'assoit chaque jour devant chez toi. Son ancêtre gardait la porte du palais la nuit où la lune est morte. Il le raconte à tout le monde, et plus personne ne l'écoute.",
     "choices": [
-      { "text": "L'écouter jusqu'au bout", "outcome": { "effects": { "cunning": 1 }, "text": "Cette nuit-là, un homme est sorti du palais avec un sac trempé. Le garde lui a ouvert la porte, parce que l'homme avait un ordre du roi." } },
+      { "text": "L'écouter jusqu'au bout", "outcome": { "effects": { "cunning": 1 }, "clue": "sack", "text": "Cette nuit-là, un homme est sorti du palais avec un sac trempé. Le garde lui a ouvert la porte, parce que l'homme avait un ordre du roi. Il a toujours juré que le sac bougeait." } },
       { "text": "Lui apporter à manger", "needsGold": 1, "outcome": { "effects": { "gold": -1, "reputation": 2 }, "text": "Il mange tout, sans parler de son ancêtre une seule fois. Il te rapporte l'assiette le lendemain, bien lavée." } },
       { "text": "Lui demander d'aller plus loin", "outcome": { "effects": { "sanity": 1, "reputation": -1 }, "text": "Il s'installe devant la maison d'en face. Un matin de janvier, on le trouve mort sur son banc." } }
     ]
@@ -298,13 +299,13 @@
   {
     "id": "ladder_dream",
     "title": "Toujours le même rêve",
-    "requires": { "stats": { "sanity": { "max": 55 } } },
+    "requires": { "stats": { "sanity": { "max": 55 } }, "ending": false },
     "text": "Depuis une semaine, tu fais le même rêve. Tu montes à une échelle très haute, dans le noir. En haut, quelqu'un te demande de ne pas faire de bruit.",
     "choices": [
       {
         "text": "Monter jusqu'en haut",
         "check": { "stat": "will", "difficulty": 42 },
-        "success": { "effects": { "will": 3 }, "text": "Tu arrives en haut. Il n'y a personne, seulement un tablier de cuir plié sur le dernier barreau. Le rêve ne revient plus." },
+        "success": { "effects": { "will": 3 }, "clue": "apron", "text": "Tu arrives en haut. Il n'y a personne, seulement un tablier de boucher, plié sur le dernier barreau. Le rêve ne revient plus." },
         "failure": { "effects": { "sanity": -4 }, "text": "Un barreau casse, et tu tombes longtemps. Tu te réveilles par terre, avec du sang dans la bouche." }
       },
       { "text": "En parler au prêtre", "outcome": { "effects": { "sanity": 4, "reputation": -1 }, "text": "Il écrit tout, puis il brûle la feuille devant toi. Trois autres personnes lui ont déjà raconté ce rêve cette année." } },
@@ -314,7 +315,7 @@
   {
     "id": "spouse_wine",
     "title": "Une vieille bouteille",
-    "cast": { "spouse": {} },
+    "cast": { "spouse": {  } },
     "text": "{spouse} a trouvé une bouteille de vin derrière le tonneau de sel. Elle date d'avant votre mariage. Ce soir, il n'y a que vous deux à la maison.",
     "choices": [
       { "text": "La boire ensemble", "outcome": { "effects": { "sanity": 3 }, "family": { "bond": { "spouse": 5 } }, "text": "Le vin a tourné en vinaigre. Vous le buvez quand même, avec des grimaces, et vous parlez jusqu'au milieu de la nuit." } },
@@ -364,6 +365,47 @@
       { "text": "Voir celui qui est en vie", "outcome": { "effects": { "sanity": 3 }, "text": "Il habite chez sa fille, près du feu. Il te prend pour quelqu'un d'autre et te raconte de très bons souvenirs." } },
       { "text": "Voir celui qui s'est relevé", "outcome": { "effects": { "will": 2, "sanity": -1 }, "text": "Il est assis contre le mur du cimetière, attaché à un anneau. Il ne te reconnaît pas. Tu restes une heure avec lui." } },
       { "text": "Écrire les neuf noms", "outcome": { "effects": { "cunning": 1 }, "text": "Pour trois d'entre eux, tu ne retrouves que le surnom. Tu donnes la feuille au prêtre, pour qu'il dise les noms à la messe." } }
+    ]
+  },
+  {
+    "id": "midwife_song",
+    "title": "Le dernier couplet",
+    "requires": { "lacksClue": "song" },
+    "text": "Une vieille sage-femme travaille chez tes voisins et chante pour passer le temps. C'est la chanson de la lune. Elle en connaît le dernier couplet, celui qu'on ne chante plus.",
+    "choices": [
+      {
+        "text": "Lui demander ce couplet",
+        "outcome": { "effects": { "cunning": 1 }, "clue": "song", "text": "« La lune était pleine, elle est descendue se cacher, et les hommes sont montés. » La sage-femme te rappelle qu'on dit « pleine » pour une vache aussi. Puis elle t'envoie chercher de l'eau chaude." }
+      },
+      { "text": "Porter l'eau chaude", "outcome": { "effects": { "reputation": 2 }, "text": "Tu fais onze allers-retours. C'est une fille, et elle va bien. Les voisins t'offrent un fromage." } },
+      { "text": "Rentrer chez toi", "outcome": { "effects": { "health": 1 }, "text": "Tu fermes les volets et tu dors. Le bébé, lui, commence à crier vers minuit, et il ne s'arrête qu'en mars." } }
+    ]
+  },
+  {
+    "id": "small_prints",
+    "title": "Des traces devant ta porte",
+    "requires": { "lacksClue": "feet" },
+    "text": "Ce matin, il y a des traces de pieds nus dans la poussière, devant ta porte. Elles sont très blanches et minuscules, comme celles d'un enfant de deux ans.",
+    "choices": [
+      {
+        "text": "Les suivre",
+        "check": { "stat": "will", "difficulty": 32 },
+        "success": { "effects": { "sanity": -2 }, "clue": "feet", "text": "Elles vont jusqu'à la chapelle du cimetière, s'arrêtent un moment devant le mur, puis disparaissent. Il a gelé toute la nuit, et tous les enfants du village dormaient chez eux." },
+        "failure": { "effects": { "sanity": -2 }, "text": "Le vent se lève et les efface avant le cimetière. Tu rentres et tu fermes la porte à clé." }
+      },
+      { "text": "Les balayer", "outcome": { "effects": { "sanity": -1, "reputation": 1 }, "text": "Tu balaies avant que les voisins les voient. Le lendemain, il y en a deux fois plus, et le balai a changé de place." } },
+      { "text": "Laisser un bol de lait dehors", "outcome": { "effects": { "sanity": 2 }, "text": "Le matin, le bol est vide et bien rangé contre le mur. Tu décides que c'est un chat." } }
+    ]
+  },
+  {
+    "id": "elf_confession",
+    "title": "L'Elfe veut te parler",
+    "requires": { "lacksClue": "cry" },
+    "text": "Une Elfe de quatre cents ans est en train de mourir, et elle te fait appeler. Elle dit qu'elle a menti toute sa vie sur les onze jours où le pays est resté silencieux.",
+    "choices": [
+      { "text": "L'écouter", "outcome": { "effects": { "sanity": -2 }, "clue": "cry", "text": "« Ce n'était pas le silence, dit-elle. Quelque chose de petit pleurait sous la terre, toutes les nuits, et tout le monde se taisait pour l'entendre. Nous le savions tous, et personne n'y est allé. »" } },
+      { "text": "Lui dire que c'est oublié", "outcome": { "effects": { "reputation": 1, "sanity": 1 }, "text": "Tu lui tiens la main et tu lui dis que cela n'a plus d'importance. Elle meurt dans la nuit, sans te contredire." } },
+      { "text": "Répondre que tu n'as pas le temps", "outcome": { "effects": { "reputation": -1, "health": 1 }, "text": "Elle meurt le lendemain. Elle t'a laissé sa place dans la file du boulanger, par écrit." } }
     ]
   }
 ]

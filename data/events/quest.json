@@ -1,0 +1,339 @@
+[
+  {
+    "id": "quest_hill",
+    "stage": "quest",
+    "title": "Le pied de l'échelle",
+    "text": "En haut de la colline, deux montants de bois sortent de la neige. C'est le pied d'une échelle. Elle monte dans la poussière, et tu n'en vois pas la fin. Un soldat mort garde le premier barreau, une lance à la main.",
+    "choices": [
+      {
+        "text": "Te battre avec la sentinelle",
+        "outcome": {
+          "text": "Tu fais un pas vers l'échelle. Il baisse sa lance.",
+          "fight": {
+            "foe": "hill_sentinel",
+            "win": {
+              "effects": { "reputation": 2, "strength": 3 },
+              "quest": "advance",
+              "text": "Tu prends la tablette de bois qu'il portait autour du cou. Puis tu l'enterres au pied de l'échelle, avec sa lance."
+            }
+          }
+        }
+      },
+      {
+        "text": "Lui annoncer la relève",
+        "check": { "stat": "cunning", "difficulty": 46 },
+        "success": {
+          "effects": { "cunning": 4 },
+          "quest": "advance",
+          "text": "Tu te mets au garde-à-vous et tu dis que c'est la relève. Il attend cette phrase depuis trois cents ans. Il te donne sa tablette et redescend de la colline."
+        },
+        "failure": {
+          "effects": { "health": -14 },
+          "text": "Il te demande le mot de passe. Tu en proposes trois. Au troisième, il te plante sa lance dans la cuisse.",
+          "death": {
+            "text": "Il te demande le mot de passe. Tu en proposes trois. Au troisième, il te plante sa lance dans le ventre et reprend sa place.",
+            "epitaph": "{Tué|Tuée} par une sentinelle, faute de mot de passe."
+          }
+        }
+      },
+      {
+        "text": "Lui proposer de l'enterrer",
+        "requires": { "guild": true },
+        "outcome": {
+          "effects": { "will": 3 },
+          "quest": "advance",
+          "text": "Tu lui montres ta pelle. Il réfléchit, te donne sa tablette et te suit jusqu'au cimetière. En trois cents ans, personne ne le lui avait proposé."
+        }
+      },
+      {
+        "text": "Redescendre",
+        "outcome": {
+          "effects": { "sanity": -2 },
+          "text": "Tu restes une heure à le regarder, puis tu rentres. L'enquête attendra une autre année."
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest_archives",
+    "stage": "quest",
+    "title": "Les archives du palais",
+    "text": "Les archives occupent trois étages de cave. Un employé très pâle tient le guichet. Il te faut une autorisation, et le bureau des autorisations est fermé depuis cent douze ans.",
+    "choices": [
+      {
+        "text": "Payer l'employé",
+        "needsGold": 25,
+        "outcome": {
+          "effects": { "gold": -25 },
+          "quest": "advance",
+          "text": "Il compte tes pièces deux fois et part déjeuner en laissant la clé sur le guichet. Son déjeuner dure quatre jours."
+        }
+      },
+      {
+        "text": "Faire la queue",
+        "check": { "stat": "will", "difficulty": 46 },
+        "success": {
+          "effects": { "will": 4, "sanity": -4 },
+          "quest": "advance",
+          "text": "Tu attends onze semaines sur un banc. L'employé finit par t'ouvrir, parce qu'il veut fermer."
+        },
+        "failure": {
+          "effects": { "sanity": -9 },
+          "text": "Tu attends jusqu'au printemps. Le jour où ton tour arrive, le guichet ferme pour inventaire."
+        }
+      },
+      {
+        "text": "Entrer la nuit, par les cuisines",
+        "check": { "stat": "cunning", "difficulty": 46 },
+        "success": {
+          "effects": { "cunning": 4 },
+          "quest": "advance",
+          "text": "Tu passes par la trappe à charbon. Tu cherches pendant trois nuits, et tu dors le jour derrière les impôts, où personne ne va."
+        },
+        "failure": {
+          "effects": { "health": -13, "reputation": -4 },
+          "text": "Les gardes te trouvent dans la réserve de jambons. Ils te battent et te jettent dehors, sans jambon.",
+          "death": {
+            "text": "Les gardes te trouvent dans la réserve de jambons. Ils frappent trop fort. Le rapport dit que tu es {tombé|tombée} dans l'escalier.",
+            "epitaph": "{Battu|Battue} à mort dans les cuisines du palais."
+          }
+        }
+      },
+      {
+        "text": "Montrer tes papiers de scribe",
+        "requires": { "job": { "id": "scribe" } },
+        "outcome": {
+          "effects": { "sanity": 3 },
+          "quest": "advance",
+          "text": "L'employé n'a pas vu de collègue depuis neuf ans. Il te donne la clé, une bougie et la moitié de son fromage."
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest_chapel",
+    "stage": "quest",
+    "title": "L'escalier derrière l'autel",
+    "text": "L'escalier descend plus bas que toutes les tombes. En bas, un fossoyeur mort est assis devant une porte, sa pelle sur les genoux. Derrière la porte, quelque chose gratte contre du bois.",
+    "choices": [
+      {
+        "text": "Te battre avec le gardien",
+        "outcome": {
+          "text": "Il se lève sans se presser. Il a creusé cette tombe lui-même, et personne n'est jamais passé.",
+          "fight": {
+            "foe": "first_digger",
+            "win": {
+              "effects": { "strength": 3, "sanity": -3 },
+              "quest": "advance",
+              "text": "Tu prends la clé à sa ceinture. Avant de tomber, il s'est mis devant la porte."
+            }
+          }
+        }
+      },
+      {
+        "text": "Proposer de garder la porte à sa place",
+        "check": { "stat": "will", "difficulty": 50 },
+        "success": {
+          "effects": { "will": 4 },
+          "quest": "advance",
+          "text": "Il n'a pas dormi depuis trois cents ans. Il hésite longtemps, puis il te donne la clé et va se coucher dans la première tombe libre."
+        },
+        "failure": {
+          "effects": { "sanity": -10 },
+          "text": "Il te laisse sa chaise et reste debout derrière toi toute la nuit, pour voir si tu fais bien le travail. Tu ne le fais pas bien."
+        }
+      },
+      {
+        "text": "Montrer ton manteau de veilleur",
+        "requires": { "guild": { "rank": 2 } },
+        "outcome": {
+          "effects": { "sanity": -2 },
+          "quest": "advance",
+          "text": "Il vérifie ton nom sur une liste, puis il te donne la clé. Son tour de garde a duré trois cents ans. Il ne dit pas s'il a trouvé le temps long."
+        }
+      },
+      {
+        "text": "Remonter",
+        "outcome": {
+          "effects": { "sanity": -3 },
+          "text": "Tu remontes sans bruit. Le grattement continue pendant tout l'escalier."
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest_choice",
+    "stage": "quest",
+    "title": "Le dernier choix",
+    "text": "Elle te regarde depuis sa caisse. Là-haut, le boucher scie toujours. Ce que tu décides maintenant ne pourra plus être défait, ni par toi, ni par ceux qui viendront après.",
+    "choices": [
+      {
+        "text": "La libérer sur la colline",
+        "outcome": {
+          "effects": { "sanity": 10 },
+          "ending": "freed",
+          "text": "Tu la portes dans ton manteau jusqu'en haut de la colline. Elle te regarde longtemps, puis elle monte. Il y a maintenant deux lunes dans le ciel : une morte, et une toute petite qui éclaire un peu."
+        }
+      },
+      {
+        "text": "Monter arrêter le boucher",
+        "needsGold": 40,
+        "outcome": {
+          "effects": { "gold": -40, "sanity": -10 },
+          "ending": "stopped",
+          "text": "Tu achètes du fer et des cordes pour réparer l'échelle, et tu montes pendant six jours. Le boucher est là-haut, mort, dans un nuage de sciure. Tu lui lis un ordre du roi, écrit par toi. Il pose sa scie, plie son tablier et s'assoit."
+        }
+      },
+      {
+        "text": "Refermer la caisse",
+        "outcome": {
+          "effects": { "sanity": -6 },
+          "ending": "kept",
+          "text": "Tu remets le couvercle et tu plantes les clous un par un. Elle ne pleure pas. La confrérie te remercie et promet une pension à ta famille. Certaines nuits, tu l'entends gratter."
+        }
+      },
+      {
+        "text": "La vendre au roi",
+        "outcome": {
+          "effects": { "gold": 150, "reputation": 30 },
+          "ending": "sold",
+          "text": "Le roi la fait mettre dans une cage dorée, en haut de la plus haute tour. Il te paie en pièces neuves et t'embrasse devant la cour. Depuis, une fenêtre du palais reste allumée toute la nuit, et on entend pleurer jusqu'au village."
+        }
+      },
+      {
+        "text": "Attendre encore un an",
+        "outcome": {
+          "effects": { "sanity": -2 },
+          "text": "Tu remontes sans avoir décidé. Elle a attendu trois cents ans, et tu te dis qu'elle peut attendre un an de plus."
+        }
+      }
+    ]
+  },
+  {
+    "id": "town_carpenter",
+    "stage": "town",
+    "title": "Une vieille facture",
+    "text": "À l'auberge de la ville, un charpentier te montre une facture encadrée. Son ancêtre a construit une échelle de neuf cents pieds pour le roi. La famille attend toujours d'être payée.",
+    "choices": [
+      {
+        "text": "Demander à quoi servait l'échelle",
+        "outcome": {
+          "effects": { "cunning": 1 },
+          "clue": "ladder",
+          "text": "On ne le leur a jamais dit. Elle est partie en pleine nuit, en septembre, sur huit charrettes. Le lendemain, la lune était morte, et le palais ne répondait plus aux lettres."
+        }
+      },
+      {
+        "text": "Lui racheter la facture",
+        "needsGold": 4,
+        "outcome": {
+          "effects": { "gold": -4, "sanity": 4 },
+          "text": "Il hésite, puis il te la vend 4 pièces. Avec les intérêts, le roi te doit maintenant la moitié du pays."
+        }
+      },
+      {
+        "text": "Finir ton repas",
+        "outcome": {
+          "effects": { "health": 3 },
+          "text": "Tu manges un très bon ragoût pendant qu'il t'explique le prix du bois."
+        }
+      }
+    ]
+  },
+  {
+    "id": "town_gallows",
+    "stage": "town",
+    "title": "Trois cordes",
+    "text": "Sur la place de la ville, une potence porte trois cordes neuves et personne au bout. Le gardien les change tous les ans, depuis toujours. Il ne sait pas pour qui.",
+    "choices": [
+      {
+        "text": "Lire son registre",
+        "outcome": {
+          "effects": { "sanity": -2 },
+          "clue": "hanged",
+          "text": "Il y a trois noms sur la première page, et la raison : « Ont dit qu'ils avaient tué la lune. » En face, une autre main a ajouté : « Faux. Mais le roi en voulait trois. »"
+        }
+      },
+      {
+        "text": "L'aider à changer les cordes",
+        "outcome": {
+          "effects": { "gold": 3 },
+          "text": "Il te donne 3 pièces et une vieille corde. Elle n'a jamais servi, précise-t-il. Tu ne sais pas s'il s'en excuse."
+        }
+      },
+      {
+        "text": "Passer ton chemin",
+        "outcome": {
+          "effects": { "sanity": 1 },
+          "text": "Tu traverses la place en regardant tes chaussures, comme tous les gens d'ici."
+        }
+      }
+    ]
+  },
+  {
+    "id": "town_princess",
+    "stage": "town",
+    "title": "Les dessins d'enfant",
+    "text": "Un brocanteur vend les meubles d'une aile du palais. Dans un tiroir, il y a des dessins d'enfant vieux de trois cents ans. Sur tous les dessins, une petite fille tend les bras vers la lune.",
+    "choices": [
+      {
+        "text": "Regarder tous les dessins",
+        "outcome": {
+          "effects": { "sanity": -3 },
+          "clue": "princess",
+          "text": "Il y en a quarante, et la lune est de plus en plus grosse. Sur le dernier, elle est dans la chambre, et la petite fille est cachée sous le lit. Au dos, on a écrit : « Mademoiselle l'avait demandée tous les soirs. »"
+        }
+      },
+      {
+        "text": "Acheter une chaise de la cour",
+        "needsGold": 5,
+        "outcome": {
+          "effects": { "gold": -5, "reputation": 4 },
+          "text": "Tu la mets au milieu de la pièce. Les voisins viennent s'asseoir dessus à tour de rôle."
+        }
+      },
+      {
+        "text": "Refermer le tiroir",
+        "outcome": {
+          "effects": { "will": 1 },
+          "text": "Tu rentres avec ton argent et une impression désagréable."
+        }
+      }
+    ]
+  },
+  {
+    "id": "town_paper",
+    "stage": "town",
+    "title": "Le papier du poissonnier",
+    "text": "Le poissonnier de la ville achète au poids les vieux papiers du palais, pour emballer ses harengs. Ton hareng porte le sceau du roi.",
+    "choices": [
+      {
+        "text": "Lire l'emballage",
+        "outcome": {
+          "effects": { "health": 1 },
+          "clue": "torn",
+          "text": "C'est une lettre envoyée à tous les temples du pays : arracher les pages de septembre, les brûler, et ne pas en parler. Elle est datée du lendemain de la mort de la lune. Le hareng est bon."
+        }
+      },
+      {
+        "text": "Fouiller dans la pile",
+        "check": { "stat": "cunning", "difficulty": 36 },
+        "success": {
+          "effects": { "gold": 10 },
+          "text": "Tu trouves une vieille reconnaissance de dette. Un notaire te la rachète 10 pièces et ne sourit pas."
+        },
+        "failure": {
+          "effects": { "reputation": -3 },
+          "text": "Tu fouilles jusqu'à la fermeture. Tu repars avec une odeur de hareng qui reste jusqu'en mars."
+        }
+      },
+      {
+        "text": "Manger le hareng",
+        "outcome": {
+          "effects": { "health": 3 },
+          "text": "Il est bon. Tu te lèches les doigts et tu jettes le papier."
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,746 @@
+[
+  {
+    "id": "mission_vigil",
+    "stage": "mission",
+    "title": "La veillée",
+    "pay": 10,
+    "requires": { "guild": { "rank": 0 } },
+    "brief": "Le vieux Thibaut est mort ce matin. Sa fille paie la confrérie pour que quelqu'un le surveille jusqu'à l'enterrement, dans quatre jours.",
+    "text": "La troisième nuit, le drap bouge. Le vieux Thibaut s'assoit sur la table et cherche ses chaussures.",
+    "choices": [
+      {
+        "text": "L'attacher à la table",
+        "check": { "stat": "strength", "difficulty": 36 },
+        "success": {
+          "effects": { "strength": 2 },
+          "guild": "done",
+          "text": "Tu fais trois tours de corde avant qu'il comprenne. On l'enterre le lendemain, bien attaché. Sa fille te paie et ne pose pas de question."
+        },
+        "failure": {
+          "effects": { "health": -8 },
+          "text": "Il est plus fort que de son vivant. Il te casse un doigt et sort par la fenêtre. On le retrouve chez le boulanger, dans la file.",
+          "death": {
+            "text": "Il est plus fort que de son vivant. Il te jette contre la cheminée, et ta tête cogne sur la pierre. On t'enterre le même jour que lui.",
+            "epitaph": "{Tué|Tuée} par un mort qu'on {le|la} payait pour surveiller."
+          }
+        }
+      },
+      {
+        "text": "Lui parler jusqu'au matin",
+        "check": { "stat": "will", "difficulty": 36 },
+        "success": {
+          "effects": { "sanity": -2, "will": 2 },
+          "guild": "done",
+          "text": "Tu lui racontes le village, les récoltes et les gens morts avant lui. Il t'écoute. Au lever du jour, il se recouche tout seul."
+        },
+        "failure": {
+          "effects": { "sanity": -7 },
+          "text": "Vers quatre heures, il se met à te répondre. Tu sors en courant, et il en profite pour partir."
+        }
+      },
+      {
+        "text": "Réveiller sa fille",
+        "outcome": {
+          "effects": { "reputation": -3 },
+          "text": "Elle arrive en chemise, gronde son père et le recouche elle-même. Puis elle te renvoie sans te payer."
+        }
+      }
+    ]
+  },
+  {
+    "id": "mission_low_street",
+    "stage": "mission",
+    "title": "Le mort de la rue Basse",
+    "pay": 16,
+    "requires": { "guild": { "rank": 0 } },
+    "brief": "Le tanneur enterré mardi est assis devant sa maison depuis jeudi. Il réclame ses bottes. Sa veuve les a déjà vendues.",
+    "text": "Le tanneur est là, pieds nus dans la neige, un couteau à cuir à la main. Les voisins ont fermé leurs volets. Il te demande où sont ses bottes.",
+    "choices": [
+      {
+        "text": "Le ramener de force",
+        "outcome": {
+          "text": "Tu lui prends le bras. Il se lève, et il a gardé son couteau.",
+          "fight": {
+            "foe": "barefoot_tanner",
+            "win": {
+              "effects": { "reputation": 3 },
+              "guild": "done",
+              "text": "Tu le ramènes au cimetière dans une brouette. Sa veuve te fait dire que les bottes étaient trop grandes, de toute façon."
+            }
+          }
+        }
+      },
+      {
+        "text": "Racheter ses bottes",
+        "needsGold": 7,
+        "outcome": {
+          "effects": { "gold": -7 },
+          "guild": "done",
+          "text": "Le cordonnier te les revend plus cher que des neuves. Le tanneur les enfile, se lève et retourne tout seul au cimetière."
+        }
+      },
+      {
+        "text": "Lui donner tes vieilles chaussures",
+        "check": { "stat": "cunning", "difficulty": 42 },
+        "success": {
+          "effects": { "cunning": 2 },
+          "guild": "done",
+          "text": "Elles sont trop petites, mais il ne dit rien. Il marche jusqu'à sa tombe en boitant."
+        },
+        "failure": {
+          "effects": { "reputation": -3 },
+          "text": "Il les regarde, te les rend et se rassoit sur le banc. Le mois suivant, la confrérie envoie quelqu'un d'autre."
+        }
+      }
+    ]
+  },
+  {
+    "id": "mission_pass",
+    "stage": "mission",
+    "title": "Le cercueil du col",
+    "pay": 14,
+    "requires": { "guild": { "rank": 0 } },
+    "brief": "Une famille de Hautemire veut enterrer son grand-père là-bas. Il faut passer le col à pied, avec le cercueil, avant les grandes neiges.",
+    "text": "À mi-chemin, la neige tombe si fort que tu ne vois plus tes mains. L'autre porteur veut abandonner le cercueil et redescendre.",
+    "choices": [
+      {
+        "text": "Tirer le cercueil sur la neige",
+        "check": { "stat": "strength", "difficulty": 38 },
+        "success": {
+          "effects": { "strength": 3, "sanity": -2 },
+          "guild": "done",
+          "text": "Tu passes une corde autour de tes épaules et tu tires pendant deux jours. À Hautemire, la famille t'offre une soupe et te paie."
+        },
+        "failure": {
+          "effects": { "health": -14 },
+          "text": "Vous tournez en rond pendant deux jours. Tu y laisses trois orteils, et vous redescendez avec le cercueil.",
+          "death": {
+            "text": "Vous tournez en rond pendant deux jours, puis tu t'assois sur le cercueil pour te reposer. On te retrouve là au dégel.",
+            "epitaph": "{Mort|Morte} de froid sur le cercueil d'un autre."
+          }
+        }
+      },
+      {
+        "text": "Attendre dans une grange",
+        "check": { "stat": "will", "difficulty": 38 },
+        "success": {
+          "effects": { "sanity": -4, "will": 2 },
+          "guild": "done",
+          "text": "Vous restez neuf jours dans la grange, à trois : le porteur, le mort et toi. Le dixième jour, la route est dégagée."
+        },
+        "failure": {
+          "effects": { "sanity": -6 },
+          "text": "Au bout de six jours, vous n'avez plus rien à manger. Vous redescendez avec le cercueil, et la famille refuse de payer."
+        }
+      },
+      {
+        "text": "Redescendre tout de suite",
+        "outcome": {
+          "effects": { "reputation": -3 },
+          "text": "La famille attendait le cercueil de l'autre côté. Elle ne paie pas, et on te demande de garder le grand-père jusqu'au printemps."
+        }
+      }
+    ]
+  },
+  {
+    "id": "mission_two_names",
+    "stage": "mission",
+    "title": "Deux familles, une tombe",
+    "pay": 18,
+    "requires": { "guild": { "rank": 1 } },
+    "brief": "Deux familles réclament la même tombe. Elles se battent au cimetière tous les dimanches, et le prêtre voudrait dire sa messe.",
+    "text": "Tu ouvres la tombe devant les deux familles. Il y a deux morts dedans, un homme et une femme, et ils se tiennent la main. Ils étaient mariés, mais pas ensemble.",
+    "choices": [
+      {
+        "text": "Dire tout haut ce que tu vois",
+        "check": { "stat": "will", "difficulty": 42 },
+        "success": {
+          "effects": { "reputation": 4, "will": 2 },
+          "guild": "done",
+          "text": "Personne ne parle pendant un long moment. Les deux familles font graver les deux noms sur la pierre et ne viennent plus se battre."
+        },
+        "failure": {
+          "effects": { "health": -10 },
+          "text": "La bagarre recommence tout de suite. Les deux familles sont enfin d'accord sur une chose : elles te frappent en premier.",
+          "death": {
+            "text": "La bagarre recommence tout de suite, et tu es au milieu. Tu prends un coup de pioche sur la tempe, destiné à quelqu'un d'autre.",
+            "epitaph": "{Mort|Morte} dans une bagarre de cimetière, entre deux familles."
+          }
+        }
+      },
+      {
+        "text": "Séparer les morts pendant la nuit",
+        "outcome": {
+          "effects": { "sanity": -8 },
+          "guild": "done",
+          "text": "Tu ouvres leurs doigts un par un et tu portes la femme trois rangs plus loin. Le matin, chaque famille a sa tombe."
+        }
+      },
+      {
+        "text": "Vendre la tombe à une troisième famille",
+        "check": { "stat": "cunning", "difficulty": 46 },
+        "success": {
+          "effects": { "gold": 9, "reputation": -4 },
+          "guild": "done",
+          "text": "La troisième famille a un vrai papier, signé par toi. Les deux autres se réconcilient pour te détester."
+        },
+        "failure": {
+          "effects": { "reputation": -7 },
+          "text": "La troisième famille apprend l'histoire et veut être remboursée. Maintenant, elles sont trois à se battre le dimanche."
+        }
+      }
+    ]
+  },
+  {
+    "id": "mission_ring",
+    "stage": "mission",
+    "title": "Une tombe à ouvrir la nuit",
+    "pay": 22,
+    "requires": { "guild": { "rank": 1 } },
+    "brief": "Un marchand veut récupérer une bague enterrée avec son frère. Il paie bien, à condition que personne ne le sache.",
+    "text": "À deux heures du matin, ta pelle touche le cercueil. Le mort est réveillé. Il te montre la bague, puis il ferme le poing.",
+    "choices": [
+      {
+        "text": "Lui ouvrir la main de force",
+        "check": { "stat": "strength", "difficulty": 44 },
+        "success": {
+          "effects": { "sanity": -4, "strength": 2 },
+          "guild": "done",
+          "text": "Tu casses deux doigts pour avoir la bague. Le mort te regarde faire et ne dit rien. Tu refermes vite."
+        },
+        "failure": {
+          "effects": { "health": -12 },
+          "text": "Il te mord la main jusqu'à l'os et referme lui-même le couvercle. La plaie met trois mois à guérir.",
+          "death": {
+            "text": "Il te mord la main jusqu'à l'os. La plaie s'infecte, et la fièvre t'emporte en une semaine.",
+            "epitaph": "{Mort|Morte} d'une morsure, en volant une bague à un mort."
+          }
+        }
+      },
+      {
+        "text": "Lui demander ce qu'il veut",
+        "check": { "stat": "cunning", "difficulty": 42 },
+        "success": {
+          "effects": { "cunning": 3 },
+          "guild": "done",
+          "text": "Il veut parler à son frère. Tu promets de faire la commission, et il te donne la bague. Quand tu la fais, le marchand quitte la région le soir même."
+        },
+        "failure": {
+          "effects": { "sanity": -8 },
+          "text": "Il te parle de son frère pendant trois heures, du poison et du testament. Il garde la bague, et toi, tu dors mal."
+        }
+      },
+      {
+        "text": "Refermer et dire que la bague n'y est plus",
+        "outcome": {
+          "effects": { "reputation": -3, "sanity": 2 },
+          "text": "Le marchand ne te croit pas et ne paie pas. La confrérie te demande de mieux mentir la prochaine fois."
+        }
+      }
+    ]
+  },
+  {
+    "id": "mission_army_pit",
+    "stage": "mission",
+    "title": "La fosse des soldats",
+    "pay": 25,
+    "requires": { "guild": { "rank": 1 } },
+    "brief": "Quatre cents soldats sont enterrés dans une fosse, au nord. Depuis un mois, ils se relèvent toutes les nuits pour faire l'exercice. Les paysans d'à côté ne dorment plus.",
+    "text": "À minuit, quatre cents morts sortent de la fosse et se mettent en rang dans la neige. Un sergent mort leur crie des ordres. Sans lui, ils ne sauraient pas quoi faire.",
+    "choices": [
+      {
+        "text": "Faire taire le sergent",
+        "outcome": {
+          "text": "Tu traverses les rangs. Aucun soldat ne bouge. Le sergent, lui, tire son sabre.",
+          "fight": {
+            "foe": "dead_sergeant",
+            "win": {
+              "effects": { "reputation": 4 },
+              "guild": "done",
+              "text": "Les soldats attendent un ordre qui ne vient pas. Au bout d'une heure, ils redescendent dans la fosse un par un."
+            }
+          }
+        }
+      },
+      {
+        "text": "Crier un ordre à sa place",
+        "check": { "stat": "will", "difficulty": 48 },
+        "success": {
+          "effects": { "will": 4, "reputation": 3 },
+          "guild": "done",
+          "text": "Tu cries « Rompez ! » aussi fort que tu peux. Quatre cents morts te saluent et retournent se coucher."
+        },
+        "failure": {
+          "effects": { "health": -15 },
+          "text": "Ta voix tremble. Le sergent te fait sortir du rang et te punit à coups de bâton, devant tout le monde.",
+          "death": {
+            "text": "Ta voix tremble. Le sergent te fait fusiller par quarante morts qui n'ont plus de fusil. Ils utilisent des pierres.",
+            "epitaph": "{Exécuté|Exécutée} par une armée enterrée."
+          }
+        }
+      },
+      {
+        "text": "Creuser la fosse plus profond, de jour",
+        "outcome": {
+          "effects": { "health": -12 },
+          "guild": "done",
+          "text": "Il te faut tout l'automne, et ton dos ne s'en remet pas. Les soldats font toujours l'exercice, mais on ne les entend plus.",
+          "death": {
+            "text": "Tu creuses pendant tout l'automne. En novembre, la paroi s'effondre et te recouvre avec les soldats.",
+            "epitaph": "{Enseveli|Ensevelie} dans une fosse, avec quatre cents soldats."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mission_dead_dean",
+    "stage": "mission",
+    "title": "Les ordres du doyen",
+    "pay": 28,
+    "requires": { "guild": { "rank": 2 } },
+    "brief": "Le vieux doyen de la confrérie est mort au printemps. On l'a enterré, et il continue à envoyer des ordres. Certains frères obéissent encore.",
+    "text": "Tu trouves le vieux doyen assis dans sa tombe ouverte, avec une table, une bougie et du papier. Il te tend un ordre. Tu dois creuser une tombe à ta taille.",
+    "choices": [
+      {
+        "text": "Discuter l'ordre",
+        "check": { "stat": "cunning", "difficulty": 48 },
+        "success": {
+          "effects": { "cunning": 3 },
+          "guild": "done",
+          "text": "Tu lui dis qu'il manque une deuxième signature. Il cherche longtemps qui pourrait signer avec lui. Tu refermes la tombe pendant qu'il réfléchit."
+        },
+        "failure": {
+          "effects": { "sanity": -8 },
+          "text": "Il connaît le règlement mieux que toi, parce qu'il l'a écrit. Il te le récite pendant deux nuits, et tu rentres sans avoir rien fait."
+        }
+      },
+      {
+        "text": "L'enterrer de force",
+        "outcome": {
+          "text": "Il repose sa plume et prend sa pelle. Il s'en est servi pendant soixante ans.",
+          "fight": {
+            "foe": "dead_dean",
+            "win": {
+              "effects": { "reputation": 3 },
+              "guild": "done",
+              "text": "Tu cloues le couvercle et tu ajoutes des pierres. Le lendemain, un frère te demande qui va signer les ordres, maintenant."
+            }
+          }
+        }
+      },
+      {
+        "text": "Obéir et creuser",
+        "outcome": {
+          "effects": { "health": -7, "sanity": -3 },
+          "guild": "done",
+          "text": "Tu creuses toute la nuit dans la terre gelée. Le doyen vérifie les mesures, te félicite et va se coucher dans la tombe neuve. Elle lui va très bien.",
+          "death": {
+            "text": "Tu creuses toute la nuit dans la terre gelée, et ton cœur s'arrête au lever du jour. La tombe est exactement à ta taille.",
+            "epitaph": "{Mort|Morte} dans une tombe creusée de ses propres mains."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mission_risen_village",
+    "stage": "mission",
+    "title": "Le hameau des Vieilles-Croix",
+    "pay": 32,
+    "requires": { "guild": { "rank": 2 } },
+    "brief": "Aux Vieilles-Croix, la fièvre a tué tout le monde en janvier. En mars, ils se sont tous relevés et ils ont repris le travail. Le seigneur veut récupérer ses champs.",
+    "text": "Les morts des Vieilles-Croix labourent, balaient devant leur porte et vont à la messe. Ils te saluent. Aucun n'a l'air de savoir qu'il est mort.",
+    "choices": [
+      {
+        "text": "Le leur annoncer",
+        "check": { "stat": "will", "difficulty": 50 },
+        "success": {
+          "effects": { "sanity": -8, "will": 4 },
+          "guild": "done",
+          "text": "Tu le dis sur la place, à la sortie de la messe. Personne ne crie. Ils rangent leurs outils, ferment leurs portes et vont au cimetière en se tenant la main."
+        },
+        "failure": {
+          "effects": { "health": -18 },
+          "text": "Une femme pose deux doigts sur son cou et ne sent rien. Elle se met à hurler, et tout le hameau se jette sur toi.",
+          "death": {
+            "text": "Une femme pose deux doigts sur son cou et ne sent rien. Elle se met à hurler, et tout le hameau se jette sur toi. Le lendemain, tu laboures avec eux.",
+            "epitaph": "{Tué|Tuée} aux Vieilles-Croix, en annonçant une mauvaise nouvelle."
+          }
+        }
+      },
+      {
+        "text": "Les abattre un par un",
+        "outcome": {
+          "text": "Le premier que tu rencontres est un laboureur. Il pose la main sur sa charrue et te demande ce que tu veux.",
+          "fight": {
+            "foe": "dead_ploughman",
+            "win": {
+              "effects": { "sanity": -10 },
+              "guild": "done",
+              "text": "Après lui, les autres ne se défendent pas. Il te faut neuf jours, et tu apprends tous leurs prénoms."
+            }
+          }
+        }
+      },
+      {
+        "text": "Conseiller au seigneur de les garder",
+        "check": { "stat": "cunning", "difficulty": 44 },
+        "success": {
+          "effects": { "reputation": -6, "cunning": 2 },
+          "guild": "done",
+          "text": "Tu expliques au seigneur que des morts ne mangent pas et ne se plaignent pas. Il garde ses laboureurs et te paie comme prévu."
+        },
+        "failure": {
+          "effects": { "reputation": -6 },
+          "text": "Le seigneur trouve l'idée excellente. Il te remercie, garde les morts et ne paie pas la confrérie, puisqu'il n'y a plus de travail."
+        }
+      }
+    ]
+  },
+  {
+    "id": "mission_old_king",
+    "stage": "mission",
+    "title": "Le roi sur son trône",
+    "pay": 40,
+    "requires": { "guild": { "rank": 3 } },
+    "brief": "Le roi qui régnait quand la lune est morte est enterré sous le palais. On l'a retrouvé assis sur le trône. Le roi d'aujourd'hui aimerait y retourner.",
+    "text": "Le vieux roi n'a plus d'yeux. Il tient une poupée de chiffon sur ses genoux et répète toujours la même phrase : « Elle l'avait demandée. »",
+    "choices": [
+      {
+        "text": "Lui demander de qui il parle",
+        "check": { "stat": "will", "difficulty": 48 },
+        "success": {
+          "effects": { "sanity": -5 },
+          "guild": "done",
+          "clue": "princess",
+          "text": "Il parle de sa fille. Elle avait six ans, et elle demandait la lune tous les soirs. Il ne lui avait jamais rien refusé. Ensuite, il se lève et te suit jusqu'à son caveau."
+        },
+        "failure": {
+          "effects": { "sanity": -10 },
+          "text": "Il se met à crier et ne s'arrête plus pendant neuf jours. On finit par murer la salle du trône, et la confrérie n'est pas payée."
+        }
+      },
+      {
+        "text": "Le porter jusqu'à son caveau",
+        "check": { "stat": "strength", "difficulty": 48 },
+        "success": {
+          "effects": { "reputation": 6 },
+          "guild": "done",
+          "text": "Il ne pèse presque rien. Tu descends quatre étages avec lui dans les bras. Il garde la poupée, et tu ne dis rien à personne."
+        },
+        "failure": {
+          "effects": { "health": -14 },
+          "text": "Ses doigts sont serrés sur les bras du trône. Tu tires, le trône bascule et te tombe sur la jambe.",
+          "death": {
+            "text": "Ses doigts sont serrés sur les bras du trône. Tu tires, et le trône te tombe dessus. Il est en or massif.",
+            "epitaph": "{Écrasé|Écrasée} par un trône."
+          }
+        }
+      },
+      {
+        "text": "Le combattre",
+        "outcome": {
+          "text": "Il pose la poupée à côté de lui, avec beaucoup de soin. Puis il se lève, et il te dépasse de deux têtes.",
+          "fight": {
+            "foe": "old_king",
+            "win": {
+              "effects": { "reputation": 8 },
+              "guild": "done",
+              "text": "Tu ramasses sa couronne et tu la rends au palais. Le roi d'aujourd'hui s'assoit sur le trône avant qu'il ait refroidi."
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "order_baker_son",
+    "stage": "order",
+    "title": "Un ordre : le fils du boulanger",
+    "requires": { "guild": true },
+    "text": "La confrérie te donne un ordre. Le fils du boulanger est mort la semaine dernière et s'est relevé. Ses parents le cachent chez eux. Tu dois aller le chercher.",
+    "choices": [
+      {
+        "text": "Le prendre pendant la nuit",
+        "check": { "stat": "cunning", "difficulty": 40 },
+        "success": {
+          "effects": { "sanity": -7, "reputation": -3 },
+          "guild": "done",
+          "text": "L'enfant est assis dans la cuisine, devant une assiette pleine. Il te suit sans bruit quand tu lui prends la main. Au matin, tu entends sa mère depuis chez toi."
+        },
+        "failure": {
+          "effects": { "health": -9, "reputation": -3 },
+          "text": "Le boulanger t'attendait derrière la porte. Il te casse le nez avec sa pelle à pain. L'enfant reste chez lui.",
+          "death": {
+            "text": "Le boulanger t'attendait derrière la porte, avec une hache. Il défend son fils. Tu en aurais fait autant.",
+            "epitaph": "{Tué|Tuée} dans une cuisine, en venant chercher un enfant mort."
+          }
+        }
+      },
+      {
+        "text": "Convaincre les parents",
+        "check": { "stat": "will", "difficulty": 44 },
+        "success": {
+          "effects": { "sanity": -3, "reputation": 3 },
+          "guild": "done",
+          "text": "Vous parlez jusqu'au matin. La mère l'habille elle-même et marche avec toi jusqu'au cimetière. Le boulanger te donne du pain et ne te regarde pas."
+        },
+        "failure": {
+          "effects": { "sanity": -5 },
+          "text": "La mère te demande si tu as des enfants, puis elle ferme la porte. Tu n'oses pas frapper une deuxième fois."
+        }
+      },
+      {
+        "text": "Refuser",
+        "outcome": {
+          "effects": { "sanity": 3, "reputation": 2 },
+          "guild": "refused",
+          "text": "Tu réponds que tu n'as rien vu. L'enfant reste chez ses parents, et la confrérie note ton nom."
+        }
+      }
+    ]
+  },
+  {
+    "id": "order_burn_page",
+    "stage": "order",
+    "title": "Un ordre : une page à brûler",
+    "requires": { "guild": true },
+    "text": "La confrérie te confie une page arrachée à un très vieux registre. L'ordre est simple. Tu dois la brûler sans la lire.",
+    "choices": [
+      {
+        "text": "La brûler sans la lire",
+        "outcome": {
+          "effects": { "sanity": -2 },
+          "guild": "done",
+          "text": "La page brûle en quelques secondes. Tu te demandes pendant des mois ce qu'elle disait."
+        }
+      },
+      {
+        "text": "La lire, puis la brûler",
+        "check": { "stat": "cunning", "difficulty": 42 },
+        "success": {
+          "guild": "done",
+          "clue": "grave",
+          "text": "La page parle d'une petite tombe creusée sous la chapelle, l'année où la lune est morte. À la place du nom, on a écrit : « Ne pas ouvrir. Ne jamais la laisser seule. » Personne ne t'a {vu|vue} lire."
+        },
+        "failure": {
+          "guild": "refused",
+          "clue": "grave",
+          "text": "La page parle d'une petite tombe creusée sous la chapelle, l'année où la lune est morte. À la place du nom, on a écrit : « Ne pas ouvrir. » Un frère t'a {vu|vue} lire, et il le répète."
+        }
+      },
+      {
+        "text": "Rendre la page",
+        "outcome": {
+          "effects": { "will": 3 },
+          "guild": "refused",
+          "text": "Tu réponds qu'on ne brûle pas un registre. Un frère plus obéissant s'en occupe devant toi."
+        }
+      }
+    ]
+  },
+  {
+    "id": "order_neighbour",
+    "stage": "order",
+    "title": "Un ordre : la voisine",
+    "requires": { "guild": { "rank": 1 } },
+    "text": "Ta voisine raconte partout que la confrérie vend les dents des morts. C'est vrai. La confrérie t'ordonne de la faire taire et ne précise pas comment.",
+    "choices": [
+      {
+        "text": "Lui faire peur, la nuit",
+        "check": { "stat": "will", "difficulty": 42 },
+        "success": {
+          "effects": { "reputation": -4, "sanity": -3 },
+          "guild": "done",
+          "text": "Tu restes debout dans son jardin jusqu'au matin, avec ta pelle. Elle ne dit plus rien à personne, pas même bonjour."
+        },
+        "failure": {
+          "effects": { "reputation": -8 },
+          "text": "Elle te reconnaît, sort avec un seau et te le vide sur la tête. Le lendemain, tout le village connaît l'histoire."
+        }
+      },
+      {
+        "text": "La payer pour se taire",
+        "needsGold": 10,
+        "outcome": {
+          "effects": { "gold": -10 },
+          "guild": "done",
+          "text": "Elle prend l'argent et parle désormais de la pluie. Elle garde un dentier sur sa cheminée, bien en vue."
+        }
+      },
+      {
+        "text": "Refuser",
+        "outcome": {
+          "effects": { "reputation": 3 },
+          "guild": "refused",
+          "text": "Tu laisses ta voisine parler. Elle ajoute ton nom à l'histoire, du bon côté."
+        }
+      }
+    ]
+  },
+  {
+    "id": "order_miller",
+    "stage": "order",
+    "title": "Un ordre : la tombe du meunier",
+    "requires": { "guild": { "rank": 1 } },
+    "text": "La confrérie t'ordonne de creuser une tombe pour le meunier. Le meunier n'est pas mort. On te répond que cela ne devrait plus tarder.",
+    "choices": [
+      {
+        "text": "Creuser la tombe",
+        "outcome": {
+          "effects": { "sanity": -6 },
+          "guild": "done",
+          "text": "Le meunier passe devant toi et te demande pour qui c'est. Tu réponds que tu ne sais pas. Il meurt neuf jours plus tard."
+        }
+      },
+      {
+        "text": "Creuser, puis prévenir le meunier",
+        "check": { "stat": "cunning", "difficulty": 44 },
+        "success": {
+          "effects": { "reputation": 3, "sanity": 3 },
+          "guild": "done",
+          "text": "Le meunier part chez sa sœur le soir même. La tombe reste vide, et la confrérie décide de la garder pour quelqu'un d'autre."
+        },
+        "failure": {
+          "effects": { "reputation": 3 },
+          "guild": "refused",
+          "text": "Le meunier te remercie en pleurant, devant tout le monde. La confrérie compte cela comme un refus."
+        }
+      },
+      {
+        "text": "Refuser",
+        "outcome": {
+          "effects": { "will": 2 },
+          "guild": "refused",
+          "text": "Un autre frère creuse à ta place. Le meunier meurt quand même, et la tombe est un peu courte."
+        }
+      }
+    ]
+  },
+  {
+    "id": "order_parent_grave",
+    "stage": "order",
+    "title": "Un ordre : la tombe de ta famille",
+    "requires": { "heir": true, "guild": true },
+    "text": "Quelqu'un a entendu gratter dans la tombe {de parent}. La confrérie t'ordonne de l'ouvrir et de faire le nécessaire.",
+    "choices": [
+      {
+        "text": "L'ouvrir toi-même",
+        "check": { "stat": "will", "difficulty": 44 },
+        "success": {
+          "effects": { "sanity": -6, "will": 4 },
+          "guild": "done",
+          "text": "{Parent} s'est {parent:retourné|retournée} dans son cercueil, et ses ongles sont usés. Tu remets le corps sur le dos, tu ajoutes des pierres et tu refermes."
+        },
+        "failure": {
+          "effects": { "sanity": -14 },
+          "guild": "done",
+          "text": "{Parent} ouvre les yeux et te reconnaît. Tu fais le nécessaire. Tu n'en parles à personne, et tu ne passes plus devant le cimetière."
+        }
+      },
+      {
+        "text": "Rester à côté pendant qu'un autre ouvre",
+        "needsGold": 6,
+        "outcome": {
+          "effects": { "gold": -6, "sanity": -3 },
+          "guild": "done",
+          "text": "Le frère travaille vite et te dit que tout est en ordre. Il a les mains qui tremblent. Tu le paies pour qu'il n'ajoute rien."
+        }
+      },
+      {
+        "text": "Refuser",
+        "outcome": {
+          "effects": { "sanity": -2 },
+          "guild": "refused",
+          "text": "Tu réponds que ta famille se repose et qu'on la laisse tranquille. Le bruit dure encore une semaine, puis il s'arrête."
+        }
+      }
+    ]
+  },
+  {
+    "id": "archive_torn",
+    "stage": "archive",
+    "title": "Le registre sans septembre",
+    "requires": { "guild": { "rank": 2 } },
+    "text": "La confrérie garde un registre de l'année où la lune est morte. Il est enchaîné au mur de la cave, et tout le mois de septembre a été arraché.",
+    "choices": [
+      {
+        "text": "Lire les notes dans les marges",
+        "check": { "stat": "cunning", "difficulty": 30 },
+        "success": {
+          "effects": { "cunning": 2 },
+          "clue": "torn",
+          "text": "Un fossoyeur a écrit en tout petit, au bord de la page d'août : « Le palais est venu prendre septembre. Ils font tous les temples du pays. Ils sont pressés. »"
+        },
+        "failure": {
+          "effects": { "sanity": -3 },
+          "text": "L'encre est trop pâle, et la cave est trop sombre. Tu recommenceras une autre année."
+        }
+      },
+      {
+        "text": "Y passer aussi tes nuits",
+        "outcome": {
+          "effects": { "sanity": -8 },
+          "clue": "torn",
+          "text": "Au bout de quatre mois, tu déchiffres une note en marge : « Le palais est venu prendre septembre. Ils font tous les temples du pays. » Tu ne vois plus très bien de loin."
+        }
+      }
+    ]
+  },
+  {
+    "id": "archive_grave",
+    "stage": "archive",
+    "title": "Le plan du cimetière",
+    "requires": { "guild": { "rank": 2 } },
+    "text": "Le plus vieux plan du cimetière montre quatre cents tombes, et toutes ont un nom. Sous la chapelle, il y en a une de plus. Elle est très petite, et la ligne du nom est vide.",
+    "choices": [
+      {
+        "text": "Descendre voir",
+        "check": { "stat": "will", "difficulty": 32 },
+        "success": {
+          "effects": { "sanity": -3 },
+          "clue": "grave",
+          "text": "L'escalier est derrière l'autel. En bas, un mort est assis devant une porte, une pelle sur les genoux. Il pose un doigt sur ses lèvres et te fait signe de remonter."
+        },
+        "failure": {
+          "effects": { "sanity": -6 },
+          "text": "Ta lanterne s'éteint trois fois dans l'escalier. La troisième fois, quelqu'un d'autre l'a soufflée. Tu remontes en courant."
+        }
+      },
+      {
+        "text": "Faire boire le plus vieux des frères",
+        "needsGold": 6,
+        "outcome": {
+          "effects": { "gold": -6 },
+          "clue": "grave",
+          "text": "Il lui faut trois bouteilles. « Elle est là depuis l'année de la lune, dit-il. Elle est petite, et il y a toujours quelqu'un devant la porte. »"
+        }
+      }
+    ]
+  },
+  {
+    "id": "archive_cry",
+    "stage": "archive",
+    "title": "Le carnet des premiers veilleurs",
+    "requires": { "guild": { "rank": 3 } },
+    "text": "Seuls les doyens ont le droit d'ouvrir ce carnet. Il commence la nuit où la lune est morte et s'arrête douze nuits plus tard.",
+    "choices": [
+      {
+        "text": "Le lire en entier",
+        "outcome": {
+          "effects": { "sanity": -6 },
+          "clue": "cry",
+          "text": "Toutes les pages disent la même chose : « Elle pleure encore. Personne ne dort, et personne n'ose parler. » La onzième dit : « Elle a compris que personne ne viendrait. » La douzième est vide."
+        }
+      },
+      {
+        "text": "Ne lire que la dernière page",
+        "outcome": {
+          "effects": { "sanity": 1 },
+          "text": "La dernière page est vide. Tu remets le carnet à sa place, et tu as perdu une année."
+        }
+      }
+    ]
+  }
+]

@@ -2,7 +2,7 @@
 // in the middle, forge and well close by. Drawn by code, one low-resolution pixel at a
 // time, like the scenery of a life. Original artwork made for this game.
 
-import { COLORS, dither, paintMoon, randomFrom } from './pixels.js';
+import { COLORS, dither, paintLittleMoon, paintMoon, paintPalace, randomFrom } from './pixels.js';
 
 const WALL = ['#2b3843', '#34434f', '#40515e'];
 const STONE = ['#2a353e', '#3b4853', '#54636d', '#73828a'];
@@ -20,7 +20,7 @@ const ROWS = [0.389, 0.655, 0.911];
 const FRONT = 20; // pixels kept free at the bottom, for the names of the near places
 
 // Paints the still part on `ctx`, and returns what moves: { chimneys, fire }.
-function paintStill(ctx, w, height, { shop, decay }) {
+function paintStill(ctx, w, height, { shop, decay, sky }) {
   const px = (x, y, color, wide = 1, high = 1) => {
     ctx.fillStyle = color;
     ctx.fillRect(Math.round(x), Math.round(y), wide, high);
@@ -112,6 +112,8 @@ function paintStill(ctx, w, height, { shop, decay }) {
   }
   const radius = Math.round(Math.min(w * 0.13, height * 0.09));
   paintMoon(ctx, { radius, cx: Math.round(w * 0.5), cy: Math.round(far * 0.42), decay });
+  if (sky === 'freed') paintLittleMoon(ctx, { cx: Math.round(w * 0.79), cy: Math.round(far * 0.4), radius: Math.max(3, Math.round(radius / 3)) });
+  if (sky === 'sold') paintPalace(ctx, Math.round(w * 0.45), Math.round(far - height * 0.09) + 2);
   for (let x = 0; x < w; x += 1) {
     const top = Math.round(far - height * 0.094 + Math.sin(x / 14) * 3 + Math.sin(x / 5.1 + 1) * 1.2);
     px(x, top, COLORS.far, 1, height - top);
@@ -278,7 +280,7 @@ function paintStill(ctx, w, height, { shop, decay }) {
 export class VillageScene {
   constructor(canvas) {
     this.canvas = canvas;
-    this.state = { shop: false, decay: 0.5 };
+    this.state = { shop: false, decay: 0.5, sky: null };
     this.still = matchMedia('(prefers-reduced-motion: reduce)');
     this.lastFrame = 0;
     // Nothing is painted while the square is out of sight.
@@ -286,9 +288,9 @@ export class VillageScene {
     new ResizeObserver(() => this.resize()).observe(canvas);
   }
 
-  // shop: whether the family owns one; decay: 0 (a whole moon) to 1 (gone)
+  // shop: whether the family owns one; decay: 0 (a whole moon) to 1 (gone); sky: how the long quest ended, or null
   show(state) {
-    if (state.shop === this.state.shop && state.decay === this.state.decay) return;
+    if (Object.entries(state).every(([key, value]) => this.state[key] === value)) return;
     this.state = state;
     this.backdrop = null;
     if (this.visible) this.paint(performance.now());
@@ -352,6 +354,7 @@ export class VillageScene {
       px(x + index * 2, y - high, FIRE.bright, 2, high);
       px(x + index * 2, y - 1 - high, FIRE.warm);
     });
+    if (this.state.sky === 'stopped') return; // nothing falls any more
     for (const speck of this.specks) {
       px((speck.x + Math.sin(seconds * 0.4 + speck.sway) * 2 + w) % w, (speck.y + seconds * speck.fall) % h, COLORS.moon[speck.bright ? 3 : 2]);
     }

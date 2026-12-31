@@ -101,6 +101,8 @@ export function gearHistory({ kills, bearers }) {
 export function gearLeft(life, content) {
   const left = [life.gear.weapon && weaponOf(life, content), armourOf(life, content)].filter(Boolean).map((item) => lower(item.name));
   if (life.shop) left.push(`la boutique « Chez ${life.shop.founder} »`);
+  const { clues } = life.lineage.notebook;
+  if (clues.length) left.push(`le carnet et ses ${clues.length} indices`.replace('ses 1 indices', 'son indice'));
   return left.length > 0 && h('p', { class: 'soft' }, `Qui te succède recevra aussi : ${left.join(', ')}.`);
 }
 

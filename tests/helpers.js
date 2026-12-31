@@ -22,6 +22,14 @@ export function adult(overrides = {}, seed = 1) {
   return { ...life, phase: 'actions', age: 20, childhoodAges: [], result: null };
 }
 
+// The trade, the shop, the journey or the brotherhood an event is about.
+export const situation = ({ stage, requires = {} }) => ({
+  job: requires.job ? { id: requires.job.id, grade: requires.job.grade ?? 0, years: 3 } : null,
+  shop: requires.shop ? { level: requires.shop, founder: 'Aldric' } : null,
+  journey: stage === 'road' ? { id: content.trade.deals[0].id, sale: 21 } : null,
+  guild: requires.guild ? { rank: requires.guild.rank ?? 0, missions: 0, refusals: 0 } : null,
+});
+
 export function inEvent(life, eventId, extra = {}) {
   return { ...withEvent(life, content, eventId), ...extra };
 }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { isDeepStrictEqual } from 'node:util';
-import { adult, content, inEvent, withFamily } from './helpers.js';
+import { adult, content, inEvent, situation, withFamily } from './helpers.js';
 import {
   chooseAction, chooseInFight, chooseOption, currentEvent, fightOptions, listActions, listChoices, proceed, succeed, tell,
 } from '../js/engine/life.js';
@@ -27,8 +27,7 @@ function facing(foe, { seed = 1, gear, stats, ...character } = {}) {
   if (event.cast?.suitor) life.family.spouse = null;
   life.stats = { ...life.stats, strength: 45, cunning: 45, will: 45, gold: 40, ...stats };
   life.gear.weapon = axe();
-  if (event.stage === 'road') life.journey = { id: content.trade.deals[0].id, sale: 20 };
-  if (event.requires?.job) life.job = { id: event.requires.job.id, grade: 0, years: 1 };
+  Object.assign(life, situation(event));
   Object.assign(life.gear, gear);
   for (let copy = life; ; copy = { ...copy, rng: copy.rng + 1 }) {
     const after = chooseOption(inEvent(copy, event.id), content, index);

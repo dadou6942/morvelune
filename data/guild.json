@@ -1,0 +1,48 @@
+{
+  "minAge": 16,
+  "needs": { "stat": "will", "value": 25 },
+  "helps": ["gravedigger"],
+  "headStart": 1,
+  "orderChance": 0.14,
+  "maxRefusals": 2,
+  "repeatAfter": 8,
+  "weights": { "ownRank": 8, "seenBefore": 0.3 },
+  "joining": { "reputation": -3 },
+  "about": "Les fossoyeurs enterrent les morts, et les enterrent à nouveau quand ils se relèvent. La confrérie paie bien, donne des ordres et n'explique rien.",
+  "joined": "Tu jures sur une pelle de ne pas répéter ce que tu verras. On te donne un manteau noir, déjà porté. Au village, les gens reculent d'un pas pour te laisser passer.",
+  "serving": [
+    "Tu mets ton manteau noir et tu passes l'année au service de la confrérie.",
+    "La confrérie t'appelle au milieu de la nuit. Tu prends ta pelle et tu pars.",
+    "Tu laisses tes affaires en ordre, au cas où, et tu pars en mission."
+  ],
+  "reading": [
+    "Tu passes l'année dans la cave de la chapelle, à lire les registres à la bougie.",
+    "La confrérie t'ouvre sa cave. Tu y passes l'hiver avec les registres et les araignées."
+  ],
+  "ranks": [
+    {
+      "name": "{Porteur|Porteuse}",
+      "missions": 2,
+      "hunts": 25,
+      "perk": "On te paie 25 % de plus quand tu chasses les morts."
+    },
+    {
+      "name": "{Creuseur|Creuseuse}",
+      "missions": 2,
+      "hunts": 50,
+      "perk": "On te paie 50 % de plus quand tu chasses les morts, et tes missions rapportent davantage."
+    },
+    {
+      "name": "{Veilleur|Veilleuse}",
+      "missions": 3,
+      "hunts": 75,
+      "perk": "On te paie 75 % de plus quand tu chasses les morts, et tu peux lire les vieux registres."
+    },
+    {
+      "name": "{Doyen|Doyenne}",
+      "missions": 0,
+      "hunts": 100,
+      "perk": "On te paie le double quand tu chasses les morts, et aucun registre ne t'est interdit."
+    }
+  ]
+}
