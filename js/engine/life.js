@@ -494,7 +494,7 @@ export function chooseOption(previous, content, index) {
 }
 
 // Closes an event: writes the result, the chronicle, and the death if there is one.
-function finish(life, content, result, { death, stageBefore, story = result.lines }) {
+function finish(life, content, result, { death, stageBefore, story = result.lines, spared }) {
   const title = tell(life, content, currentEvent(life, content).title);
   const pallor = life.stats.corruption >= 100;
   record(life, `${result.choice}. ${story.join(' ')}`, title);
@@ -513,6 +513,7 @@ function finish(life, content, result, { death, stageBefore, story = result.line
     eventId: life.current.eventId,
     cast: life.current.cast,
     foe: life.fight && currentFoe(life, content, currentEvent(life, content)).id,
+    ...(spared !== undefined && { spared }),
   };
   life.result = { title, ...result, notices: stageNotice(life, content, stageBefore), fatal, from };
   life.current = null;
@@ -545,7 +546,7 @@ export function chooseInFight(previous, content, index) {
     lines: over.lines,
     changes: spent,
     notes: notes.filter(({ delta }) => delta === null),
-  }, { death: currentFoe(life, content, event).death, stageBefore: pallorStage(before, content), story: over.story });
+  }, { death: currentFoe(life, content, event).death, stageBefore: pallorStage(before, content), story: over.story, spared: over.spared });
   life.result.pages = newPages(previous, life);
   return life;
 }

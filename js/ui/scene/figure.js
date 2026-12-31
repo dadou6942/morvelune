@@ -54,14 +54,16 @@ export const WEAPONS = {
   bread: { grip: 1, rows: ['.WWWW.', 'WBWBWB', 'wWWWWw'] },
   bottle: { grip: 1, rows: ['.sss.', 'KRRss', '.sss.'] },
   purse: { grip: 0, rows: ['.W.', 'WGW', 'WWW'], hangs: true },
+  plough: { grip: 1, rows: ['wW............', '.WWW..........', '...WWWWWWWWsS.', '.......WW.sSSL', '........WWSSSL', '..........sSS.'] },
   mug: { grip: 0, rows: ['BBB', 'WWW', 'WWW'] },
   lantern: { grip: 0, rows: ['.G.', 'KKK', 'KfK', 'KfK', 'KKK'], hangs: true },
 };
 
 // ---------------------------------------------------------------- poses
 // Angles in degrees. Limbs: 0 hangs down, 90 points forward. Weapon: 0 points forward, -90 up.
+// `sink` is the share of the legs that no longer holds one up.
 
-const pose = (o) => ({ lean: 3, head: 0, armF: [18, 62], armB: [4, 40], weapon: -58, legF: [16, -2], legB: [-14, -24], x: 0, y: 0, turn: 0, ...o });
+const pose = (o) => ({ lean: 3, head: 0, armF: [18, 62], armB: [4, 40], weapon: -58, legF: [16, -2], legB: [-14, -24], x: 0, y: 0, sink: 0, turn: 0, ...o });
 export const POSES = {
   stand: pose({ lean: 0, armF: [4, 14], armB: [-6, 4], weapon: 62, legF: [7, 2], legB: [-7, -8] }),
   hold: pose({ lean: 0, armF: [24, 92], armB: [-6, 4], weapon: 0, legF: [7, 2], legB: [-7, -8] }),
@@ -90,6 +92,26 @@ export const POSES = {
   hurt: pose({ lean: -20, head: -16, armF: [-10, 26], armB: [30, 60], weapon: 30, legF: [22, 14], legB: [-10, -28], x: -5 }),
   kneel: pose({ lean: 16, head: 18, armF: [6, 10], armB: [0, 8], weapon: 70, legF: [74, -6], legB: [-6, -84], y: 5 }),
   fall: pose({ lean: 0, head: 0, armF: [10, 30], armB: [-10, 6], weapon: 50, legF: [6, 2], legB: [-8, -10], turn: -88, y: 1 }),
+  // threats
+  aim: pose({ lean: -4, armF: [84, 90], armB: [-30, 0], weapon: -4, legF: [26, 2], legB: [-22, -30] }),
+  open: pose({ lean: 4, armF: [104, 118], armB: [-74, -104], legF: [18, 0], legB: [-16, -26] }),
+  low: pose({ lean: 48, head: -14, armF: [34, 60], armB: [24, 50], weapon: 24, legF: [58, -24], legB: [6, -62], y: 2 }),
+  claws: pose({ lean: 20, armF: [84, 106], armB: [72, 100], weapon: 0, legF: [40, 6], legB: [-34, -58] }),
+  boxer: pose({ lean: 4, armF: [52, 128], armB: [38, 118], legF: [18, -2], legB: [-16, -26] }),
+  shove: pose({ lean: 14, armF: [-26, 10], armB: [62, 94], weapon: 56, legF: [32, 2], legB: [-26, -40] }),
+  scoop: pose({ lean: 26, armF: [30, 60], armB: [44, 72], weapon: 30, legF: [34, -4], legB: [-14, -36] }),
+  push: pose({ lean: 28, armF: [36, 66], armB: [30, 60], weapon: 14, legF: [30, 0], legB: [-34, -52] }),
+  // moments when nothing threatens
+  inspect: pose({ lean: 4, head: 18, armF: [26, 100], armB: [16, 88], weapon: 0, legF: [7, 2], legB: [-7, -8] }),
+  lookup: pose({ lean: -7, head: -22, armF: [20, 80], armB: [-6, 4], weapon: -90, legF: [7, 2], legB: [-7, -8] }),
+  // blows, at the moment they land
+  grab: pose({ lean: 20, armF: [84, 92], armB: [76, 98], weapon: 20, legF: [40, 4], legB: [-32, -44], x: 8 }),
+  bash: pose({ lean: 30, armF: [16, 60], armB: [40, 80], weapon: 40, legF: [44, 4], legB: [-38, -52], x: 10 }),
+  // defeats
+  beg: pose({ lean: 4, head: 12, armF: [116, 236], armB: [104, 224], legF: [74, -6], legB: [-6, -84], y: 5 }),
+  ground: pose({ lean: -6, head: 14, armF: [10, 26], armB: [-24, -12], weapon: 84, legF: [84, 80], legB: [76, 84], sink: 0.8 }),
+  slump: pose({ lean: 46, head: 26, armF: [40, 70], armB: [34, 60], weapon: 60, legF: [84, 2], legB: [70, -6], y: 4 }),
+  prone: pose({ lean: 0, head: 0, armF: [150, 170], armB: [130, 160], weapon: 0, legF: [4, 2], legB: [-6, -8], turn: 88, y: 1 }),
   walkA: pose({ lean: 5, armF: [-14, 6], armB: [18, 34], weapon: 76, legF: [22, 6], legB: [-16, -34] }),
   walkB: pose({ lean: 5, armF: [4, 16], armB: [0, 12], weapon: 72, legF: [2, -4], legB: [6, -26] }),
   walkC: pose({ lean: 5, armF: [18, 32], armB: [-14, 6], weapon: 68, legF: [-16, -34], legB: [22, 6] }),
@@ -151,9 +173,10 @@ function stroke(set, [x0, y0], [x1, y1], thick) {
     }
   }
 }
-// A shape with four corners: two at the top, two at the bottom.
+// A shape with four corners: two at the top, two at the bottom. Drawn by half pixels,
+// or those who lean would have holes.
 function quad(set, topL, topR, botL, botR) {
-  const rows = Math.max(1, Math.round(Math.max(botL[1] - topL[1], botR[1] - topR[1])));
+  const rows = 2 * Math.max(1, Math.round(Math.max(botL[1] - topL[1], botR[1] - topR[1])));
   for (let i = 0; i <= rows; i += 1) {
     const t = i / rows;
     const a = lerp(topL[0], botL[0], t);
@@ -161,7 +184,7 @@ function quad(set, topL, topR, botL, botR) {
     const y = lerp(topL[1], botL[1], t);
     const y2 = lerp(topR[1], botR[1], t);
     const wide = Math.max(1, Math.round(b - a));
-    for (let j = 0; j <= wide; j += 1) set(a + j, lerp(y, y2, j / wide));
+    for (let j = 0; j <= wide; j += 0.5) set(a + j, lerp(y, y2, j / wide));
   }
 }
 
@@ -189,6 +212,7 @@ const BUILD = {
   elf: { leg: 12.5, torso: 10.5, wide: 5, limb: 2, arm: 6, head: 7 },
   dwarf: { leg: 6.5, torso: 9, wide: 9, limb: 3, arm: 4.5, head: 8 },
   orc: { leg: 10.5, torso: 11.5, wide: 9, limb: 4, arm: 6.5, head: 8 },
+  king: { leg: 13, torso: 15, wide: 10, limb: 4, arm: 8, head: 9 },
   ogre: { leg: 12, torso: 14, wide: 13, limb: 5, arm: 8, head: 9 },
   giant: { leg: 15, torso: 17, wide: 17, limb: 7, arm: 10, head: 11 },
 };
@@ -235,7 +259,7 @@ export function makeFigure(who) {
   return function draw(at, { mirror = false, weapon = who.weapon ?? 'fists', flash = false, breath = 0, slung = false } = {}) {
     const sheet = new Sheet(mirror);
     const lean = at.lean + stoop;
-    const hip = [at.x, -body.leg + at.y];
+    const hip = [at.x, -body.leg * (1 - at.sink) + at.y];
     const up = (length, side = 0) => [hip[0] + Math.sin(rad(lean)) * length + Math.cos(rad(lean)) * side, hip[1] - Math.cos(rad(lean)) * length + Math.sin(rad(lean)) * side];
     const half = body.wide / 2;
     const thick = Math.round(body.limb);

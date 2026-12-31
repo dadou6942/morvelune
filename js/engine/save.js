@@ -85,7 +85,8 @@ function isFatalNote(value) {
 
 // Lives saved before the pictures came do not say where an outcome took place.
 const isOrigin = (value, content) => value === undefined
-  || (isObject(value) && hasId(content.events, value.eventId) && isObject(value.cast) && (value.foe === null || hasId(content.foes, value.foe)));
+  || (isObject(value) && hasId(content.events, value.eventId) && isObject(value.cast) && (value.foe === null || hasId(content.foes, value.foe))
+    && ['undefined', 'boolean'].includes(typeof value.spared));
 
 function isResult(value, content) {
   return isObject(value)

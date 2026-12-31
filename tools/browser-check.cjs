@@ -283,6 +283,45 @@ const checks = {
     return page;
   },
 
+  async 'the blows of a fight, seen in the picture'(browser, address) {
+    const { bandit } = await fightLives((life) => { life.stats.strength = 90; life.stats.health = 100; });
+    const moving = (options) => ({ ...options, reducedMotion: 'no-preference' });
+    const page = await openWith(browser, address, moving(SAFARI), bandit);
+    await button(page, /Reprendre cette vie/).click();
+    await page.waitForTimeout(400);
+    assert.ok(!await page.locator('.hud').isVisible(), 'health is written over the picture');
+    const picture = () => page.locator('.stage canvas').evaluate((canvas) => canvas.toDataURL().length + canvas.toDataURL().slice(-400));
+    const plates = async () => (await page.locator('.plate-value').allTextContents()).map((text) => Number(text.match(/\d+/)[0]));
+    const inSave = async () => { const { stats, fight } = await savedLife(page); return [stats.health, fight.vigor]; };
+    for (const way of [/^Frapper/, /^Parer|^Te préparer/, /^Feinter/]) {
+      if (!await button(page, way).count()) break; // the bandit has already given up
+      const before = await picture();
+      await button(page, way).click();
+      const started = Date.now();
+      await page.waitForTimeout(1100);
+      assert.notEqual(await picture(), before, 'nothing moves');
+      if (await page.locator('.hit').count()) assert.match(await page.locator('.hit').first().textContent(), /^(−\d+|Raté|Paré|Sans effet)$/);
+      await page.locator('.story [data-choice]').first().waitFor();
+      assert.ok(Date.now() - started < 4000, 'a round takes too long');
+      assert.deepEqual(await plates(), await inSave());
+      await assertOneScreen(page, 'in a fight');
+      await page.waitForTimeout(300);
+    }
+    await shot(page, 'safari-blows');
+
+    // One touch goes straight to the next round.
+    await page.evaluate((text) => localStorage.setItem('morvelune.life', text), bandit);
+    await page.reload();
+    await button(page, /Reprendre cette vie/).click();
+    await page.waitForTimeout(400);
+    await button(page, /^Frapper/).click();
+    await page.waitForTimeout(150);
+    await page.locator('.stage').click();
+    await page.locator('.story [data-choice]').first().waitFor({ timeout: 400 });
+    assert.deepEqual(await plates(), await inSave());
+    return page;
+  },
+
   async 'every foe on the smallest phone'(browser, address) {
     const saves = Object.values(await fightLives((life) => { life.character.school = 'arms'; life.stats.health = 20; }));
     assert.ok(saves.length > 12);

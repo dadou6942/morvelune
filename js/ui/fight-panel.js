@@ -3,7 +3,7 @@
 import { currentEvent, fightOptions, tell } from '../engine/life.js';
 import { fightView } from '../engine/combat.js';
 import { armourOf, smithOffers, weaponOf } from '../engine/gear.js';
-import { blocks, changeList, h } from './dom.js';
+import { changeList, h } from './dom.js';
 import { icon } from './icons.js';
 
 const WAYS = { strike: 'frapper', parry: 'parer', feint: 'feinter', flee: 'fuir' };
@@ -46,22 +46,54 @@ function prizeLine(content, options) {
     && h('p', { class: 'foe-harm' }, 'Si tu gagnes : ', changeList(content, win.changes, { notes }));
 }
 
+// Over the picture: who fights, and what each side has left.
+export function createPlates() {
+  const plate = (className, unit) => {
+    const name = h('b', {});
+    const value = h('span', { class: 'plate-value' });
+    const fill = h('span', { class: 'blocks-fill' });
+    const state = { left: 0, max: 1 };
+    const set = (left, max = state.max) => {
+      Object.assign(state, { left: Math.max(0, left), max });
+      value.replaceChildren(h('span', { class: 'unseen' }, `, ${unit} `), String(state.left));
+      fill.style.setProperty('--share', `${(100 * state.left) / max}%`);
+    };
+    return {
+      element: h('div', { class: `plate ${className}` }, h('p', {}, name, value), h('span', { class: 'blocks', 'aria-hidden': 'true' }, fill)),
+      show(text, left, max) {
+        name.textContent = text;
+        set(left, max);
+      },
+      lose: (harm) => set(state.left - harm),
+    };
+  };
+  const you = plate('is-you', 'santé');
+  const foe = plate('is-foe', 'vigueur');
+  return {
+    element: h('div', { class: 'plates' }, you.element, foe.element),
+    show(life, view) {
+      you.show(life.character.name.split(' ')[0], life.stats.health, 100);
+      foe.show(view.name, view.vigor, view.max);
+    },
+    lose: (side, harm) => (side === 'you' ? you : foe).lose(harm),
+  };
+}
+
+export const viewFight = (life, content) => fightView(life, content, currentEvent(life, content), tell);
+
 export function fightStory(life, content, { choiceButton }) {
-  const event = currentEvent(life, content);
-  const view = fightView(life, content, event, tell);
+  const view = viewFight(life, content);
   const { lines, changes, notes } = life.fight;
   const options = fightOptions(life, content);
   return [
-    h('h2', {}, tell(life, content, event.title)),
+    h('h2', { class: 'unseen' }, tell(life, content, currentEvent(life, content).title)),
     h('div', { class: 'fight-told', role: 'status' }, lines.map((text) => h('p', {}, text)),
       (changes.length > 0 || notes.length > 0) && changeList(content, changes, { notes })),
-    h('div', { class: 'foe' },
-      h('p', { class: 'foe-line' }, h('strong', {}, view.name), h('span', {}, `Vigueur ${view.vigor} / ${view.max}`)),
-      blocks(view.vigor, view.max, 'is-foe'),
+    h('div', { class: view.blow?.changes.length ? 'threat' : 'threat is-calm' },
       view.plea && h('p', { class: 'foe-blow' }, view.plea),
       view.blow && h('p', { class: 'foe-blow' }, view.blow.text),
       view.blow && h('p', { class: 'foe-harm' }, view.blow.changes.length
-        ? ["Si le coup te touche : ", changeList(content, view.blow.changes)]
+        ? ['Si le coup te touche : ', changeList(content, view.blow.changes)]
         : h('span', { class: 'is-good' }, "Pas d'attaque à ce tour : c'est le moment de frapper.")),
       view.blow && prizeLine(content, options),
       view.next && h('p', { class: 'foe-next' }, 'Au tour suivant : ', view.next.text)),
@@ -69,6 +101,22 @@ export function fightStory(life, content, { choiceButton }) {
     h('ul', { class: view.plea ? 'choice-list' : 'choice-list fight-grid' }, options.map(choiceButton)),
     view.refusal && !view.plea && h('p', { class: 'fight-tip fight-refusal' }, `Tu ne peux pas te rendre. ${view.refusal}`),
   ];
+}
+
+// What the picture has to show of a round: `option` is what was chosen, `next` the life after it.
+export function roundOf(life, option, next) {
+  const success = !option.check || next.roll.drawn < option.check.chance;
+  const { changes, notes, ending } = option.branches.find(({ kind }) => kind === (option.check ? (success ? 'success' : 'failure') : 'certain'));
+  const lost = changes.find(({ stat }) => stat === 'health')?.delta ?? 0;
+  return {
+    way: option.way,
+    success,
+    ending,
+    dealt: Math.abs(notes.find(({ text }) => text === 'Ennemi')?.delta ?? 0),
+    // Past the end of a fight, health changes for other reasons than blows.
+    harm: ending === null || ending === 'lost' ? Math.max(0, -lost) : 0,
+    move: life.fight.moves[0],
+  };
 }
 
 // "Victoire en 4 tours"

@@ -3,7 +3,8 @@
 
 import { currentFoe } from '../../engine/combat.js';
 import { findPerson } from '../../engine/family.js';
-import { FOES, FOLK } from './folk.js';
+import { FOES } from './foes.js';
+import { FOLK } from './folk.js';
 import { PROPS } from './props.js';
 
 export const PLACES = {
@@ -74,14 +75,27 @@ const lost = (changes, id) => -(changes.find(({ stat }) => stat === id)?.delta ?
 
 function outcomePose({ fatal, kind, check, changes }) {
   if (fatal) return 'fall';
+  if (kind === 'yielded') return 'beg';
   if (lost(changes, 'health') >= 10) return 'rest';
   return check && kind === 'failure' ? 'weary' : 'stand';
 }
 
-// One's own brother or sister is drawn as they are, not as any foe.
-export function foeOf(life, id, cast) {
+// How a foe is drawn, holding themselves as `move` says. One's own brother or sister
+// is drawn as they are, not as any foe.
+export function foeOf(life, id, cast, { pose, weapon, turned = false } = {}) {
+  const { who, beast, pose: usual, weapon: own } = FOES[id];
   const relative = id === 'sibling' && findPerson(life, cast?.sibling);
-  return { id, foe: true, ...FOES[id], ...(relative && { who: picture(relative) }) };
+  return { id, foe: true, who: relative ? picture(relative) : who, beast, pose: pose ?? usual, weapon: weapon ?? own, turned };
+}
+
+const beaten = (id) => ({ pose: FOES[id].down, weapon: 'fists' });
+
+// Once the fight is over, its place is still that of two who face each other.
+function aftermath(life, { foe, cast, spared }, { kind }) {
+  if (kind === 'fled' || (FOES[foe].crumbles && kind === 'won')) return [];
+  if (kind === 'lost' || kind === 'yielded') return [foeOf(life, foe, cast, { pose: 'stand' })];
+  if (spared === undefined) return [foeOf(life, foe, cast, beaten(foe))];
+  return [foeOf(life, foe, cast, { pose: spared ? 'weary' : 'fall', weapon: 'fists', turned: spared })];
 }
 
 export function sceneFor(life, content) {
@@ -107,20 +121,21 @@ export function sceneFor(life, content) {
   }
   if (phase === 'actions') return scene;
 
-  const { eventId, cast, foe = null } = life.current ?? result.from ?? {};
+  const from = life.current ?? result.from ?? {};
+  const { eventId, cast } = from;
   const event = content.events.find(({ id }) => id === eventId);
   if (phase === 'outcome') {
-    scene.hero = heroOf(life, { pose: outcomePose(result), slung: !foe });
+    scene.hero = heroOf(life, { pose: outcomePose(result), slung: !from.foe });
+    if (['yielded', 'lost'].includes(result.kind)) scene.hero.weapon = 'fists';
     // Without an event, one has arrived in a town, or the year itself was the last.
     if (!event) return { ...scene, place: result.fatal?.pallor ? 'hill' : result.fatal ? 'home' : 'market' };
   }
   scene.place = event.place;
   if (phase === 'fight') {
-    return { ...scene, hero: heroOf(life, { pose: 'guard', slung: false }), others: [foeOf(life, currentFoe(life, content, event).id, cast)] };
+    const { id } = currentFoe(life, content, event);
+    const stance = life.fight.stage === 'mercy' ? beaten(id) : FOES[id].moves[life.fight.moves[0]];
+    return { ...scene, duel: true, hero: heroOf(life, { pose: 'guard', slung: false }), others: [foeOf(life, id, cast, stance)] };
   }
-  scene.others = draw(event.with ?? [], cast);
-  if (!foe) return scene;
-  // After a fight, only the foe is left in front of the character: on the ground, or gone.
-  const beaten = { ...foeOf(life, foe, cast), pose: result.kind === 'won' ? 'fall' : 'stand' };
-  return { ...scene, others: result.kind === 'fled' ? [] : [beaten] };
+  if (from.foe) return { ...scene, duel: true, others: aftermath(life, from, result) };
+  return { ...scene, others: draw(event.with ?? [], cast) };
 }

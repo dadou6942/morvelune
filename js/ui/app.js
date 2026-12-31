@@ -35,7 +35,7 @@ export function startApp(root, content) {
     handlers: {
       onAction: (id) => commit(chooseAction(life, content, id)),
       onOption: (option) => commitDraw(chooseOption(life, content, option.index), option),
-      onFight: (option) => commitDraw(chooseInFight(life, content, option.index), option),
+      onFight: (option) => commitRound(chooseInFight(life, content, option.index), option),
       onBuy: (id) => commit(buyGear(life, content, id), { panel: 'village' }),
       onJob: (id) => commit(chooseJob(life, content, id), { panel: 'village' }),
       onShop: () => commit(openShop(life, content), { panel: 'village' }),
@@ -73,6 +73,13 @@ export function startApp(root, content) {
     if (next === life) return;
     keep(next);
     if (option.check) await lifeScreen.playRoll(option, next.roll);
+    showLife();
+  }
+
+  async function commitRound(next, option) {
+    if (next === life) return;
+    keep(next);
+    await lifeScreen.playRound(option, next);
     showLife();
   }
 
